@@ -126,7 +126,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Hauteur sous plafond</b> 3,00 m (non relevée, à mesurer), plafond brun avec éclairage indirect en corniche.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
-      <li><b>Banquettes</b> cuir anthracite cloutées : A1 3,80 m (une table de 4 et une de 6) · C1 3,10 m · D1 3,00 m · B1 2,10 m · C2 1,20 m · angle 0,70 m (13,90 m). Banquette B2 supprimée, remplacée par une table de 4.</li>
+      <li><b>Banquettes</b> cuir anthracite cloutées : A1 3,80 m (une table de 4 et une de 6) · D1 3,00 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (13,725 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
       <li><b>Chaises de bar</b> : 6 Dipo 80 cm. La chaise n° 1 gêne le passage vers la cuisine et les WC, à décaler ou supprimer.</li>
       <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe tout le mur côté cuisine ; accès cuisine par la porte coulissante.</li>
     </ul>
@@ -547,12 +547,17 @@ function banquette(a,b,n,name,nominal){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);c
 function wallSeg(p,q,s0,s1){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);const u=[(q[0]-p[0])/L,(q[1]-p[1])/L];return [[p[0]+u[0]*s0,p[1]+u[1]*s0],[p[0]+u[0]*s1,p[1]+u[1]*s1]];}
 banquette([8.12,10.106],[11.12,10.08],[0,-1],'D1',3000);
 banquette([7.92,5.3625],[11.72,5.309],[0.014,1],'A1',3800);
-banquette([11.83,10.42],[14.93,10.416],[0,-1],'C1');
-(function(){const [a,b]=wallSeg([14.942,10.416],[16.167,8.769],0.85,2.05);banquette(a,b,[-0.802,-0.597],'C2');
-  const B=a,F=[a[0]-0.802*0.61,a[1]-0.597*0.61];prism([[14.93,10.37],[B[0]-0.03,B[1]-0.02],[F[0]+0.06,F[1]+0.05],[14.93,9.87]],0,0.2,M.plinth);
-  prism([[14.93,10.35],[B[0]-0.05,B[1]-0.04],[F[0]+0.01,F[1]+0.01],[14.93,9.82]],0.2,0.27,M.leather);
-  label('Angle 700',(14.93+B[0]+F[0])/3,(10.2+B[1]+F[1])/3,1.2);})();
-(function(){const [a,b]=wallSeg([14.548,4.549],[16.658,4.733],0.0,2.1);banquette(a,b,[-0.0869,0.9962],'B1');})();
+// C1 / angle / C2 : vitrines à 126,6° ; élément d'angle en coin (dos 350 + 350, profondeur 600) ; C2 s'arrête contre la paroi du sas
+banquette([11.83,10.42],[14.592,10.4165],[0,-1],'C1',2760);
+(function(){const C=[14.942,10.416],u=[0.59669,-0.80224],n=[-0.80224,-0.59669],D=0.60,SH=0.3016,LEG=0.35;
+  const [a,b]=wallSeg(C,[16.167,8.769],0.35,1.815);banquette(a,b,n,'C2',1465);
+  const c1e=[C[0]-LEG,C[1]],c2s=[C[0]+u[0]*LEG,C[1]+u[1]*LEG],tip=[C[0]-SH,C[1]-D];
+  const W=[c1e,C,c2s,[c2s[0]+n[0]*D,c2s[1]+n[1]*D],tip,[c1e[0],c1e[1]-D]];
+  const shrink=(P,k)=>{const cx=P.reduce((s,p)=>s+p[0],0)/P.length,cz=P.reduce((s,p)=>s+p[1],0)/P.length;return P.map(([x,z])=>[cx+(x-cx)*k,cz+(z-cz)*k]);};
+  prism(shrink(W,0.9),0,0.2,M.plinth);prism(W,0.2,0.27,M.leather);
+  const back=[[C[0]-LEG,C[1]],[C[0],C[1]],[c2s[0],c2s[1]],[c2s[0]+n[0]*0.13,c2s[1]+n[1]*0.13],[C[0]-0.065,C[1]-0.13],[C[0]-LEG,C[1]-0.13]];prism(back,0.47,0.53,M.leather);
+  label('Angle 350 + 350',C[0]-0.12,C[1]-0.3,1.2);})();
+(function(){const [a,b]=wallSeg([14.548,4.549],[16.658,4.733],0.0,2.0);banquette(a,b,[-0.0869,0.9962],'B1',2000);})();
 
 /* ---------- Tables (marble, brass rim, cast-iron base) and bentwood armchairs ---------- */
 const column=new THREE.LatheGeometry([[0.001,0.06],[0.05,0.06],[0.05,0.1],[0.032,0.14],[0.026,0.3],[0.04,0.33],[0.026,0.36],[0.024,0.62],[0.036,0.66],[0.05,0.7],[0.07,0.72],[0.001,0.725]].map(p=>new THREE.Vector2(p[0],p[1])),18);

@@ -37,7 +37,7 @@ add = lambda p, v, k=1: (p[0] + v[0]*k, p[1] + v[1]*k)
 RUNS = [
  ('A1', (7.92, 5.3625), (0.99990, -0.01408), (0.01408, 0.99990), 3.80, 2, 5),
  ('D1', (8.12, 10.106), (0.99996, -0.00867), (0.0, -1.0), 3.00, 2, 5),
- ('B1', (14.548, 4.549), (0.99622, 0.08693), (-0.08693, 0.99622), 2.10, 2, 3),
+ ('B1', (14.548, 4.549), (0.99622, 0.08693), (-0.08693, 0.99622), 2.00, 1, 3),
  ('C1', (11.83, 10.42), (1.0, -0.0013), (0.0, -1.0), CORNER[0] - LEG - 11.83, 2, 3),
  ('C2', add(CORNER, U2, LEG), U2, N2, SCREEN_S - LEG, 1, 1),
 ]
@@ -91,14 +91,14 @@ y -= 7*mm; T(cols[0], y, 'Angle', 9, 'SB', CORN); T(cols[1], y, '350 + 350', 8.5
 tot_mod += 1; tot_conn += 2
 y -= 3*mm; c.line(12*mm, y, 138*mm, y)
 y -= 7*mm; T(cols[0], y, 'Total', 9, 'SB'); T(cols[1], y, fr(tot_len + 700) + ' mm', 8.5, 'SB', BLUE); T(cols[2], y, f'{tot_mod} modules', 8.5, 'SB'); T(cols[3], y, '17', 8.5, 'SB')
-y -= 6*mm; T(cols[0], y, f'Connecteurs : {tot_conn} jonctions (1 au milieu de A1, D1, B1, C1 ; 2 pour l\'angle, côté C1 et côté C2).', 7.5)
+y -= 6*mm; T(cols[0], y, f'Connecteurs : {tot_conn} jonctions (1 au milieu de A1, D1 et C1 ; 2 pour l\'angle, côté C1 et côté C2).', 7.5)
 y -= 12*mm
 T(12*mm, y, 'Ce qui change par rapport à notre premier mail', 8.5, 'SB', RED); y -= 5.5*mm
 for s in ["C1 : 2 760 mm au lieu de 3 100 mm, car l'élément d'angle prend maintenant 350 mm le long de la vitrine C1.",
           "C2 : 1 465 mm au lieu de 1 200 mm : C2 s'arrête contre la paroi du sas d'entrée,",
           "  mesurée à 1,84 m de l'angle (l'ancienne cote empiétait sur la paroi).",
           "Angle : 350 + 350 mm de dos (700 mm au total), forme précisée page 2.",
-          "A1, D1 et B1 ne changent pas ; elles sont seulement coupées en 2 modules."]:
+          "B1 : 2 000 mm au lieu de 2 100 mm (un seul module). A1 et D1 ne changent pas."]:
     T(14*mm, y, ('• ' if not s.startswith('  ') else '   ') + s.strip(), 7.3); y -= 4.6*mm
 c.showPage()
 
