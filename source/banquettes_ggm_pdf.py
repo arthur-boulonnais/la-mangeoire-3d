@@ -1,5 +1,6 @@
 # Calepinage des banquettes (modules ≤ 2000 mm) + détail de l'angle C1/C2 — La Mangeoire
 import json, math, os, sys
+from reportlab.lib.utils import ImageReader
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor, white
@@ -15,13 +16,13 @@ W, H = landscape(A4)
 INK = HexColor('#1f1a17'); GREY = HexColor('#8a837c'); LGREY = HexColor('#d8d3cd'); BLUE = HexColor('#1d4e89'); RED = HexColor('#a3202b')
 SEAT = HexColor('#5f5b57'); SEAT2 = HexColor('#8a8580'); CORN = HexColor('#b5414c')
 fr = lambda v, d=0: f"{v:,.{d}f}"
-c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle('La Mangeoire restaurant — banquettes: modules and corner unit'); page = [0]
+c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle('La Mangeoire restaurant — quotation request: banquettes, chairs, table tops'); page = [0]
 def T(x, y, s, size=8, font='S', col=INK, align='l'):
     c.setFont(font, size); c.setFillColor(col); {'l': c.drawString, 'c': c.drawCentredString, 'r': c.drawRightString}[align](x, y, s)
 def header(title, sub):
     page[0] += 1
     T(12*mm, H-13*mm, 'La Mangeoire restaurant — ' + title, 14, 'SB'); T(12*mm, H-18.5*mm, sub, 8, 'S', GREY)
-    T(W-12*mm, H-13*mm, f'Banquettes for GGM · page {page[0]}/2', 8, 'S', GREY, 'r')
+    T(W-12*mm, H-13*mm, f'Quotation request for GGM · page {page[0]}/3', 8, 'S', GREY, 'r')
     c.setStrokeColor(LGREY); c.setLineWidth(0.5); c.line(12*mm, H-21*mm, W-12*mm, H-21*mm)
     T(12*mm, 7*mm, "All dimensions in mm, measured on the architect's floor plan (scale 1:50). Banquette depth taken as 600 mm: please replace with your standard depth. Final lengths will be confirmed by an on-site survey before production.", 6.5, 'S', RED)
 
@@ -52,6 +53,38 @@ c1end = add(CORNER, (-1, 0), LEG); c2start = add(CORNER, U2, LEG)
 bis = (-(1 + -U2[0]) , 0)  # not used
 mitre_front = (CORNER[0] - SHORT, CORNER[1] - DEPTH)
 WEDGE = [c1end, CORNER, c2start, add(c2start, N2, DEPTH), mitre_front, (c1end[0], c1end[1] - DEPTH)]
+
+# ---------------- page 0 : order summary with photos ----------------
+R_ = os.path.join(D, 'refs')
+def img(name, x, y, w, h):
+    ir = ImageReader(os.path.join(R_, name + '.jpg')); iw, ih = ir.getSize(); s_ = min(w/iw, h/ih)
+    c.setFillColor(white); c.rect(x, y, w, h, fill=1, stroke=0); c.drawImage(ir, x + (w-iw*s_)/2, y + (h-ih*s_)/2, iw*s_, ih*s_)
+header('Order summary', "Quotation request · please quote professional prices for the items below")
+colw = (W - 24*mm - 2*8*mm) / 3; top = H - 28*mm; ih_ = 72*mm
+BLOCKS = [
+ ('banquette', '1. Banquettes', '13,725 mm in total · 9 pieces', [
+   'A1 · 3,800 mm = 2 × 1,900 mm', 'D1 · 3,000 mm = 2 × 1,500 mm', 'B1 · 2,000 mm = 1 × 2,000 mm', 'C1 · 2,760 mm = 2 × 1,380 mm',
+   'C2 · 1,465 mm = 1 × 1,465 mm', 'Corner unit · 350 + 350 mm (page 3)', '',
+   'Aged anthracite leather (same as chairs)', 'Vertical channel tufting, dark wood base', 'Brass nailheads on top of the backrest', 'Modules joined with your connectors']),
+ ('chaise', '2. Chairs', '25 pieces', [
+   'Bentwood bistro armchair', 'Seat: aged anthracite leather,', '  the same leather as the banquettes', 'Brass nailheads on top of the backrest']),
+ ('table', '3. Table tops', '20 tops · tops only, no bases', [
+   '19 square tops · 60 × 60 cm', '1 round top · Ø 90 cm', '', 'Bistro style', 'Glossy black glass surface', 'Gold edge (see small photo)']),
+]
+for k, (ph, title, qty, lines) in enumerate(BLOCKS):
+    x = 12*mm + k*(colw + 8*mm)
+    img(ph, x, top - ih_, colw, ih_)
+    if ph == 'table': img('showroom-1', x + colw - 30*mm, top - ih_ + 2*mm, 28*mm, 36*mm)
+    y = top - ih_ - 9*mm
+    T(x, y, title, 13, 'SB'); y -= 6.5*mm
+    T(x, y, qty, 10, 'SB', RED); y -= 7*mm
+    for ln in lines:
+        if ln: T(x + (3*mm if ln.startswith('  ') else 0), y, ('• ' if not ln.startswith('  ') else '') + ln.strip(), 7.6)
+        y -= 4.4*mm
+c.setFillColor(HexColor('#f4efe8')); c.rect(12*mm, 14*mm, W - 24*mm, 12*mm, fill=1, stroke=0)
+T(16*mm, 21.5*mm, 'Please send us a professional price quotation (unit and total prices), lead times and delivery cost,', 8.5, 'SB')
+T(16*mm, 17*mm, 'so that we can place the order as quickly as possible. Pages 2 and 3: banquette modules and corner detail.', 8.5, 'S')
+c.showPage()
 
 # ---------------- page 1 ----------------
 header('Banquettes: modules of max. 2,000 mm', "Each banquette is split into equal modules of 2,000 mm maximum, joined with your connectors · floor plan at 1:100")
