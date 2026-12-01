@@ -408,7 +408,7 @@ obox(5.02,5.28,0.76,0.035,2.1,0,0,M.wood);
   skin([X0,Y0],[CX-PT,Y0],[0,1],M.wcPanel,false); skin([X0,CY-PT],[CX-PT,CY-PT],[0,-1],M.wcPanel,false);
   // lavabo : plan vasque monobloc marbre rouge, robinetterie murale laiton, miroir rond cerclé laiton, 2 appliques
   const ly=(CY+Y1)/2;
-  obox(X0+0.25,ly,0.5,0.86,0.2,0.66,0,M.rosso); obox(X0+0.28,ly,0.34,0.5,0.004,0.859,0,M.wcBasin);
+  obox(X0+0.25,ly,0.5,0.955,0.2,0.66,0,M.rosso); obox(X0+0.27,ly,0.35,0.6,0.004,0.859,0,M.wcBasin);  // plan vasque mur à mur : 96 cm x 50 cm, dessus à 86 cm
   [[0,0.015],[-0.1,0.008],[0.1,0.008]].forEach(([dy,r])=>{const m=mesh(new THREE.CylinderGeometry(r,r,0.12,10),M.brass,0,0,0);m.rotation.z=Math.PI/2;m.position.copy(V(X0+0.06,ly+dy,1.0));});
   const {g:lg,L:lL}=wallFrame([X0,CY],[X0,Y1],[1,0]);
   mesh(new THREE.CircleGeometry(0.3,48),M.mirror,lL/2,1.55,0.03,lg).castShadow=false; mesh(new THREE.TorusGeometry(0.31,0.014,8,64),M.brass,lL/2,1.55,0.035,lg);
