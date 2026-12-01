@@ -78,7 +78,8 @@ for (cx_, cz_) in [(8.62, 6.72), (9.22, 6.72), (8.42, 8.72), (9.02, 8.72)]: c.ci
 poly([(7.92, 5.3625), (9.2, 5.35), (9.2, 5.965), (7.92, 5.965)], fill=white, stroke=LIGHT, lw=0.5)
 poly([(8.12, 9.49), (9.2, 9.49), (9.2, 10.106), (8.12, 10.106)], fill=white, stroke=LIGHT, lw=0.5)
 # back bar
-poly([(4.578, 6.99), (5.21, 6.99), (5.21, 10.13), (4.578, 10.13)], fill=BACK, stroke=INK, lw=0.6)
+poly([(5.178, 6.60), (5.178, 10.13)] + [tuple(p) for p in R['inner']] + [(6.158, 6.598)], fill=HexColor('#e7ddd2'), stroke=GREY, lw=0.4)
+poly([(4.578, 6.632), (5.178, 6.632), (5.178, 10.13), (4.578, 10.13)], fill=BACK, stroke=INK, lw=0.6)
 # bar: top overhang (dashed), body, stools
 inner, outer = R['inner'], R['outer']
 def offset_outer(d):
@@ -111,14 +112,14 @@ y_w = 10.42
 ext(*P(4.578, 10.16), *P(4.578, y_w+0.04))
 arrow_dim(*P(4.578, y_w), *P(5.99, y_w), fr(5.99-4.578) + ' m depuis le mur cuisine', size=6.5)
 arrow_dim(*P(5.99, y_w), *P(6.64, y_w), fr(0.65), size=6.5)
-arrow_dim(*P(5.21, R['aisle_at'][1]), *P(R['aisle_at'][0], R['aisle_at'][1]), fr(R['aisle_min']), size=6.5, col=RED)
-note(*P(5.25, R['aisle_at'][1]+0.17), 'passage service mini', 6, RED)
+arrow_dim(*P(5.178, R['aisle_at'][1]), *P(R['aisle_at'][0], R['aisle_at'][1]), fr(R['aisle_at'][0]-5.178), size=6.5, col=RED)
+note(*P(5.22, R['aisle_at'][1]+0.17), 'passage mini (sur estrade 15 cm)', 6, RED)
 arrow_dim(*P(6.158, 5.654), *P(6.158, 6.598), fr(6.598-5.654), size=6.5, col=RED, tpos=0.5)
 note(*P(6.22, 6.2), 'passage', 6, RED); note(*P(6.22, 6.32), 'vers cuisine/WC', 6, RED)
 x_b = 4.24
-ext(*P(4.377, 6.99), *P(x_b-0.04, 6.99)); ext(*P(4.377, 10.13), *P(x_b-0.04, 10.13))
-arrow_dim(*P(x_b, 6.99), *P(x_b, 10.13), 'Arrière-bar ' + fr(10.13-6.99) + ' m', size=6.5)
-arrow_dim(*P(4.578, 6.88), *P(5.21, 6.88), fr(0.63), size=6, tpos=0.5)
+ext(*P(4.377, 6.632), *P(x_b-0.04, 6.632)); ext(*P(4.377, 10.13), *P(x_b-0.04, 10.13))
+arrow_dim(*P(x_b, 6.632), *P(x_b, 10.13), 'Arrière-bar 3,498 m', size=6.5)
+arrow_dim(*P(4.578, 6.52), *P(5.178, 6.52), fr(0.60), size=6, tpos=0.5)
 # counter depths at four sections
 for (a, b, t) in [((7.436, 7.751), (6.736, 7.76), fr(0.70)), (tuple(R['depth_min_at']), None, fr(R['depth_min'])),
                   ((6.158, 6.598), (6.196, 7.344), fr(0.75))]:
@@ -147,7 +148,7 @@ for i, l in enumerate(lines): note(15*mm, ny - (i+1)*4.2*mm, '• ' + l, 6.8)
 c.showPage()
 
 # ------------------------------------------------------------------ page 2: section and back-bar elevation
-header('Bar · coupe et arrière-bar', 'Coupe type du comptoir au 1/15 · élévation de l\'arrière-bar au 1/30 · hauteurs en mètres', 2)
+header('Bar · coupe et arrière-bar', 'Coupe type du comptoir au 1/15 · élévation de l\'arrière-bar au 1/30 (plan du menuisier) · hauteurs depuis le sol de la salle', 2)
 # section A-A, 1:10
 K = 1000/15*mm  # points per metre at 1:15
 ox, oy = 45*mm, H-118*mm
@@ -190,45 +191,42 @@ arrow_dim(*Q(0, -0.08), *Q(dep, -0.08), 'profondeur 0,70 (0,57 à 0,78)', size=6
 arrow_dim(*Q(dep, 1.16), *Q(dep+0.05, 1.16), '0,05', size=6, toff=1.2*mm)
 arrow_dim(*Q(dep, 0.16), *Q(dep+0.14, 0.16), '0,14', size=6, toff=1.0*mm)
 
-# back-bar elevation 1:30
-L = 3.14; col, cen = 0.13, 1.04; nic = (L - cen - 4*col)/2
-ex, ey = 30*mm, 38*mm
+# back-bar elevation 1:30 — d'après le plan et le devis du menuisier (26-0880)
+L = 3.498; JW, BAY = 0.08, 0.829; CEN = L - 4*JW - 2*BAY; TOP = 0.92; HU = 1.62
+ex, ey = 30*mm, 30*mm
 E = lambda x, y: (ex + x*SC, ey + y*SC)
-note(15*mm, ey + 3.25*SC, "Arrière-bar · élévation vue du service (au 1/30)", 9, INK, True)
+note(15*mm, ey + 2.95*SC, "Arrière-bar · élévation vue du service (au 1/30) · plan du menuisier", 9, INK, True)
 def erect(x, y, w, h, fill, lw=0.5):
     c.setFillColor(fill); c.setStrokeColor(INK); c.setLineWidth(lw); c.rect(*E(x, y), w*SC, h*SC, fill=1, stroke=1)
 c.setStrokeColor(INK); c.setLineWidth(0.8); c.line(*E(-0.2, 0), *E(L+0.2, 0))
-erect(0, 0.94, L, 1.9, HexColor('#6b4a33'))
-xs = [0]
-for w in (col, nic, col, cen, col, nic, col): xs.append(xs[-1] + w)
-for i, w in enumerate((col, nic, col, cen, col, nic, col)):
-    x = xs[i]
-    if w == nic:
-        erect(x, 0.94, w, 1.9, HexColor('#ffd9a0'))
-        for y in (1.0, 1.4, 1.8, 2.2): erect(x, y, w, 0.022, HexColor('#6b4a33'), 0.3)
-    elif w == cen:
-        erect(x, 0.94, w, 1.9, HexColor('#7a2a18'))
-        c.setFillColor(HexColor('#d9e3e6')); c.setStrokeColor(HexColor('#c9a24e')); c.setLineWidth(1.6); c.circle(*E(x + w/2, 1.95), 0.445*SC, fill=1, stroke=1)
-        erect(x + w/2 - 0.31, 0.94, 0.62, 0.40, HexColor('#b9b9b9'), 0.4)
-        note(*E(x + w/2, 1.10), 'café', 5.5, INK, False, 'c')
-erect(0, 2.84, L, 0.14, HexColor('#4a2c1f'))
-erect(0, 0, L, 0.90, HexColor('#4a2c1f')); erect(-0.0, 0.90, L, 0.04, HexColor('#6e2a20'))
-note(*E(-0.05, 0.4), 'côté façade', 6, GREY, False, 'r'); note(*E(L+0.05, 0.4), 'côté cuisine', 6, GREY)
-# dims
-yb = -0.22
-arrow_dim(*E(0, yb), *E(L, yb), 'Longueur ' + fr(L) + ' m', size=7)
-yc = 3.10
+lows = [('vide', 0.58), ('Gamko', 0.905), ('Gamko', 0.905), ('meuble café', L-0.58-1.81)]; x = 0
+for nm, w in lows:
+    erect(x, 0, w, 0.90, HexColor('#8a6a4a') if nm != 'Gamko' else HexColor('#9aa0a4')); note(*E(x + w/2, 0.42), nm, 6, white, True, 'c'); x += w
+erect(0, 0.90, L, 0.02, HexColor('#111111'))
+xs = [0, JW, JW+BAY, 2*JW+BAY, 2*JW+BAY+CEN, 3*JW+BAY+CEN, 3*JW+2*BAY+CEN, L]
+erect(0, TOP, L, HU, HexColor('#3a2216'))
 for i in range(7):
     w = xs[i+1] - xs[i]
-    arrow_dim(*E(xs[i], yc), *E(xs[i+1], yc), fr(w), size=5.5)
-for x in xs: ext(*E(x, 2.98), *E(x, yc + 0.04))
+    if abs(w - JW) < 1e-6: erect(xs[i], TOP, w, HU - 0.17, HexColor('#8a6a4a'))
+    elif abs(w - BAY) < 1e-6:
+        for h in (0.55, 0.93, 1.21): erect(xs[i], TOP + h, w, 0.025, HexColor('#8a6a4a'), 0.3)
+    else:
+        c.setFillColor(HexColor('#d9e3e6')); c.setStrokeColor(HexColor('#c9a24e')); c.setLineWidth(1.6); c.circle(*E(xs[i] + w/2, TOP + 0.93), 0.45*SC, fill=1, stroke=1)
+        erect(xs[i] + (w - 1.5)/2, TOP, 1.5, 0.12, HexColor('#ffd9a0'))
+erect(0, TOP + HU - 0.17, L, 0.17, HexColor('#8a6a4a'))
+erect(L - 0.86, TOP, 0.62, 0.40, HexColor('#b9b9b9'), 0.4); note(*E(L - 0.55, TOP + 0.17), 'café', 5.5, INK, False, 'c')
+note(*E(-0.05, 0.4), 'côté entrée 2', 6, GREY, False, 'r'); note(*E(L+0.05, 0.4), 'côté plonge', 6, GREY)
+yb = -0.18
+arrow_dim(*E(0, yb), *E(L, yb), 'Longueur 3 498 mm', size=7)
+yc = TOP + HU + 0.12
+for i in range(7): arrow_dim(*E(xs[i], yc), *E(xs[i+1], yc), str(round((xs[i+1]-xs[i])*1000)), size=5.2)
 xr = L + 0.25
-for (y0, y1, t) in [(0, 0.94, '0,94'), (0.94, 2.84, '1,90'), (2.84, 2.98, '0,14')]:
-    arrow_dim(*E(xr, y0), *E(xr, y1), t, size=6)
-note(*E(xs[3] + cen/2, 2.47), 'miroir Ø 0,89', 6, white, True, 'c')
-note(*E(xs[1] + nic/2, 2.55), 'niche', 6, INK, False, 'c'); note(*E(xs[1] + nic/2, 2.45), 'rétroéclairée', 6, INK, False, 'c')
-note(*E(xs[5] + nic/2, 2.55), 'niche', 6, INK, False, 'c'); note(*E(xs[5] + nic/2, 2.45), 'rétroéclairée', 6, INK, False, 'c')
-note(*E(L + 0.55, 1.0), 'étagères à', 6, INK); note(*E(L + 0.55, 0.9), '1,00 · 1,40', 6, INK); note(*E(L + 0.55, 0.8), '1,80 · 2,20', 6, INK)
-note(*E(L/2, 0.45), 'meuble bas 0,60 de profondeur, plan de travail 0,63', 6, white, True, 'c')
+for (y0, y1, t) in [(0, 0.90, '0,90'), (0.90, 0.92, ''), (0.92, TOP + HU, '1,62')]:
+    if t: arrow_dim(*E(xr, y0), *E(xr, y1), t, size=6)
+note(*E(xs[3] + CEN/2, TOP + 1.45), 'miroir rond', 6, white, True, 'c')
+note(*E(xs[3] + CEN/2, TOP + 0.17), 'podium 1500 × 120 × 150, plexi rétroéclairé', 5.5, INK, False, 'c')
+note(*E(L + 0.55, 1.6), '3 tablettes 829 × 600', 6, INK); note(*E(L + 0.55, 1.5), 'par baie, LED à l\'arrière', 6, INK)
+note(*E(L + 0.55, 1.1), 'plan pierre du Zimbabwe', 6, INK); note(*E(L + 0.55, 1.0), 'ép. 20 mm', 6, INK)
+note(*E(L + 0.55, 0.6), 'bas : chêne plaqué', 6, INK); note(*E(L + 0.55, 0.5), 'teinté verni, prof. 600', 6, INK)
 c.showPage(); c.save()
 print('ok', out)

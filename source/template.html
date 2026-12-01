@@ -120,10 +120,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets, lustre en cristal.</li>
-      <li><b>Arrière-bar</b> : niches à bouteilles rétroéclairées, panneau ronce et miroir rond laiton au centre, machine à café.</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 tablettes LED, miroir rond et podium à bouteilles rétroéclairé au centre.</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
-      <li><b>Hauteur sous plafond</b> 3,00 m (non relevée, à mesurer), plafond brun avec éclairage indirect en corniche.</li>
+      <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond brun avec éclairage indirect en corniche.</li>
+      <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Porte coulissante neuve (baie libre 800) vers la plonge, qui coulisse vers la droite.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> cuir anthracite cloutées : A1 3,80 m (une table de 4 et une de 6) · D1 3,00 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (13,725 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
@@ -152,7 +153,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
 if(!window.THREE){const e=document.getElementById('err');e.hidden=false;e.textContent="La bibliothèque 3D n'a pas pu se charger. Recharge la page.";return;}
 /* ---------- Plan data, metres, from the 1/50 PDF (x along the room, z across; z = PDF y) ---------- */
 if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
-const CX=10.2, CZ=7.4, HC=3.0;
+const CX=10.2, CZ=7.4, HC=2.65;   // 2,50 m sous plafond sur l'estrade de 15 cm (plan du menuisier)
 /*__DATA__*/
 // solid walls dressed like the references: boiserie, velvet, mirrors, sconces (a→b on the inner face, n points into the room)
 const DECOR=[
@@ -266,6 +267,8 @@ const M={
  burl:std({map:burlTex,roughness:.3,envMapIntensity:0.6,side:THREE.DoubleSide}),
  rosso:std({map:rossoTex,roughness:.1,envMapIntensity:0.9}),
  wcFloor:std({map:checkerTex,roughness:.18,envMapIntensity:0.7}),
+ oak:std({map:oakTex,color:'#8a6a4a',roughness:.38,envMapIntensity:0.45}),oakDark:std({map:oakTex,color:'#5e4632',roughness:.35,envMapIntensity:0.45}),
+ granite:std({color:'#0d0d0e',roughness:.12,envMapIntensity:0.9}),bbPaint:std({color:'#3a2216',roughness:.7}),estrade:std({color:'#2a1d16',roughness:.55,envMapIntensity:0.3}),
  wcLacquer:std({color:'#5a1a16',roughness:.16,envMapIntensity:0.9}),
  wcPanel:std({color:'#3a2016',roughness:.32,envMapIntensity:0.6}),
  wcBasin:std({color:'#1a0806',roughness:.2}),
@@ -320,7 +323,7 @@ LINTELS.forEach(p=>prism(p,2.15,HC-2.15,M.wall));
 // a group whose local x runs along the wall, z into the room, y up
 function wallFrame(a,b,n){const u=[n[1],-n[0]];let A=a,B=b;if((B[0]-A[0])*u[0]+(B[1]-A[1])*u[1]<0){A=b;B=a;}
   const L=(B[0]-A[0])*u[0]+(B[1]-A[1])*u[1];const g=new THREE.Group();g.position.copy(V(A[0],A[1]));g.rotation.y=angOf(u[0],u[1]);scene.add(g);return {g,L,A,u};}
-function cove(g,L){mesh(lbox(L,0.06,0.3),M.wood,L/2,2.83,0.15,g);const s=mesh(lbox(L,0.02,0.03),M.cove,L/2,2.87,0.28,g);s.castShadow=false;CEIL.push(s);}
+function cove(g,L){mesh(lbox(L,0.06,0.3),M.wood,L/2,2.47,0.15,g);const s=mesh(lbox(L,0.02,0.03),M.cove,L/2,2.51,0.28,g);s.castShadow=false;CEIL.push(s);}
 function sconce(g,x,y,z){const p=new THREE.Group();p.position.set(x,y,z);g.add(p);
   const sh=mesh(new THREE.CylinderGeometry(0.085,0.085,0.3,20,1,true,-Math.PI/2,Math.PI),M.opal,0,0,0,p);sh.castShadow=false;
   [-0.15,-0.1,0.1,0.15].forEach(yy=>{const r=mesh(new THREE.TorusGeometry(0.089,0.006,6,20,Math.PI),M.brass,0,yy,0,p);r.rotation.x=Math.PI/2;});
@@ -329,20 +332,20 @@ function sconce(g,x,y,z){const p=new THREE.Group();p.position.set(x,y,z);g.add(p
 }
 // piano corner wallpaper: tile = 2x2 pattern repeats, 34.8 x 35.6 cm (sample 50 x 50 cm)
 const wpTex=new THREE.TextureLoader().load('__WALLPAPER__',()=>{window.__qgTex2=true;});wpTex.wrapS=wpTex.wrapT=THREE.RepeatWrapping;wpTex.encoding=THREE.sRGBEncoding;wpTex.anisotropy=8;window.__qgTex2=false;
-function wallpaperWall(g,L,keep){const y0=0.97,y1=2.67,h=y1-y0;const tx=wpTex.clone();tx.needsUpdate=true;tx.repeat.set(L/0.348,h/0.356);
+function wallpaperWall(g,L,keep){const y0=0.97,y1=2.31,h=y1-y0;const tx=wpTex.clone();tx.needsUpdate=true;tx.repeat.set(L/0.348,h/0.356);
   const m=new THREE.MeshStandardMaterial({map:tx,roughness:.62,envMapIntensity:0.18});m.name='wallpaper';m.userData.env=0.18;ALLM.push(m);
   const p=new THREE.Mesh(new THREE.PlaneGeometry(L,h),m);p.position.set(L/2,(y0+y1)/2,0.032);p.receiveShadow=true;g.add(p);
   const N=Math.max(1,Math.round(L/0.95));for(let i=0;i<N;i++)if(!keep||keep.includes(i))sconce(g,(i+0.5)*L/N,1.82,0.04);}
 function decorWall(w){const {g,L}=wallFrame(w.a,w.b,w.n);
   mesh(lbox(L,0.95,0.03),M.wood,L/2,0.475,0.015,g);mesh(lbox(L,0.02,0.04),M.brass,L/2,0.96,0.02,g);
-  if(w.wp){wallpaperWall(g,L,w.keep);mesh(lbox(L,0.1,0.06),M.wood,L/2,2.72,0.03,g);cove(g,L);return;}
+  if(w.wp){wallpaperWall(g,L,w.keep);mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);return;}
   const N=Math.max(1,Math.round(L/0.95)),bw=L/N;
   for(let i=0;i<N;i++){const cx=(i+0.5)*bw;
-    if(i%2===0){mesh(lbox(bw-0.1,1.62,0.03),M.velvet,cx,1.8,0.015,g);sconce(g,cx,1.82,0.04);}
-    else{mesh(lbox(bw-0.08,1.66,0.02),M.wood,cx,1.8,0.01,g);mesh(lbox(bw-0.16,1.54,0.01),M.mirror,cx,1.8,0.025,g);
-      const hh=1.54,ww=bw-0.16,len=Math.hypot(hh,ww),ang=Math.atan2(hh,ww);[ang,-ang].forEach(a=>{const b=mesh(lbox(len,0.012,0.008),M.brass,cx,1.8,0.034,g);b.rotation.z=a;});}}
-  for(let i=0;i<=N;i++)mesh(lbox(0.08,1.75,0.05),M.wood,Math.min(L-0.04,Math.max(0.04,i*bw)),1.8,0.025,g);
-  mesh(lbox(L,0.1,0.06),M.wood,L/2,2.72,0.03,g);cove(g,L);}
+    if(i%2===0){mesh(lbox(bw-0.1,1.30,0.03),M.velvet,cx,1.62,0.015,g);sconce(g,cx,1.68,0.04);}
+    else{mesh(lbox(bw-0.08,1.34,0.02),M.wood,cx,1.62,0.01,g);mesh(lbox(bw-0.16,1.22,0.01),M.mirror,cx,1.62,0.025,g);
+      const hh=1.22,ww=bw-0.16,len=Math.hypot(hh,ww),ang=Math.atan2(hh,ww);[ang,-ang].forEach(a=>{const b=mesh(lbox(len,0.012,0.008),M.brass,cx,1.62,0.034,g);b.rotation.z=a;});}}
+  for(let i=0;i<=N;i++)mesh(lbox(0.08,1.40,0.05),M.wood,Math.min(L-0.04,Math.max(0.04,i*bw)),1.65,0.025,g);
+  mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);}
 DECOR.forEach(decorWall);
 
 // pleated velvet curtain between s0 and s1 along a façade
@@ -356,14 +359,14 @@ FACADES.forEach(f=>{
   const parts=[];
   if(f.door){const d0=(f.door[0]-ax)/u[0],d1=(f.door[1]-ax)/u[0];parts.push([0,d0,true],[d0,d1,false],[d1,L,true]);}else parts.push([0,L,true]);
   parts.forEach(([s0,s1,solid])=>{
-    if(solid){seg(s0,s1,0,0.9,M.wood,0.16);const g=seg(s0,s1,0.9,1.7,M.glass,0.02);g.castShadow=false;
-      const n=Math.max(1,Math.round((s1-s0)/1.25));for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;seg(Math.max(s0,s-0.025),Math.min(s1,s+0.025),0.9,1.7,M.frame,0.06).castShadow=false;}
+    if(solid){seg(s0,s1,0,0.9,M.wood,0.16);const g=seg(s0,s1,0.9,1.4,M.glass,0.02);g.castShadow=false;
+      const n=Math.max(1,Math.round((s1-s0)/1.25));for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;seg(Math.max(s0,s-0.025),Math.min(s1,s+0.025),0.9,1.4,M.frame,0.06).castShadow=false;}
       seg(s0,s1,0.88,0.04,M.brass,0.2);
-      NIGHT.push(curtain(f.a,u,f.n,s0+0.02,s1-0.02,0.92,2.79,0.1,0.16,0.05));
-      DAY.push(curtain(f.a,u,f.n,s0+0.02,Math.min(s1,s0+0.34),0.92,2.79,0.1,0.07,0.07));
-      DAY.push(curtain(f.a,u,f.n,Math.max(s0,s1-0.34),s1-0.02,0.92,2.79,0.1,0.07,0.07));
+      NIGHT.push(curtain(f.a,u,f.n,s0+0.02,s1-0.02,0.92,2.42,0.1,0.16,0.05));
+      DAY.push(curtain(f.a,u,f.n,s0+0.02,Math.min(s1,s0+0.34),0.92,2.42,0.1,0.07,0.07));
+      DAY.push(curtain(f.a,u,f.n,Math.max(s0,s1-0.34),s1-0.02,0.92,2.42,0.1,0.07,0.07));
     }else{const g=seg(s0,s1,0,2.25,M.glass,0.02);g.castShadow=false;[s0,s1].forEach(s=>seg(s-0.03,s+0.03,0,2.25,M.brass,0.07));}
-    seg(s0,s1,2.6,HC-2.6,M.wall,0.16);
+    seg(s0,s1,2.3,HC-2.3,M.wall,0.16);
   });
   const fr=wallFrame(f.a,f.b,f.n);fr.g.position.copy(V(f.a[0]+f.n[0]*0.04,f.a[1]+f.n[1]*0.04));cove(fr.g,L);
 });
@@ -393,9 +396,9 @@ obox(5.02,5.28,0.76,0.035,2.1,0,0,M.wood);
   // habillage : boiserie moulurée laquée sang-de-bœuf dans le sas, lambris bois foncé dans le cabinet
   function skin(a,b,n,mat,mould){const {g,L}=wallFrame(a,b,n);mesh(lbox(L,HC,0.012),mat,L/2,HC/2,0.006,g);
     if(!mould) return g;
-    mesh(lbox(L,0.12,0.03),mat,L/2,0.06,0.02,g); mesh(lbox(L,0.04,0.035),mat,L/2,0.92,0.02,g); mesh(lbox(L,0.12,0.06),mat,L/2,2.86,0.03,g);
+    mesh(lbox(L,0.12,0.03),mat,L/2,0.06,0.02,g); mesh(lbox(L,0.04,0.035),mat,L/2,0.92,0.02,g); mesh(lbox(L,0.12,0.06),mat,L/2,2.50,0.03,g);
     const N=Math.max(1,Math.round(L/0.62));for(let i=0;i<N;i++){const x0=i*L/N+0.07,x1=(i+1)*L/N-0.07,cx=(x0+x1)/2,w=x1-x0;
-      [[0.2,0.82],[1.02,2.72]].forEach(([y0,y1])=>{[[cx,y0,w],[cx,y1,w]].forEach(([x,y,ww])=>mesh(lbox(ww,0.022,0.018),mat,x,y,0.021,g));
+      [[0.2,0.82],[1.02,2.36]].forEach(([y0,y1])=>{[[cx,y0,w],[cx,y1,w]].forEach(([x,y,ww])=>mesh(lbox(ww,0.022,0.018),mat,x,y,0.021,g));
         [x0,x1].forEach(x=>mesh(lbox(0.022,y1-y0,0.018),mat,x,(y0+y1)/2,0.021,g));});}
     return g;}
   skin([X0,CY],[X0,Y1],[1,0],M.wcLacquer,false);                       // mur du lavabo (miroir, appliques)
@@ -429,7 +432,7 @@ obox(5.02,5.28,0.76,0.035,2.1,0,0,M.wood);
    F.forEach(([x,y,w,h])=>{if(x-w/2<0.02||x+w/2>eL-0.02)return;mesh(lbox(w,h,0.025),M.brass,x,y,0.03,eg);mesh(lbox(w-0.04,h-0.04,0.004),M.wcMat,x,y,0.044,eg);
      mesh(lbox(w-0.1,h-0.1,0.004),r()<.5?M.wcPhoto:M.wcPhoto2,x,y,0.047,eg);});}
   // lumière (aperçu) + repère pour le rendu Blender
-  [[(X0+X1)/2+0.3,(CY+Y1)/2,2.6],[(X0+CX)/2,(Y0+CY)/2,2.6]].forEach(([x,z,y])=>{const g=new THREE.Group();g.name='wclight';g.position.copy(V(x,z,y));scene.add(g);
+  [[(X0+X1)/2+0.3,(CY+Y1)/2,2.22],[(X0+CX)/2,(Y0+CY)/2,2.22]].forEach(([x,z,y])=>{const g=new THREE.Group();g.name='wclight';g.position.copy(V(x,z,y));scene.add(g);
     const l=new THREE.PointLight(0xffc98a,0.7,3.5,2);g.add(l);LIGHTS.push({l,night:0.8,day:0.5});
     const sp=mesh(new THREE.CylinderGeometry(0.04,0.04,0.02,16),M.opal,0,0.39,0,g);sp.castShadow=false;});
 })();
@@ -494,32 +497,44 @@ STOOLS.forEach(([x,z,n])=>dipo(x,z,n));
 function mushroomLamp(x,z,y,s){const g=new THREE.Group();g.position.copy(V(x,z,y));g.scale.setScalar(s||1);scene.add(g);mesh(new THREE.CylinderGeometry(0.008,0.008,0.3,8),M.brass,0,0.15,0,g);mesh(new THREE.SphereGeometry(0.11,20,10,0,Math.PI*2,0,Math.PI/2),M.brass,0,0.3,0,g);mesh(new THREE.CylinderGeometry(0.06,0.07,0.02,20),M.brass,0,0.01,0,g);const b=mesh(new THREE.CircleGeometry(0.1,20),M.opal,0,0.299,0,g);b.rotation.x=Math.PI/2;return g;}
 function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y));scene.add(g);mesh(new THREE.CylinderGeometry(0.055,0.07,0.2,18),M.brass,0,0.1,0,g);const r=rng(Math.round(x*100));for(let i=0;i<(n||12);i++){mesh(new THREE.SphereGeometry(0.035+r()*0.02,10,8),mats[i%mats.length],(r()-.5)*0.24,0.27+r()*0.2,(r()-.5)*0.2,g);}for(let i=0;i<6;i++){const l=mesh(lbox(0.01,0.25,0.04),M.foliage,(r()-.5)*0.2,0.3+r()*0.1,(r()-.5)*0.16,g);l.rotation.z=(r()-.5)*1.2;}return g;}
 mushroomLamp(6.45,6.95,1.084,0.9);bouquet(6.25,9.75,1.084,[M.pinkFlower,M.whiteFlower,M.pinkFlower],14);
-// back bar: counter, then the wall composition from the reference (lit bottle niches, burl panel, round mirror)
-prism([[4.578,6.99],[5.18,6.99],[5.18,10.13],[4.578,10.14]],0,0.9,M.wood);
-prism([[4.578,6.99],[5.21,6.99],[5.21,10.13],[4.578,10.14]],0.9,0.04,M.rosso);
-(function(){const {g,L}=wallFrame([4.578,6.99],[4.578,10.13],[1,0]);
-  const col=0.13,center=1.04,niche=(L-center-4*col)/2;let x=0;const add=w=>{const s=x;x+=w;return [s,x];};
-  const c1=add(col),n1=add(niche),c2=add(col),cc=add(center),c3=add(col),n2=add(niche),c4=add(col);
-  mesh(lbox(L,1.9,0.03),M.wood,L/2,1.89,0.015,g);
-  [c1,c2,c3,c4].forEach(([a,b])=>{mesh(lbox(b-a,1.9,0.34),M.wood,(a+b)/2,1.89,0.17,g);mesh(lbox(b-a-0.04,1.7,0.01),M.burl,(a+b)/2,1.89,0.345,g);});
-  const bottleGeo=new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.035,0.19],[0.028,0.23],[0.012,0.26],[0.011,0.32],[0.013,0.33],[0.001,0.33]].map(p=>new THREE.Vector2(p[0],p[1])),12);
-  const r=rng(21);
-  [n1,n2].forEach(([a,b])=>{const w=b-a,cx=(a+b)/2;const bl=mesh(lbox(w,1.86,0.01),M.backlit,cx,1.89,0.035,g);bl.castShadow=false;
-    [1.0,1.4,1.8,2.2].forEach(y=>{mesh(lbox(w,0.022,0.3),M.wood,cx,y,0.18,g);for(let bx=a+0.07;bx<b-0.05;bx+=0.085+r()*0.02){const bt=mesh(bottleGeo,M.bottle[Math.floor(r()*5)],bx,y+0.011,0.14+r()*0.06,g);bt.scale.setScalar(0.85+r()*0.2);}});
-    mesh(lbox(w,0.08,0.34),M.wood,cx,2.8,0.17,g);});
-  const [ca,cb]=cc,cx=(ca+cb)/2;
-  mesh(lbox(cb-ca,1.9,0.02),M.burl,cx,1.89,0.04,g);
-  mesh(new THREE.CircleGeometry(0.43,56),M.mirror,cx,1.95,0.052,g);
-  mesh(new THREE.TorusGeometry(0.445,0.024,10,72),M.brass,cx,1.95,0.055,g);
-  [-1,1].forEach(sg=>{const arm=mesh(lbox(0.012,0.012,0.12),M.brass,cx+sg*0.45,1.95,0.1,g);const gl=mesh(new THREE.SphereGeometry(0.055,16,12),M.globe,cx+sg*0.45,1.95,0.16,g);gl.castShadow=false;
-    const gl2=mesh(new THREE.SphereGeometry(0.06,16,12),M.globe,cx+sg*0.36,1.06,0.14,g);gl2.castShadow=false;mesh(new THREE.CylinderGeometry(0.03,0.04,0.06,12),M.brass,cx+sg*0.36,0.97,0.14,g);});
-  mesh(lbox(cb-ca-0.06,0.02,0.16),M.brass,cx,1.36,0.1,g);
-  const glassGeo=new THREE.CylinderGeometry(0.03,0.022,0.1,12);for(let gx=ca+0.1;gx<cb-0.08;gx+=0.075)mesh(glassGeo,M.glassware,gx,1.42,0.1,g).castShadow=false;
-  // coffee machine on the counter
-  mesh(lbox(0.62,0.4,0.42),M.steel,cx,1.14,0.32,g,0.02);mesh(lbox(0.64,0.03,0.44),M.brass,cx,1.355,0.32,g);
-  for(let i=0;i<4;i++)mesh(new THREE.CylinderGeometry(0.045,0.04,0.08,12),M.cloth,cx-0.12+i*0.08,1.41,0.32,g);
-  mesh(lbox(L,0.14,0.44),M.wood,L/2,2.91,0.22,g);})();
+// back bar — plan et devis du menuisier (réf. 26-0880) : 3 498 mm, bas 900 + plan pierre du Zimbabwe 20 mm, haut 1 620 mm
+(function(){const Y_END=10.13,LBB=3.498,DEP=0.60,y0=Y_END-LBB;
+  const {g,L}=wallFrame([4.578,y0],[4.578,Y_END],[1,0]);   // x local = 0 côté entrée 2 (gauche de l'élévation)
+  const oak=M.oak, H0=0.90, TOP=H0+0.02, HU=1.62;
+  // --- bas : vide 580 · Gamko · Gamko · meuble café 1 100 (2 portes + tiroir à marc), portes chêne sur charnières invisibles
+  mesh(lbox(L,0.08,DEP-0.06),M.plinth,L/2,0.04,(DEP-0.06)/2,g);
+  const segs=[['vide',0.58],['gamko',0.905],['gamko',0.905],['cafe',L-0.58-1.81]];let x=0;
+  segs.forEach(([k,w])=>{const cx=x+w/2;
+    if(k==='gamko'){mesh(lbox(w-0.01,H0-0.08,0.02),M.steel,cx,0.08+(H0-0.08)/2,DEP-0.01,g);mesh(lbox(w-0.06,H0-0.2,0.005),M.wcBlack,cx,0.08+(H0-0.08)/2,DEP+0.001,g);mesh(lbox(0.3,0.02,0.02),M.steel,cx,H0-0.08,DEP+0.012,g);}
+    else{mesh(lbox(w-0.006,H0-0.08,DEP-0.02),oak,cx,0.08+(H0-0.08)/2,(DEP-0.02)/2,g);
+      if(k==='cafe'){mesh(lbox(w-0.03,0.003,0.004),M.plinth,cx,H0-0.2,DEP-0.018,g);mesh(lbox(0.003,H0-0.32,0.004),M.plinth,cx,0.08+(H0-0.32)/2,DEP-0.018,g);
+        mesh(lbox(0.16,0.02,0.02),M.brass,cx,H0-0.13,DEP+0.004,g);}
+      else mesh(lbox(0.02,0.16,0.02),M.brass,x+w-0.06,0.55,DEP+0.004,g);}
+    x+=w;});
+  mesh(lbox(L,0.02,DEP+0.02),M.granite,L/2,H0+0.01,(DEP+0.02)/2,g);
+  // --- haut : 4 joues chêne 80 mm (prof. 600, nez en chêne massif), 2 baies 829 à 3 tablettes LED, centre 1 520 avec miroir rond et podium rétroéclairé
+  const JW=0.08,BAY=0.829,CEN=L-4*JW-2*BAY, xs=[0,JW+BAY,2*JW+BAY+CEN,3*JW+2*BAY+CEN];
+  mesh(lbox(L,HU,0.02),M.bbPaint,L/2,TOP+HU/2,0.01,g);                                 // fonds MDF peints
+  xs.forEach(xj=>{mesh(lbox(JW,HU-0.17,DEP),oak,xj+JW/2,TOP+(HU-0.17)/2,DEP/2,g);mesh(lbox(JW+0.01,HU-0.17,0.025),M.oakDark,xj+JW/2,TOP+(HU-0.17)/2,DEP+0.012,g);});
+  mesh(lbox(L,0.17,DEP+0.03),oak,L/2,TOP+HU-0.085,(DEP+0.03)/2,g);mesh(lbox(L,0.02,0.02),M.brass,L/2,TOP+HU-0.17,DEP+0.02,g);   // bandeau haut
+  const bottleGeo=new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.035,0.19],[0.028,0.23],[0.012,0.26],[0.011,0.32],[0.013,0.33],[0.001,0.33]].map(p=>new THREE.Vector2(p[0],p[1])),12);const r=rng(21);
+  [JW,3*JW+BAY+CEN].forEach(bx0=>{const cx=bx0+BAY/2;
+    [0.55,0.93,1.21].forEach(h=>{const y=TOP+h;mesh(lbox(BAY,0.025,DEP-0.02),oak,cx,y,(DEP-0.02)/2+0.02,g);const led=mesh(lbox(BAY,0.01,0.012),M.cove,cx,y+0.02,0.03,g);led.castShadow=false;
+      for(let b=bx0+0.06;b<bx0+BAY-0.05;b+=0.085+r()*0.02){const bt=mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,y+0.0125,0.12+r()*0.1,g);bt.scale.setScalar(0.8+r()*0.15);}});});
+  const cx=2*JW+BAY+CEN/2;
+  mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.025,g).castShadow=false;mesh(new THREE.TorusGeometry(0.45,0.022,10,72),M.brass,cx,TOP+0.93,0.03,g);
+  mesh(lbox(1.50,0.12,0.15),oak,cx,TOP+0.06,0.095,g);const pl=mesh(lbox(1.48,0.005,0.14),M.backlit,cx,TOP+0.122,0.095,g);pl.castShadow=false;      // podium à bouteilles
+  for(let b=cx-0.70;b<cx+0.71;b+=0.068){mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,TOP+0.125,0.07+r()*0.05,g).scale.setScalar(0.92);}
+  // machine à café sur le meuble café (sous la baie de droite)
+  const mx=L-0.55;mesh(lbox(0.62,0.4,0.42),M.steel,mx,TOP+0.2,0.32,g,0.02);mesh(lbox(0.64,0.03,0.44),M.brass,mx,TOP+0.415,0.32,g);
+})();
 
+
+// estrade 15 cm côté service (entre l'arrière-bar et le bar) ; porte coulissante neuve vers la plonge (baie libre 800, coulisse vers la droite côté plonge)
+(function(){const est=[[5.178,6.60],[5.178,10.13]].concat(inner,[[6.158,6.598]]);prism(est,0,0.15,M.estrade);
+  label('Estrade 15 cm',5.62,8.2,0.3);
+  obox(4.44,5.98,0.035,0.90,2.08,0,0,M.oak);mesh(new THREE.BoxGeometry(0.04,0.04,1.75),M.steel,4.44-10.2,2.12,5.85-7.4);
+  label('Porte coulissante 800',4.3,6.14,2.2);label('Plonge',3.95,5.9,0.4,'zone');})();
 /* ---------- Banquettes: channel-tufted leather, boiserie base with brass lines ---------- */
 // brass nailheads: many small domes merged into one mesh
 const studGeo=new THREE.SphereGeometry(0.0062,6,4,0,Math.PI*2,0,Math.PI/2);
@@ -633,7 +648,7 @@ TABLES.forEach(([tx,tz,kind])=>{const lim=kind==='rd'?0.82:0.6,off=kind==='rd'?0
 // structural column (floor to ceiling), clad in boiserie with brass bands
 (function(){const cx=DESSERTE.reduce((s,p)=>s+p[0],0)/DESSERTE.length,cz=DESSERTE.reduce((s,p)=>s+p[1],0)/DESSERTE.length;
   const grow=d=>DESSERTE.map(([x,z])=>{const l=Math.hypot(x-cx,z-cz);return [x+(x-cx)/l*d,z+(z-cz)/l*d];});
-  prism(DESSERTE,0,HC,M.wall);prism(grow(0.025),0,0.12,M.plinth);prism(grow(0.015),0.94,0.025,M.brass);prism(grow(0.03),2.74,0.12,M.wood);prism(grow(0.012),2.70,0.02,M.brass);})();
+  prism(DESSERTE,0,HC,M.wall);prism(grow(0.025),0,0.12,M.plinth);prism(grow(0.015),0.94,0.025,M.brass);prism(grow(0.03),2.40,0.12,M.wood);prism(grow(0.012),2.36,0.02,M.brass);})();
 (function(){const ang=angOf(1,-0.031);
   // antique rosewood upright (after the photo): case, recessed panels, key cheeks, open music rest, brass double sconces, carved consoles
   const P=new THREE.Group();P.position.copy(V(13.25,4.91));P.rotation.y=ang;scene.add(P);const W=M.rosewood;
@@ -692,8 +707,8 @@ function chandelier(x,z,yb){const g=new THREE.Group();g.position.copy(V(x,z,yb))
   const core=mesh(new THREE.SphereGeometry(0.09,16,12),M.opal,0,0.2,0,g);core.castShadow=false;
   const rod=HC-yb-0.55;mesh(new THREE.CylinderGeometry(0.01,0.01,rod,8),M.brass,0,0.55+rod/2,0,g);mesh(new THREE.CylinderGeometry(0.1,0.1,0.02,24),M.brass,0,HC-yb-0.01,0,g);
   PENDANTS.push(g);const l=new THREE.PointLight(0xffd29a,1.0,5,2);l.position.set(0,0.15,0);g.add(l);LIGHTS.push({l,night:1.25,day:0.3});}
-[0.3,0.7].forEach(t=>{const [p]=outN(t);const q=nearest(p,inner);chandelier((p[0]+q[0])/2,(p[1]+q[1])/2,2.05);});
-drum(9.75,7.7,0.27,2.2,true);drum(11.48,7.83,0.27,2.2,true);drum(12.77,6.63,0.27,2.2,true);drum(14.70,9.08,0.24,2.2,true);drum(12.7,9.45,0.22,2.25,false);drum(15.2,5.6,0.22,2.25,true);
+[0.3,0.7].forEach(t=>{const [p]=outN(t);const q=nearest(p,inner);chandelier((p[0]+q[0])/2,(p[1]+q[1])/2,1.88);});
+drum(9.75,7.7,0.27,1.95,true);drum(11.48,7.83,0.27,1.95,true);drum(12.77,6.63,0.27,1.95,true);drum(14.70,9.08,0.24,1.95,true);drum(12.7,9.45,0.22,2.0,false);drum(15.2,5.6,0.22,2.0,true);
 
 /* ---------- Exterior: burgundy shopfront, awnings, lanterns, olive trees, terrace, building above ---------- */
 const RC=[10.5,7.4];

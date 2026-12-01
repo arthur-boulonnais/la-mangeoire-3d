@@ -14,7 +14,7 @@ pdfmetrics.registerFont(TTFont('S', F + 'DejaVuSans.ttf')); pdfmetrics.registerF
 W, H = landscape(A4)
 INK = HexColor('#1f1a17'); GREY = HexColor('#8a837c'); LGREY = HexColor('#d8d3cd'); BLUE = HexColor('#1d4e89'); RED = HexColor('#a3202b')
 C_DECO = HexColor('#b5414c'); C_WP = HexColor('#d98fa0'); C_PAINT = HexColor('#8a5a3c'); C_GLASS = HexColor('#5aa0c8'); C_JOIN = HexColor('#c9b49a')
-HC = 3.00  # hypothèse
+HC = 2.65  # 2,50 m sur l'estrade de 15 cm (plan du menuisier)
 
 fr = lambda v, d=2: f"{v:.{d}f}".replace('.', ',')
 c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle('La Mangeoire — plans et métrés peintre'); page = [0]
@@ -27,7 +27,7 @@ def header(title, sub):
     T(12*mm, H-13*mm, 'La Mangeoire — ' + title, 14, 'SB'); T(12*mm, H-18.5*mm, sub, 8, 'S', GREY)
     T(W-12*mm, H-13*mm, f'Plans peintre · page {page[0]}/4', 8, 'S', GREY, 'r')
     c.setStrokeColor(LGREY); c.setLineWidth(0.5); c.line(12*mm, H-21*mm, W-12*mm, H-21*mm)
-    T(12*mm, 7*mm, "Longueurs mesurées sur le plan Kieffer Menuiserie (éch. 1/50, A3, indice A du 11/09/2026). Hauteur sous plafond NON relevée : 3,00 m pris par hypothèse. Tout est à vérifier sur place avant commande.", 6.5, 'S', RED)
+    T(12*mm, 7*mm, "Longueurs mesurées sur le plan Kieffer Menuiserie (éch. 1/50, A3, indice A du 11/09/2026). Hauteur sous plafond 2,65 m déduite du plan du menuisier (2,50 m sur l'estrade de 15 cm). Tout est à vérifier sur place avant commande.", 6.5, 'S', RED)
 
 # ---- wall faces (room side), from the 1/50 plan ----
 P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(11.807,10.08),(11.441,10.425),(14.942,10.416),(16.167,8.769),(16.216,8.805),(16.48,7.925),(16.453,7.923),(16.658,4.733),(14.548,4.549),(14.514,4.942),(14.065,4.932),(14.099,4.553),(12.45,4.604),(11.72,5.309),(7.391,5.37),(6.667,5.381),(6.335,5.385),(6.346,5.643),(5.582,5.654),(5.565,5.395),(5.393,5.397),(4.578,5.40)]
@@ -116,12 +116,12 @@ T(sx, sy-3.5*mm, '0', 6.5); T(sx+5*SC, sy-3.5*mm, '5 m', 6.5, 'S', INK, 'c'); T(
 c.showPage()
 
 # ================= page 2 : tableau =================
-header('Tableau des murs et finitions', "Longueurs côté salle, ouvertures et finition prévue par la maquette · surfaces calculées avec H = 3,00 m (hypothèse)")
-FIN = {'deco': 'Boiserie 0–0,95 · velours / miroirs 0,95–2,67 · corniche bois 2,67–2,86 · peinture au-dessus',
-       'wp': 'Boiserie 0–0,95 · PAPIER PEINT 0,95–2,67 · corniche bois 2,67–2,86 · peinture au-dessus',
-       'paint': 'Peinture toute hauteur, teinte « brun boiserie »', 'glass': 'Allège bois 0–0,90 · vitrage 0,90–2,60 · imposte peinte 2,60–plafond',
-       'open': '—', 'mix': 'Peinture sur 1,59 m visibles ; reste caché par l\'arrière-bar', 'mix2': 'Peinture sur 0,78 m visibles (entre arrière-bar et bar)'}
-NOTE = {'M1': "ancienne porte de service (0,82 m) à reboucher, derrière l'arrière-bar", 'M2': 'arrière-bar 0,63 m · zone service 0,78 m · bar 0,65 m',
+header('Tableau des murs et finitions', "Longueurs côté salle, ouvertures et finition prévue par la maquette · surfaces calculées avec H = 2,65 m")
+FIN = {'deco': 'Boiserie 0–0,95 · velours / miroirs 0,95–2,31 · corniche bois 2,31–2,50 · peinture au-dessus',
+       'wp': 'Boiserie 0–0,95 · PAPIER PEINT 0,95–2,31 · corniche bois 2,31–2,50 · peinture au-dessus',
+       'paint': 'Peinture toute hauteur, teinte « brun boiserie »', 'glass': 'Allège bois 0–0,90 · vitrage 0,90–2,30 · imposte peinte 2,30–plafond',
+       'open': '—', 'mix': 'Peinture sur 0,43 m visibles + tableaux de la porte coulissante ; reste caché par l\'arrière-bar', 'mix2': 'Peinture sur 0,81 m visibles (au-dessus de l\'estrade)'}
+NOTE = {'M1': "porte coulissante neuve 800 vers la plonge ; ancienne porte (0,82 m) à reboucher derrière l'arrière-bar (3,50 m)", 'M2': 'arrière-bar 0,60 m · estrade 0,81 m · bar 0,65 m',
         'F1': 'porte 0,82 m + vitrines 0,50 m et 1,74 m', 'M7': '4 panneaux ≈ 1,06 m (velours, miroir, velours, miroir) · 2 appliques', 'M5': '1 applique',
         'M6': '1 applique', 'M3': '1 panneau velours', 'F4': 'imposte 2,25–plafond', 'O1': 'tableaux 0,20 m de chaque côté', 'O2': 'dont 0,08 m de mur plein'}
 cols = [12*mm, 24*mm, 92*mm, 112*mm, 222*mm]
@@ -168,9 +168,9 @@ def dim(x, ys):
     for v in ys: T(x + 2*mm, BY + v*K - 1*mm, fr(v), 5.8, 'S', GREY)
 BY = 30*mm; bw = 26*mm
 TYPES = [
- ('Mur habillé velours / miroirs', 'M3, M7 (et M2 caché)', [(0, .95, C_JOIN, 'boiserie'), (.95, 2.67, C_DECO, 'velours / miroirs'), (2.67, 2.86, C_JOIN, 'corniche'), (2.86, 3.0, C_PAINT, '')], [0, .95, 2.67, 2.86, 3.0]),
- ('Mur habillé papier peint', 'M5, M6 (coin piano)', [(0, .95, C_JOIN, 'boiserie'), (.95, 2.67, C_WP, 'papier peint'), (2.67, 2.86, C_JOIN, 'corniche'), (2.86, 3.0, C_PAINT, '')], [0, .95, 2.67, 2.86, 3.0]),
- ('Façade vitrée (côté salle)', 'F1, F2, F3, F5, F6', [(0, .90, C_JOIN, 'allège bois'), (.90, 2.60, HexColor('#cfe3ee'), 'vitrage'), (2.60, 3.0, C_PAINT, 'imposte')], [0, .90, 2.60, 3.0]),
+ ('Mur habillé velours / miroirs', 'M3, M7 (et M2 caché)', [(0, .95, C_JOIN, 'boiserie'), (.95, 2.31, C_DECO, 'velours / miroirs'), (2.31, 2.50, C_JOIN, 'corniche'), (2.50, 2.65, C_PAINT, '')], [0, .95, 2.31, 2.50, 2.65]),
+ ('Mur habillé papier peint', 'M5, M6 (coin piano)', [(0, .95, C_JOIN, 'boiserie'), (.95, 2.31, C_WP, 'papier peint'), (2.31, 2.50, C_JOIN, 'corniche'), (2.50, 2.65, C_PAINT, '')], [0, .95, 2.31, 2.50, 2.65]),
+ ('Façade vitrée (côté salle)', 'F1, F2, F3, F5, F6', [(0, .90, C_JOIN, 'allège bois'), (.90, 2.30, HexColor('#cfe3ee'), 'vitrage'), (2.30, 2.65, C_PAINT, 'imposte')], [0, .90, 2.30, 2.65]),
  ('Peinture toute hauteur', 'M1, M2 visibles, M4, M8, M9, P1, poteau', [(0, 3.0, C_PAINT, 'peinture')], [0, 3.0]),
 ]
 for k, (tt, which, bands, ys) in enumerate(TYPES):
@@ -178,7 +178,7 @@ for k, (tt, which, bands, ys) in enumerate(TYPES):
     for (a, b, col, lab) in bands: band(x, a, b, bw, col, lab, white if col in (C_DECO, C_PAINT) else INK)
     dim(x - 3*mm, ys); T(x + bw/2, BY + 3.0*K + 6*mm, tt, 7.5, 'SB', INK, 'c'); T(x + bw/2, BY + 3.0*K + 2.2*mm, which, 6.3, 'S', GREY, 'c')
     c.setStrokeColor(INK); c.setLineWidth(0.8); c.line(x-6*mm, BY, x+bw+4*mm, BY)
-T(26*mm, BY - 6*mm, "Filet laiton à 0,95 m sur les murs habillés · corniche bois avec ruban LED (éclairage indirect) de 2,67 à 2,86 m · le haut de mur au-dessus de la corniche prend la teinte du plafond.", 6.8)
+T(26*mm, BY - 6*mm, "Filet laiton à 0,95 m sur les murs habillés · corniche bois avec ruban LED (éclairage indirect) de 2,31 à 2,50 m · le haut de mur au-dessus de la corniche prend la teinte du plafond.", 6.8)
 # colours
 cy = 20*mm
 COLS = [('#3a2216', 'Plafond et haut de mur', 'brun très foncé, mat (proche RAL 8017)'), ('#4a2c1f', 'Peinture murs / poteau / impostes', 'brun « boiserie » (proche RAL 8017), velours ou satin'),
@@ -192,18 +192,18 @@ T(222*mm, BY + 3.0*K - 48*mm, 'Teintes indicatives d\'après l\'écran :', 6.5, 
 c.showPage()
 
 # ================= page 4 : surfaces =================
-header('Récapitulatif des surfaces', "Calculé avec une hauteur sous plafond de 3,00 m (HYPOTHÈSE) · surfaces nettes, sans majoration pour pertes")
+header('Récapitulatif des surfaces', "Calculé avec une hauteur sous plafond de 2,65 m (2,50 m sur l'estrade de 15 cm) · surfaces nettes, sans majoration pour pertes")
 WP_L = L(16) + L(17)
-paint_full = {'M1 (partie visible)': 1.59, 'M2 (zone service visible)': 0.78, 'M4': sum(L(i) for i in (13, 14, 15)), 'M8': L(20), 'M9': sum(L(i) for i in (21, 22, 23, 24)), 'P1': sum(L(i) for i in (3, 4, 5)), 'Poteau': 3.207}
+paint_full = {'M1 (partie visible)': 0.43, 'M2 (au-dessus de l\'estrade)': 0.81, 'M4': sum(L(i) for i in (13, 14, 15)), 'M8': L(20), 'M9': sum(L(i) for i in (21, 22, 23, 24)), 'P1': sum(L(i) for i in (3, 4, 5)), 'Poteau': 3.207}
 deco_top = L(2) + L(18) + WP_L
 glass = [L(1), L(6), L(7), L(11), L(12)]
 rows = []
 for k, v in paint_full.items(): rows.append(('Peinture murs toute hauteur — ' + k, f'{fr(v)} m × {fr(HC)} m', v*HC))
-rows.append(('Haut de mur au-dessus des corniches (M3, M5, M6, M7)', f'{fr(deco_top)} m × {fr(HC-2.86)} m', deco_top*(HC-2.86)))
-rows.append(('Impostes au-dessus des vitrines (F1, F2, F3, F5, F6)', f'{fr(sum(glass))} m × {fr(HC-2.60)} m', sum(glass)*(HC-2.60)))
+rows.append(('Haut de mur au-dessus des corniches (M3, M5, M6, M7)', f'{fr(deco_top)} m × {fr(HC-2.50)} m', deco_top*(HC-2.50)))
+rows.append(('Impostes au-dessus des vitrines (F1, F2, F3, F5, F6)', f'{fr(sum(glass))} m × {fr(HC-2.30)} m', sum(glass)*(HC-2.30)))
 rows.append(('Imposte au-dessus de l\'entrée 1 (F4)', f'{fr(L(9))} m × {fr(HC-2.25)} m', L(9)*(HC-2.25)))
 paint_tot = sum(r[2] for r in rows)
-rows2 = [('Plafond salle (poteau déduit)', f'{fr(59.57)} − {fr(0.53)} m²', 59.04), ('Papier peint coin piano (M5 + M6)', f'{fr(WP_L)} m × {fr(1.70)} m', WP_L*1.70)]
+rows2 = [('Plafond salle (poteau déduit)', f'{fr(59.57)} − {fr(0.53)} m²', 59.04), ('Papier peint coin piano (M5 + M6)', f'{fr(WP_L)} m × {fr(1.36)} m', WP_L*1.36)]
 y = H-32*mm
 T(14*mm, y, 'Poste', 7.5, 'SB', GREY); T(160*mm, y, 'Calcul', 7.5, 'SB', GREY); T(W-14*mm, y, 'Surface', 7.5, 'SB', GREY, 'r'); y -= 2*mm; c.setStrokeColor(LGREY); c.line(12*mm, y, W-12*mm, y)
 for name, calc, s in rows:
@@ -214,10 +214,10 @@ for name, calc, s in rows2:
     y -= 7*mm; T(14*mm, y, name, 8.5, 'SB'); T(160*mm, y, calc, 7.5, 'S', GREY); T(W-14*mm, y, fr(s) + ' m²', 9, 'SB', BLUE, 'r')
 y -= 10*mm
 T(14*mm, y, 'À vérifier ou à mesurer sur place avant le devis du peintre :', 8.5, 'SB', RED)
-for k, s in enumerate(["Hauteur sous plafond réelle (toutes les surfaces ci-dessus changent avec elle : ± 10 cm = ± " + fr((sum(paint_full.values()))*0.10) + " m² sur les murs peints toute hauteur).",
-                       "Hauteurs des boiseries (0,95 m), du vitrage (2,60 m), de la corniche (2,67–2,86 m) et des portes : ce sont des choix de la maquette, pas des relevés.",
+for k, s in enumerate(["Hauteur sous plafond : 2,65 m d'après le menuisier, à confirmer par une mesure (toutes les surfaces ci-dessus changent avec elle : ± 10 cm = ± " + fr((sum(paint_full.values()))*0.10) + " m² sur les murs peints toute hauteur).",
+                       "Hauteurs des boiseries (0,95 m), du vitrage (2,30 m), de la corniche (2,31–2,50 m) et des portes : ce sont des choix de la maquette, pas des relevés.",
                        "Qui fait quoi : boiseries, corniches et allèges (menuisier), velours (tapissier), miroirs (miroitier), papier peint (peintre ou poseur).",
-                       "Ancienne porte de service sur M1 à reboucher avant peinture (cachée ensuite par l'arrière-bar).",
+                       "Ancienne porte de service sur M1 à reboucher avant peinture (cachée par l'arrière-bar) ; nouvelle porte coulissante 800 vers la plonge à côté.",
                        "Les faces du pilier P1 et du massif M9 sont mesurées au plan : relever leurs faces réelles (habillage éventuel).",
                        "Plafond : surface de la salle seule (cuisine et WC non compris)."]):
     T(18*mm, y - (k+1)*5.2*mm, '• ' + s, 7.3)

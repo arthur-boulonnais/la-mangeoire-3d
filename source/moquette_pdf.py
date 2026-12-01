@@ -36,9 +36,9 @@ P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(
 L = lambda i: math.dist(P[i], P[(i+1) % len(P)])
 POTEAU = [(13.871,7.049),(14.334,7.084),(14.277,7.772),(13.82,8.198),(13.492,7.857),(13.824,7.546)]
 BARP = [tuple(p) for p in BAR['inner'] + BAR['outer']]
-BACK = [(4.578,6.99),(5.21,6.99),(5.21,10.13),(4.578,10.13)]
+BACK = [(4.578,6.632),(5.178,6.632),(5.178,10.13),(4.578,10.13)]
 inner = [tuple(p) for p in BAR['inner']]
-SERVICE = [(5.21,6.99),(5.21,10.13)] + inner + [(6.196,6.99)]
+SERVICE = [(5.178,6.60),(5.178,10.13)] + inner + [(6.158,6.598)]
 A_room = area(P); A_pot = area(POTEAU); A_bar = area(BARP); A_back = area(BACK); A_serv = area(SERVICE)
 A_full = A_room - A_pot; A_noFurn = A_full - A_bar - A_back; A_salle = A_noFurn - A_serv
 
@@ -89,12 +89,12 @@ dimline((17.0, 4.549), (17.0, 10.425), 'largeur hors tout 5,88 m')
 dimline((10.0, 5.33), (10.0, 10.09), '4,76 m')
 dimline((12.9, 4.59), (12.9, 10.42), '5,83 m')
 T(*Q(13.25, 8.55), 'poteau', 6, 'SB', INK, 'c'); T(*Q(6.0, 8.6), 'bar', 6.5, 'SB', INK, 'c'); T(*Q(4.9, 8.6), 'arrière-', 6, 'S', INK, 'c'); T(*Q(4.9, 8.8), 'bar', 6, 'S', INK, 'c')
-T(*Q(5.55, 7.6), 'zone', 6, 'S', GREY, 'c'); T(*Q(5.55, 7.8), 'service', 6, 'S', GREY, 'c')
+T(*Q(5.6, 7.6), 'estrade', 6, 'S', GREY, 'c'); T(*Q(5.6, 7.8), '15 cm', 6, 'S', GREY, 'c')
 T(*Q(7.03, 4.95), 'WC', 7, 'SB', GREY, 'c'); T(*Q(4.4, 4.7), 'CUISINE', 7, 'SB', GREY)
 T(*Q(8.3, 7.9), 'MOQUETTE', 11, 'SB', HexColor('#a8875b'), 'c')
 # legend + scale
 lx, ly = 16*mm, 26*mm
-for k, (col, txt, dash) in enumerate([(CARPET, 'Moquette léopard', None), (SERV, 'Zone service derrière le bar : à décider', (2, 1.5)), (EXCL, 'Pas de moquette (bar, arrière-bar, poteau)', None), (RED, 'Seuil / barre de seuil', None)]):
+for k, (col, txt, dash) in enumerate([(CARPET, 'Moquette léopard', None), (SERV, 'Estrade 15 cm côté service (pas de moquette)', (2, 1.5)), (EXCL, 'Pas de moquette (bar, arrière-bar, poteau)', None), (RED, 'Seuil / barre de seuil', None)]):
     x = lx + k*66*mm; c.setFillColor(col); c.setStrokeColor(GREY if col != RED else RED); c.setLineWidth(0.5)
     if dash: c.setDash(*dash)
     c.rect(x, ly, 8*mm, 3*mm, fill=1, stroke=1); c.setDash(); T(x+10*mm, ly+0.6*mm, txt, 7.2)
@@ -108,13 +108,14 @@ c.showPage()
 header('Surfaces et points à régler', "Surfaces nettes calculées sur le plan (sans chutes) · la quantité à commander dépend de la largeur du rouleau et du raccord du motif")
 y = H-34*mm
 T(14*mm, y, 'Surface', 8, 'SB', GREY); T(W-14*mm, y, 'm²', 8, 'SB', GREY, 'r'); y -= 2*mm; c.setStrokeColor(LGREY); c.line(12*mm, y, W-12*mm, y)
-rows = [('Salle entière (contour des murs)', A_room, False), ('− poteau', -A_pot, False), ('− bar', -A_bar, False), ('− arrière-bar', -A_back, False)]
+rows = [('Salle entière (contour des murs)', A_room, False), ('− poteau', -A_pot, False), ('− bar', -A_bar, False), ('− arrière-bar (3,50 × 0,60 m)', -A_back, False)]
 for name, v, b in rows:
     y -= 6.5*mm; T(14*mm, y, name, 8.5); T(W-14*mm, y, fr(v), 9, 'S', INK, 'r')
 y -= 3*mm; c.line(12*mm, y, W-12*mm, y)
-y -= 7*mm; T(14*mm, y, 'Option A — moquette partout, zone service derrière le bar comprise', 9.5, 'SB'); T(W-14*mm, y, fr(A_noFurn), 11, 'SB', BLUE, 'r')
-y -= 8*mm; T(14*mm, y, 'Option B — sans la zone service (' + fr(A_serv) + ' m², sol dur conseillé : eau, passages)', 9.5, 'SB'); T(W-14*mm, y, fr(A_salle), 11, 'SB', BLUE, 'r')
-y -= 9*mm; T(14*mm, y, 'Avec 10 % de chutes : option A ≈ ' + fr(A_noFurn*1.1, 1) + ' m² · option B ≈ ' + fr(A_salle*1.1, 1) + ' m² (indicatif ; le poseur calcule selon son calepinage).', 8.5, 'S', INK)
+y -= 6.5*mm; T(14*mm, y, '− estrade côté service (15 cm, pas de moquette)', 8.5); T(W-14*mm, y, fr(-A_serv), 9, 'S', INK, 'r')
+y -= 3*mm; c.line(12*mm, y, W-12*mm, y)
+y -= 8*mm; T(14*mm, y, 'Surface à moquetter', 10, 'SB'); T(W-14*mm, y, fr(A_salle), 12, 'SB', BLUE, 'r')
+y -= 9*mm; T(14*mm, y, 'Avec 10 % de chutes : ≈ ' + fr(A_salle*1.1, 1) + ' m² (indicatif ; le poseur calcule selon son calepinage et le raccord du motif).', 8.5, 'S', INK)
 y -= 14*mm
 T(14*mm, y, 'Dimensions utiles', 9.5, 'SB'); y -= 6*mm
 for s in ["Longueur hors tout : 12,08 m (mur côté cuisine → vitrine de droite).",
@@ -124,7 +125,7 @@ for s in ["Longueur hors tout : 12,08 m (mur côté cuisine → vitrine de droit
     T(18*mm, y, '• ' + s, 8); y -= 5*mm
 y -= 6*mm
 T(14*mm, y, 'À régler avec le poseur', 9.5, 'SB', RED); y -= 6*mm
-for s in ["Zone service derrière le bar : moquette ou sol dur ? (option A ou B ci-dessus).",
+for s in ["Estrade côté service (15 cm) : revêtement de l'estrade à prévoir à part ; la moquette s'arrête au pied de l'estrade.",
           "Bar et arrière-bar : posés sur la moquette ou sur la chape ? Ici, la moquette s'arrête au pied des meubles.",
           "Seuils (en rouge) : entrée 1 (0,92 m), entrée 2 (0,82 m), porte cuisine (0,82 m), porte WC (0,72 m, côté WC sol en marbre).",
           "Motif léopard : raccord du motif à prévoir entre les lés ; sens de pose conseillé dans la longueur de la salle.",
