@@ -119,7 +119,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
   <section>
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
-      <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets, lustre en cristal.</li>
+      <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; pas de lustre au-dessus.</li>
       <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 tablettes LED, miroir rond et podium à bouteilles rétroéclairé au centre.</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
@@ -708,7 +708,7 @@ function chandelier(x,z,yb){const g=new THREE.Group();g.position.copy(V(x,z,yb))
   const core=mesh(new THREE.SphereGeometry(0.09,16,12),M.opal,0,0.2,0,g);core.castShadow=false;
   const rod=HC-yb-0.55;mesh(new THREE.CylinderGeometry(0.01,0.01,rod,8),M.brass,0,0.55+rod/2,0,g);mesh(new THREE.CylinderGeometry(0.1,0.1,0.02,24),M.brass,0,HC-yb-0.01,0,g);
   PENDANTS.push(g);const l=new THREE.PointLight(0xffd29a,1.0,5,2);l.position.set(0,0.15,0);g.add(l);LIGHTS.push({l,night:1.25,day:0.3});}
-[0.3,0.7].forEach(t=>{const [p]=outN(t);const q=nearest(p,inner);chandelier((p[0]+q[0])/2,(p[1]+q[1])/2,1.88);});
+// lustres au-dessus du bar retirés (demande du 01/12)
 drum(9.75,7.7,0.27,1.95,true);drum(11.48,7.83,0.27,1.95,true);drum(12.77,6.63,0.27,1.95,true);drum(14.70,9.08,0.24,1.95,true);drum(12.7,9.45,0.22,2.0,false);drum(15.2,5.6,0.22,2.0,true);
 
 /* ---------- Exterior: burgundy shopfront, awnings, lanterns, olive trees, terrace, building above ---------- */
