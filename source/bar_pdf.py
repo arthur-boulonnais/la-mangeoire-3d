@@ -69,7 +69,7 @@ for s in SOLID: poly(s, fill=WALL, stroke=GREY, lw=0.4)
 for (a, b) in [((6.627, 10.14), (9.694, 10.10)), ((6.627, 10.19), (9.694, 10.155))]:
     c.setStrokeColor(GREY); c.setLineWidth(0.5); c.line(*P(*a), *P(*b))
 # kitchen sliding door + WC door
-c.setStrokeColor(GREY); c.setLineWidth(1.2); c.line(*P(4.66, 5.35), *P(5.39, 5.35)); c.line(*P(6.67, 5.28), *P(7.39, 5.28))
+c.setStrokeColor(GREY); c.setLineWidth(1.2); c.line(*P(5.29, 5.66), *P(5.29, 6.56)); c.line(*P(6.67, 5.28), *P(7.39, 5.28))
 # neighbouring furniture (grey)
 for (tx, tz) in [(8.62, 6.25), (9.22, 6.25), (8.42, 9.19), (9.02, 9.19)]:
     poly([(tx-.3, tz-.3), (tx+.3, tz-.3), (tx+.3, tz+.3), (tx-.3, tz+.3)], fill=white, stroke=LIGHT, lw=0.5)
@@ -96,7 +96,7 @@ for i, (sx, sz) in enumerate(R['stools']):
 c.restoreState()
 # frame and room labels
 c.setStrokeColor(LIGHT); c.setLineWidth(0.4); c.rect(bx0, by0, bx1-bx0, by1-by0)
-note(*P(4.25, 5.75), 'CUISINE', 7, GREY, True); note(*P(6.75, 5.12), 'WC', 7, GREY, True)
+note(*P(4.7, 6.0), 'PLONGE', 7, GREY, True); note(*P(5.42, 6.2), 'porte coulissante 800', 6, GREY); note(*P(6.75, 5.12), 'WC', 7, GREY, True)
 note(*P(7.3, 10.8), 'ENTRÉE 2 (façade)', 7, GREY, True); note(*P(4.62, 8.6), 'ARRIÈRE-', 6.5, INK, True); note(*P(4.62, 8.75), 'BAR', 6.5, INK, True)
 note(*P(6.32, 8.25), 'BAR', 9, RED, True, 'c'); note(*P(5.55, 8.0), 'service', 6.5, GREY, False, 'c'); note(*P(7.2, 9.95), 'côté clients', 6.5, GREY, False, 'c')
 note(*P(8.92, 6.25), 'table de 4 (A1)', 6, GREY, False, 'c'); note(*P(8.72, 9.19), 'rangée D1', 6, GREY, False, 'c')

@@ -32,7 +32,7 @@ def area(poly):
     return abs(a)/2
 
 # inner outline of the dining room (room side of every wall), threshold lines across the doors
-P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(11.807,10.08),(11.441,10.425),(14.942,10.416),(16.167,8.769),(16.216,8.805),(16.48,7.925),(16.453,7.923),(16.658,4.733),(14.548,4.549),(14.514,4.942),(14.065,4.932),(14.099,4.553),(12.45,4.604),(11.72,5.309),(7.391,5.37),(6.667,5.381),(6.335,5.385),(6.346,5.643),(5.582,5.654),(5.565,5.395),(5.393,5.397),(4.578,5.40)]
+P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(11.807,10.08),(11.441,10.425),(14.942,10.416),(16.167,8.769),(16.216,8.805),(16.48,7.925),(16.453,7.923),(16.658,4.733),(14.548,4.549),(14.514,4.942),(14.065,4.932),(14.099,4.553),(12.45,4.604),(11.72,5.309),(7.391,5.37),(6.667,5.381),(6.335,5.385),(6.346,5.643),(5.582,5.654),(5.565,5.395),(5.393,5.397),(5.39,6.632),(4.578,6.632)]
 L = lambda i: math.dist(P[i], P[(i+1) % len(P)])
 POTEAU = [(13.871,7.049),(14.334,7.084),(14.277,7.772),(13.82,8.198),(13.492,7.857),(13.824,7.546)]
 BARP = [tuple(p) for p in BAR['inner'] + BAR['outer']]
@@ -62,7 +62,7 @@ poly(BACK, fill=EXCL, stroke=INK, lw=0.6); poly(BARP, fill=EXCL, stroke=INK, lw=
 poly(P, fill=None, stroke=INK, lw=1.1)
 c.restoreState()
 # thresholds (doors) in red
-for (a, b, lab) in [((7.391,5.37),(6.667,5.381),'seuil WC 0,72'), ((5.393,5.397),(4.578,5.40),'seuil cuisine 0,82'), ((7.127,10.12),(7.95,10.11),'seuil entrée 2 0,82'), ((16.216,8.805),(16.48,7.925),'seuil entrée 1 0,92')]:
+for (a, b, lab) in [((7.391,5.37),(6.667,5.381),'seuil WC 0,72'), ((5.39,5.76),(5.39,6.56),'seuil plonge 0,80'), ((7.127,10.12),(7.95,10.11),'seuil entrée 2 0,82'), ((16.216,8.805),(16.48,7.925),'seuil entrée 1 0,92')]:
     c.setStrokeColor(RED); c.setLineWidth(2.2); c.line(*Q(*a), *Q(*b))
 CEN = (10.5, 7.5)
 def face_label(a, b, text, off=0.22, size=6.3, col=BLUE):
@@ -90,11 +90,11 @@ dimline((10.0, 5.33), (10.0, 10.09), '4,76 m')
 dimline((12.9, 4.59), (12.9, 10.42), '5,83 m')
 T(*Q(13.25, 8.55), 'poteau', 6, 'SB', INK, 'c'); T(*Q(6.0, 8.6), 'bar', 6.5, 'SB', INK, 'c'); T(*Q(4.9, 8.6), 'arrière-', 6, 'S', INK, 'c'); T(*Q(4.9, 8.8), 'bar', 6, 'S', INK, 'c')
 T(*Q(5.6, 7.6), 'estrade', 6, 'S', GREY, 'c'); T(*Q(5.6, 7.8), '15 cm', 6, 'S', GREY, 'c')
-T(*Q(7.03, 4.95), 'WC', 7, 'SB', GREY, 'c'); T(*Q(4.4, 4.7), 'CUISINE', 7, 'SB', GREY)
+T(*Q(7.03, 4.95), 'WC', 7, 'SB', GREY, 'c'); T(*Q(4.4, 4.7), 'CUISINE', 7, 'SB', GREY); T(*Q(4.75, 6.0), 'PLONGE', 7, 'SB', GREY)
 T(*Q(8.3, 7.9), 'MOQUETTE', 11, 'SB', HexColor('#a8875b'), 'c')
 # legend + scale
 lx, ly = 16*mm, 26*mm
-for k, (col, txt, dash) in enumerate([(CARPET, 'Moquette léopard', None), (SERV, 'Estrade 15 cm côté service (pas de moquette)', (2, 1.5)), (EXCL, 'Pas de moquette (bar, arrière-bar, poteau)', None), (RED, 'Seuil / barre de seuil', None)]):
+for k, (col, txt, dash) in enumerate([(CARPET, 'Moquette léopard', None), (SERV, 'Estrade 15 cm (sans moquette)', (2, 1.5)), (EXCL, 'Pas de moquette (bar, arrière-bar, poteau)', None), (RED, 'Seuil / barre de seuil', None)]):
     x = lx + k*66*mm; c.setFillColor(col); c.setStrokeColor(GREY if col != RED else RED); c.setLineWidth(0.5)
     if dash: c.setDash(*dash)
     c.rect(x, ly, 8*mm, 3*mm, fill=1, stroke=1); c.setDash(); T(x+10*mm, ly+0.6*mm, txt, 7.2)
@@ -127,7 +127,7 @@ y -= 6*mm
 T(14*mm, y, 'À régler avec le poseur', 9.5, 'SB', RED); y -= 6*mm
 for s in ["Estrade côté service (15 cm) : revêtement de l'estrade à prévoir à part ; la moquette s'arrête au pied de l'estrade.",
           "Bar et arrière-bar : posés sur la moquette ou sur la chape ? Ici, la moquette s'arrête au pied des meubles.",
-          "Seuils (en rouge) : entrée 1 (0,92 m), entrée 2 (0,82 m), porte cuisine (0,82 m), porte WC (0,72 m, côté WC sol en marbre).",
+          "Seuils (en rouge) : entrée 1 (0,92 m), entrée 2 (0,82 m), porte coulissante plonge (0,80 m), porte WC (0,72 m, côté WC sol en marbre).",
           "Motif léopard : raccord du motif à prévoir entre les lés ; sens de pose conseillé dans la longueur de la salle.",
           "Les WC (damier marbre) et la cuisine (carrelage) ne sont pas comptés."]:
     T(18*mm, y, '• ' + s, 8); y -= 5*mm

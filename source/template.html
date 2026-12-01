@@ -124,12 +124,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond brun avec éclairage indirect en corniche.</li>
-      <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Porte coulissante neuve (baie libre 800) vers la plonge, qui coulisse vers la droite.</li>
+      <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> cuir anthracite cloutées : A1 3,80 m (une table de 4 et une de 6) · D1 3,00 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (13,725 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
       <li><b>Chaises de bar</b> : 6 Dipo 80 cm. La chaise n° 1 gêne le passage vers la cuisine et les WC, à décaler ou supprimer.</li>
-      <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe tout le mur côté cuisine ; accès cuisine par la porte coulissante.</li>
+      <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe le mur côté cuisine ; un retour de mur le ferme côté plonge.</li>
     </ul>
   </section>
 </aside>
@@ -375,7 +375,6 @@ FACADES.forEach(f=>{
   obox(cx,cz,L,0.02,2.25,0,ang,M.glass).castShadow=false;obox(cx,cz,L,0.16,HC-2.25,2.25,ang,M.wall);[a,b].forEach(p=>obox(p[0],p[1],0.06,0.07,2.25,0,ang,M.brass));})();
 // doors (closed): WC, service door, kitchen sliding door
 obox(7.03,5.30,0.72,0.04,2.1,0,angOf(1,-0.014),M.wood);
-obox(5.02,5.28,0.76,0.035,2.1,0,0,M.wood);
 /* ---------- WC : carré 2,00 × 2,00 m relevé sur place ; cabinet 1,29 × 1,04 m dans l'angle cuisine/fond ; lavabo côté cuisine dans les 96 cm ---------- */
 (function(){
   const X0=5.39,X1=7.39,Y0=3.18,Y1=5.18,T=0.10;           // intérieur de la pièce
@@ -533,8 +532,10 @@ mushroomLamp(6.45,6.95,1.084,0.9);bouquet(6.25,9.75,1.084,[M.pinkFlower,M.whiteF
 // estrade 15 cm côté service (entre l'arrière-bar et le bar) ; porte coulissante neuve vers la plonge (baie libre 800, coulisse vers la droite côté plonge)
 (function(){const est=[[5.178,6.60],[5.178,10.13]].concat(inner,[[6.158,6.598]]);prism(est,0,0.15,M.estrade);
   label('Estrade 15 cm',5.62,8.2,0.3);
-  obox(4.44,5.98,0.035,0.90,2.08,0,0,M.oak);mesh(new THREE.BoxGeometry(0.04,0.04,1.75),M.steel,4.44-10.2,2.12,5.85-7.4);
-  label('Porte coulissante 800',4.3,6.14,2.2);label('Plonge',3.95,5.9,0.4,'zone');})();
+  // une seule porte coulissante vers la plonge et la cuisine : baie libre 800 dans la cloison au bout de l'arrière-bar ; le panneau coulisse côté plonge, vers la droite
+  obox(5.29,6.10,0.035,0.90,2.08,0,0,M.oak);mesh(new THREE.BoxGeometry(0.04,0.04,1.85),M.steel,5.29-10.2,2.12,5.80-7.4);
+  prism([[4.40,5.30],[5.33,5.30],[5.33,6.56],[4.40,6.56]],0,0.004,M.kitchen,{cast:false});
+  label('Porte coulissante 800',5.45,6.16,2.2);label('Plonge',4.9,5.9,0.4,'zone');})();
 /* ---------- Banquettes: channel-tufted leather, boiserie base with brass lines ---------- */
 // brass nailheads: many small domes merged into one mesh
 const studGeo=new THREE.SphereGeometry(0.0062,6,4,0,Math.PI*2,0,Math.PI/2);
@@ -769,7 +770,7 @@ const sun=new THREE.DirectionalLight(0xfff1dc,1.4);sun.position.set(9,12,9);sun.
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:8,bottom:-8,near:1,far:40});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.02;scene.add(sun);
 
 /* ---------- Zone labels ---------- */
-label('Cuisine',4.3,4.6,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6.9,7.95,1.4,'zone');label('Terrasse (indicative)',13.1,12.2,1.0,'zone');label('Arrière-bar',4.9,8.5,1.25);
+label('Cuisine',4.0,4.4,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6.9,7.95,1.4,'zone');label('Terrasse (indicative)',13.1,12.2,1.0,'zone');label('Arrière-bar',4.9,8.5,1.25);
 label('Entrée 1',16.6,8.5,2.45,'zone');label('Entrée 2',7.55,10.45,2.45,'zone');label('Piano droit',13.25,4.9,1.6);label('Poteau',13.9,7.6,1.4);label('Sas · rideau',15.5,8.3,2.4);
 
 /* ---------- Stats ---------- */

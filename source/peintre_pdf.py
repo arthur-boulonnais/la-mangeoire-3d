@@ -30,16 +30,16 @@ def header(title, sub):
     T(12*mm, 7*mm, "Longueurs mesurées sur le plan Kieffer Menuiserie (éch. 1/50, A3, indice A du 11/09/2026). Hauteur sous plafond 2,65 m déduite du plan du menuisier (2,50 m sur l'estrade de 15 cm). Tout est à vérifier sur place avant commande.", 6.5, 'S', RED)
 
 # ---- wall faces (room side), from the 1/50 plan ----
-P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(11.807,10.08),(11.441,10.425),(14.942,10.416),(16.167,8.769),(16.216,8.805),(16.48,7.925),(16.453,7.923),(16.658,4.733),(14.548,4.549),(14.514,4.942),(14.065,4.932),(14.099,4.553),(12.45,4.604),(11.72,5.309),(7.391,5.37),(6.667,5.381),(6.335,5.385),(6.346,5.643),(5.582,5.654),(5.565,5.395),(5.393,5.397),(4.578,5.40)]
+P = [(4.578,10.158),(6.627,10.135),(9.694,10.10),(11.123,10.08),(11.485,9.741),(11.807,10.08),(11.441,10.425),(14.942,10.416),(16.167,8.769),(16.216,8.805),(16.48,7.925),(16.453,7.923),(16.658,4.733),(14.548,4.549),(14.514,4.942),(14.065,4.932),(14.099,4.553),(12.45,4.604),(11.72,5.309),(7.391,5.37),(6.667,5.381),(6.335,5.385),(6.346,5.643),(5.582,5.654),(5.565,5.395),(5.393,5.397),(5.39,6.632),(4.578,6.632)]
 L = lambda i: math.dist(P[i], P[(i+1) % len(P)])
 # id, edges, kind, label
 WALLS = [
- ('M1', [26], 'mix', 'Mur côté cuisine'), ('M2', [0], 'mix2', 'Mur côté entrée 2 (derrière le bar)'), ('F1', [1], 'glass', 'Façade entrée 2'),
+ ('M1', [27], 'mix', 'Mur côté cuisine (derrière l\'arrière-bar)'), ('M2', [0], 'mix2', 'Mur côté entrée 2 (derrière le bar)'), ('F1', [1], 'glass', 'Façade entrée 2'),
  ('M3', [2], 'deco', 'Trumeau entre les façades'), ('P1', [3, 4, 5], 'paint', "Pilier d'angle (3 faces)"), ('F2', [6], 'glass', 'Façade banquette C1'),
  ('F3', [7], 'glass', 'Façade en biais (C2)'), ('F4', [9], 'glass', 'Entrée 1 (porte vitrée)'), ('F5', [11], 'glass', 'Façade droite (table de 4)'),
  ('F6', [12], 'glass', 'Façade banquette B1'), ('M4', [13, 14, 15], 'paint', 'Retours du pilier, coin piano (3 faces)'), ('M5', [16], 'wp', 'Mur du piano'),
  ('M6', [17], 'wp', 'Mur en biais du coin piano'), ('M7', [18], 'deco', 'Grand mur banquette A1'), ('O1', [19], 'open', 'Porte des WC (ouverture)'),
- ('M8', [20], 'paint', 'Retour vers WC / couloir'), ('M9', [21, 22, 23, 24], 'paint', 'Massif entre WC et cuisine (4 faces)'), ('O2', [25], 'open', 'Passage cuisine (porte coulissante)'),
+ ('M8', [20], 'paint', 'Retour vers WC / couloir'), ('M9', [21, 22, 23, 24], 'paint', 'Massif entre WC et cuisine (4 faces)'), ('O2', [25], 'paint', 'Cloison plonge, porte coulissante 800'), ('M10', [26], 'paint', 'Retour au bout de l\'arrière-bar'),
 ]
 KCOL = {'deco': C_DECO, 'wp': C_WP, 'paint': C_PAINT, 'glass': C_GLASS, 'open': LGREY, 'mix': C_PAINT, 'mix2': C_PAINT}
 for w in WALLS: w_len = sum(L(i) for i in w[1])
@@ -94,7 +94,7 @@ def inward(a, b, off):
     m = ((a[0]+b[0])/2, (a[1]+b[1])/2); dx, dy = b[0]-a[0], b[1]-a[1]; l = math.hypot(dx, dy); n = (-dy/l, dx/l)
     if (CEN[0]-m[0])*n[0] + (CEN[1]-m[1])*n[1] < 0: n = (-n[0], -n[1])
     return (m[0]+n[0]*off, m[1]+n[1]*off)
-OVR = {'P1': (11.47, 9.55), 'M4': (14.3, 5.45), 'M8': (6.5, 5.95), 'M9': (5.95, 6.25), 'O1': (7.03, 5.95), 'O2': (5.0, 5.95), 'M1': (4.95, 6.55), 'F4': (15.75, 8.3)}
+OVR = {'P1': (11.47, 9.55), 'M4': (14.3, 5.45), 'M8': (6.5, 5.95), 'M9': (5.95, 6.25), 'O1': (7.03, 5.95), 'O2': (5.15, 6.1), 'M10': (4.95, 6.35), 'M1': (4.95, 8.3), 'F4': (15.75, 8.3)}
 for wid, edges, kind, lab in WALLS:
     for i in edges:
         if L(i) >= 0.33: face_label(P[i], P[(i+1) % len(P)], fr(L(i)))
@@ -120,8 +120,8 @@ header('Tableau des murs et finitions', "Longueurs côté salle, ouvertures et f
 FIN = {'deco': 'Boiserie 0–0,95 · velours / miroirs 0,95–2,31 · corniche bois 2,31–2,50 · peinture au-dessus',
        'wp': 'Boiserie 0–0,95 · PAPIER PEINT 0,95–2,31 · corniche bois 2,31–2,50 · peinture au-dessus',
        'paint': 'Peinture toute hauteur, teinte « brun boiserie »', 'glass': 'Allège bois 0–0,90 · vitrage 0,90–2,30 · imposte peinte 2,30–plafond',
-       'open': '—', 'mix': 'Peinture sur 0,43 m visibles + tableaux de la porte coulissante ; reste caché par l\'arrière-bar', 'mix2': 'Peinture sur 0,81 m visibles (au-dessus de l\'estrade)'}
-NOTE = {'M1': "porte coulissante neuve 800 vers la plonge ; ancienne porte (0,82 m) à reboucher derrière l'arrière-bar (3,50 m)", 'M2': 'arrière-bar 0,60 m · estrade 0,81 m · bar 0,65 m',
+       'open': '—', 'mix': 'Caché par l\'arrière-bar (3,50 m)', 'mix2': 'Peinture sur 0,81 m visibles (au-dessus de l\'estrade)'}
+NOTE = {'M1': "ancienne porte (0,82 m) à reboucher derrière l'arrière-bar", 'O2': 'baie libre 0,80 (porte coulissante, panneau côté plonge)', 'M10': 'visible sur 0,21 m (au-dessus de l\'estrade)', 'M2': 'arrière-bar 0,60 m · estrade 0,81 m · bar 0,65 m',
         'F1': 'porte 0,82 m + vitrines 0,50 m et 1,74 m', 'M7': '4 panneaux ≈ 1,06 m (velours, miroir, velours, miroir) · 2 appliques', 'M5': '1 applique',
         'M6': '1 applique', 'M3': '1 panneau velours', 'F4': 'imposte 2,25–plafond', 'O1': 'tableaux 0,20 m de chaque côté', 'O2': 'dont 0,08 m de mur plein'}
 cols = [12*mm, 24*mm, 92*mm, 112*mm, 222*mm]
@@ -194,7 +194,7 @@ c.showPage()
 # ================= page 4 : surfaces =================
 header('Récapitulatif des surfaces', "Calculé avec une hauteur sous plafond de 2,65 m (2,50 m sur l'estrade de 15 cm) · surfaces nettes, sans majoration pour pertes")
 WP_L = L(16) + L(17)
-paint_full = {'M1 (partie visible)': 0.43, 'M2 (au-dessus de l\'estrade)': 0.81, 'M4': sum(L(i) for i in (13, 14, 15)), 'M8': L(20), 'M9': sum(L(i) for i in (21, 22, 23, 24)), 'P1': sum(L(i) for i in (3, 4, 5)), 'Poteau': 3.207}
+paint_full = {'Cloison plonge (hors porte 0,80)': L(25) - 0.80, 'Retour bout d\'arrière-bar (visible)': 0.21, 'M2 (au-dessus de l\'estrade)': 0.81, 'M4': sum(L(i) for i in (13, 14, 15)), 'M8': L(20), 'M9': sum(L(i) for i in (21, 22, 23, 24)), 'P1': sum(L(i) for i in (3, 4, 5)), 'Poteau': 3.207}
 deco_top = L(2) + L(18) + WP_L
 glass = [L(1), L(6), L(7), L(11), L(12)]
 rows = []
@@ -217,7 +217,7 @@ T(14*mm, y, 'À vérifier ou à mesurer sur place avant le devis du peintre :', 
 for k, s in enumerate(["Hauteur sous plafond : 2,65 m d'après le menuisier, à confirmer par une mesure (toutes les surfaces ci-dessus changent avec elle : ± 10 cm = ± " + fr((sum(paint_full.values()))*0.10) + " m² sur les murs peints toute hauteur).",
                        "Hauteurs des boiseries (0,95 m), du vitrage (2,30 m), de la corniche (2,31–2,50 m) et des portes : ce sont des choix de la maquette, pas des relevés.",
                        "Qui fait quoi : boiseries, corniches et allèges (menuisier), velours (tapissier), miroirs (miroitier), papier peint (peintre ou poseur).",
-                       "Ancienne porte de service sur M1 à reboucher avant peinture (cachée par l'arrière-bar) ; nouvelle porte coulissante 800 vers la plonge à côté.",
+                       "Ancienne porte de service sur M1 à reboucher (cachée par l'arrière-bar). Une seule porte vers la plonge et la cuisine : coulissante 800 dans la cloison O2.",
                        "Les faces du pilier P1 et du massif M9 sont mesurées au plan : relever leurs faces réelles (habillage éventuel).",
                        "Plafond : surface de la salle seule (cuisine et WC non compris)."]):
     T(18*mm, y - (k+1)*5.2*mm, '• ' + s, 7.3)
