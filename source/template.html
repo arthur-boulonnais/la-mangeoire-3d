@@ -127,7 +127,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
-      <li><b>Banquettes</b> cuir anthracite cloutées : A1 3,80 m (une table de 4 et une de 6) · D1 3,00 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (13,725 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
+      <li><b>Banquettes</b> cuir anthracite cloutées : A1 4,00 m (une table de 4 et une de 6) · D1 3,20 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (14,125 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
       <li><b>Chaises de bar</b> : 6 Dipo 80 cm. La chaise n° 1 gêne le passage vers la cuisine et les WC, à décaler ou supprimer.</li>
       <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe le mur côté cuisine ; un retour de mur le ferme côté plonge.</li>
     </ul>
@@ -561,8 +561,8 @@ function banquette(a,b,n,name,nominal){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);c
   if(name){c=at(L/2,0.3);label(name+' · '+(nominal||Math.round(L*10)*100)+' mm',c[0],c[1],1.2);}
 }
 function wallSeg(p,q,s0,s1){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);const u=[(q[0]-p[0])/L,(q[1]-p[1])/L];return [[p[0]+u[0]*s0,p[1]+u[1]*s0],[p[0]+u[0]*s1,p[1]+u[1]*s1]];}
-banquette([8.12,10.106],[11.12,10.08],[0,-1],'D1',3000);
-banquette([7.92,5.3625],[11.72,5.309],[0.014,1],'A1',3800);
+banquette([8.12,10.106],[11.32,10.0783],[0,-1],'D1',3200);
+banquette([7.92,5.3625],[11.92,5.3062],[0.014,1],'A1',4000);
 // C1 / angle / C2 : vitrines à 126,6° ; élément d'angle en coin (dos 350 + 350, profondeur 600) ; C2 s'arrête contre la paroi du sas
 banquette([11.83,10.42],[14.592,10.4165],[0,-1],'C1',2760);
 (function(){const C=[14.942,10.416],u=[0.59669,-0.80224],n=[-0.80224,-0.59669],D=0.60,SH=0.3016,LEG=0.35;
@@ -614,10 +614,10 @@ function chair(x,z,tx,tz){chairCount++;SEATS.push([x,z]);const g=new THREE.Group
   for(let i=0;i<7;i++){const k=(i-3)/3;const aB=Math.PI/2+k*0.5,aT=Math.PI/2+k*0.78;const B=new THREE.Vector3(Math.cos(aB)*0.17,0.47,-Math.sin(aB)*0.17),T=new THREE.Vector3(Math.cos(aT)*0.245,0.7,-Math.sin(aT)*0.245);
     const d=T.clone().sub(B);const s=mesh(splatGeo,M.chairWood,(B.x+T.x)/2,(B.y+T.y)/2,(B.z+T.z)/2,g);s.scale.y=d.length();s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());}}
 const T_AXIS=angOf(1,-0.0135);
-// D1: 5 tables de 2 sur 3,00 m
-[8.42,9.02,9.62,10.22,10.82].forEach(x=>{table60(x,9.19,T_AXIS);chair(x,8.72,x,9.19);banqTables++;SEATS.push([x,9.66]);});
-// A1 sur 3,80 m : table de 4 (2 x 60x60) côté bar + table de 6 (3 x 60x60) côté piano, 40 cm d'écart
-[8.62,9.22,10.22,10.82,11.42].forEach(x=>{table60(x,6.25,T_AXIS);chair(x,6.72,x,6.25);banqTables++;SEATS.push([x,5.78]);});
+// D1: 5 tables de 2 sur 3,20 m
+[8.52,9.12,9.72,10.32,10.92].forEach(x=>{table60(x,9.19,T_AXIS);chair(x,8.72,x,9.19);banqTables++;SEATS.push([x,9.66]);});
+// A1 sur 4,00 m : table de 4 (2 x 60x60) côté bar + table de 6 (3 x 60x60) côté piano, 40 cm d'écart
+[8.72,9.32,10.32,10.92,11.52].forEach(x=>{table60(x,6.25,T_AXIS);chair(x,6.72,x,6.25);banqTables++;SEATS.push([x,5.78]);});
 // C1: 3 tables de 2 (d'après le dessin : une près de l'angle, deux accolées vers le pilier)
 [14.00,12.80,12.20].forEach(x=>{table60(x,9.51,T_AXIS);chair(x,9.04,x,9.51);banqTables++;SEATS.push([x,9.98]);});
 // B1: 1 table de 2 + 1 table de 4 (2 x 60x60) poussée contre la vitre B2
