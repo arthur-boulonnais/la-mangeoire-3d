@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#efedea}canvas{display:block}</style>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+</head><body><script>
+const P=new URLSearchParams(location.search);const KIND=P.get('k')||'sq';const W=+P.get('w')||1400,H=+P.get('h')||1400;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H);
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.95;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xefedea);
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+const glass=new THREE.MeshPhysicalMaterial({color:0x000000,roughness:0.03,metalness:0,clearcoat:1,clearcoatRoughness:0.02,reflectivity:0.5,envMapIntensity:0.55});
+const gold=new THREE.MeshStandardMaterial({color:0xc99a3a,metalness:1,roughness:0.28,envMapIntensity:1.1});
+const iron=new THREE.MeshStandardMaterial({color:0x0a0a0a,metalness:0.2,roughness:0.45,envMapIntensity:0.5});
+const floorM=new THREE.ShadowMaterial({opacity:0.22});
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(20,20),floorM);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+const add=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;S.add(o);return o;};
+const HT=0.75, TOP=0.022, RIM=0.028; // table height, glass+board thickness, gold rim height
+const sc=KIND==='rd'?1.25:1;
+// ---- cast-iron bistro base: turned column + 3 scrolled feet
+const prof=[[0.0,0],[0.07*sc,0],[0.075*sc,0.02],[0.05*sc,0.05],[0.035,0.08],[0.045,0.1],[0.03,0.12],[0.022,0.16],[0.022,0.30],[0.034,0.32],[0.04,0.345],[0.034,0.37],[0.022,0.39],[0.022,0.62],[0.03,0.64],[0.03,0.66],[0.02,0.68],[0.02,HT-TOP-0.03],[0.09*sc,HT-TOP-0.025],[0.09*sc,HT-TOP-RIM+0.004],[0,HT-TOP-RIM+0.004]];
+add(new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),48),iron);
+const nF=KIND==='rd'?4:3;
+for(let i=0;i<nF;i++){const a=i*2*Math.PI/nF+Math.PI/6, c=Math.cos(a), s=Math.sin(a);
+  const pts=[[0.04,0.11],[0.12,0.075],[0.2,0.05],[0.26*sc,0.035],[0.3*sc,0.03],[0.325*sc,0.05],[0.31*sc,0.075],[0.285*sc,0.07]].map(([r,y])=>new THREE.Vector3(c*r,y,s*r));
+  const curve=new THREE.CatmullRomCurve3(pts);add(new THREE.TubeGeometry(curve,80,0.02,14,false),iron);
+  add(new THREE.SphereGeometry(0.028,20,14),iron,c*0.3*sc,0.026,s*0.3*sc).scale.set(1.2,0.95,1.2);
+}
+// ---- top
+const y0=HT-TOP;
+if(KIND==='sq'){const L=0.60;
+  add(new THREE.BoxGeometry(L-0.004,TOP,L-0.004),glass,0,y0+TOP/2,0);
+  const t=0.004;[[0,L/2],[0,-L/2],[L/2,0],[-L/2,0]].forEach(([x,z])=>{const g=x===0?new THREE.BoxGeometry(L+2*t,RIM,t*2):new THREE.BoxGeometry(t*2,RIM,L+2*t);add(g,gold,x,HT-RIM/2+0.002,z);});
+}else{const Rr=0.45;
+  add(new THREE.CylinderGeometry(Rr-0.002,Rr-0.002,TOP,128),glass,0,y0+TOP/2,0);
+  add(new THREE.CylinderGeometry(Rr+0.004,Rr+0.004,RIM,128,1,true),gold,0,HT-RIM/2+0.002,0).material.side=THREE.DoubleSide;
+  add(new THREE.TorusGeometry(Rr+0.002,0.0035,10,128),gold,0,HT+0.0015,0).rotation.x=Math.PI/2;
+}
+// ---- light
+const k=new THREE.DirectionalLight(0xffffff,1.4);k.position.set(2.2,4,2.6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.radius=6;
+Object.assign(k.shadow.camera,{left:-1.2,right:1.2,top:1.2,bottom:-1.2,near:0.5,far:10});S.add(k);
+S.add(new THREE.HemisphereLight(0xffffff,0xbbb4aa,0.35));
+const cam=new THREE.PerspectiveCamera(21,W/H,0.05,50);
+const d=KIND==='rd'?3.4:2.75;cam.position.set(d*0.72,d*0.62,d*0.95);cam.lookAt(0,0.38,0);
+R.render(S,cam);window.DONE=true;
+</script></body></html>
