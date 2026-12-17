@@ -16,13 +16,13 @@ W, H = landscape(A4)
 INK = HexColor('#1f1a17'); GREY = HexColor('#8a837c'); LGREY = HexColor('#d8d3cd'); BLUE = HexColor('#1d4e89'); RED = HexColor('#a3202b')
 SEAT = HexColor('#5f5b57'); SEAT2 = HexColor('#8a8580'); CORN = HexColor('#b5414c')
 fr = lambda v, d=0: f"{v:,.{d}f}"
-c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle('La Mangeoire restaurant — quotation request: banquettes, chairs, table tops'); page = [0]
+c = canvas.Canvas(out, pagesize=(W, H)); c.setTitle('La Mangeoire restaurant — order: banquettes, chairs, tables (offer 523005630526-1)'); page = [0]
 def T(x, y, s, size=8, font='S', col=INK, align='l'):
     c.setFont(font, size); c.setFillColor(col); {'l': c.drawString, 'c': c.drawCentredString, 'r': c.drawRightString}[align](x, y, s)
 def header(title, sub):
     page[0] += 1
     T(12*mm, H-13*mm, 'La Mangeoire restaurant — ' + title, 14, 'SB'); T(12*mm, H-18.5*mm, sub, 8, 'S', GREY)
-    T(W-12*mm, H-13*mm, f'Quotation request for GGM · page {page[0]}/3', 8, 'S', GREY, 'r')
+    T(W-12*mm, H-13*mm, f'Offer 523005630526-1 · corrections for GGM · page {page[0]}/3', 8, 'S', GREY, 'r')
     c.setStrokeColor(LGREY); c.setLineWidth(0.5); c.line(12*mm, H-21*mm, W-12*mm, H-21*mm)
     T(12*mm, 7*mm, "All dimensions in mm, measured on the architect's floor plan (scale 1:50). Banquette depth taken as 600 mm: please replace with your standard depth. Final lengths will be confirmed by an on-site survey before production.", 6.5, 'S', RED)
 
@@ -36,8 +36,8 @@ add = lambda p, v, k=1: (p[0] + v[0]*k, p[1] + v[1]*k)
 
 # runs: (name, back start, unit dir, inward normal, back length, number of modules, places)
 RUNS = [
- ('A1', (7.92, 5.3625), (0.99990, -0.01408), (0.01408, 0.99990), 3.80, 2, 5),
- ('D1', (8.12, 10.106), (0.99996, -0.00867), (0.0, -1.0), 3.00, 2, 5),
+ ('A1', (7.92, 5.3625), (0.99990, -0.01408), (0.01408, 0.99990), 4.00, 2, 5),
+ ('D1', (8.12, 10.106), (0.99996, -0.00867), (0.0, -1.0), 3.20, 2, 5),
  ('B1', (14.548, 4.549), (0.99622, 0.08693), (-0.08693, 0.99622), 2.00, 1, 3),
  ('C1', (11.83, 10.42), (1.0, -0.0013), (0.0, -1.0), CORNER[0] - LEG - 11.83, 2, 3),
  ('C2', add(CORNER, U2, LEG), U2, N2, SCREEN_S - LEG, 1, 1),
@@ -59,17 +59,17 @@ R_ = os.path.join(D, 'refs')
 def img(name, x, y, w, h):
     ir = ImageReader(os.path.join(R_, name + '.jpg')); iw, ih = ir.getSize(); s_ = min(w/iw, h/ih)
     c.setFillColor(white); c.rect(x, y, w, h, fill=1, stroke=0); c.drawImage(ir, x + (w-iw*s_)/2, y + (h-ih*s_)/2, iw*s_, ih*s_)
-header('Order summary', "Quotation request · please quote professional prices for the items below")
+header('Order summary', "Corrected order for offer 523005630526-1 · please send us the corrected offer")
 colw = (W - 24*mm - 2*8*mm) / 3; top = H - 28*mm; ih_ = 72*mm
 BLOCKS = [
- ('banquette', '1. Banquettes', '13,725 mm in total · 9 pieces', [
-   'A1 · 3,800 mm = 2 × 1,900 mm', 'D1 · 3,000 mm = 2 × 1,500 mm', 'B1 · 2,000 mm = 1 × 2,000 mm', 'C1 · 2,760 mm = 2 × 1,380 mm',
-   'C2 · 1,465 mm = 1 × 1,465 mm', 'Corner unit · 350 + 350 mm (page 3)', '',
+ ('banquette', '1. Banquettes', '14,125 mm in total · 9 pieces', [
+   'A1 · 4,000 mm = 2 × 2,000 mm', 'D1 · 3,200 mm = 2 × 1,600 mm', 'B1 · 2,000 mm = 1 × 2,000 mm', 'C1 · 2,760 mm = 2 × 1,380 mm',
+   'C2 · EXACTLY 1,465 mm = 1 × 1,465 mm', 'Corner unit · 350 + 350 mm (page 3)', '',
    'Aged anthracite leather (same as chairs)', 'Vertical channel tufting, dark wood base', 'Brass nailheads on top of the backrest', 'Modules joined with your connectors']),
- ('chaise', '2. Chairs', '25 pieces', [
+ ('chaise', '2. Chairs', '26 pieces', [
    'Bentwood bistro armchair', 'Seat: aged anthracite leather,', '  the same leather as the banquettes', 'Brass nailheads on top of the backrest']),
- ('table', '3. Table tops', '20 tops · tops only, no bases', [
-   '19 square tops · 60 × 60 cm', '1 round top · Ø 90 cm', '', 'Bistro style', 'Glossy black glass surface', 'Gold edge (see small photo)']),
+ ('table', '3. Tables', '20 tops · 8 bases', [
+   '12 square tops 60 × 60 cm (top only, no base)', '7 complete square tables 60 × 60 cm', '1 complete round table Ø 90 cm', '  (complete = top + black cast-iron bistro base)', '', 'Plain glossy black glass, NO marble effect', 'Gold / brass rim all around', 'Bistro style, height about 75 cm', 'Details: attached table sheet']),
 ]
 for k, (ph, title, qty, lines) in enumerate(BLOCKS):
     x = 12*mm + k*(colw + 8*mm)
@@ -82,8 +82,8 @@ for k, (ph, title, qty, lines) in enumerate(BLOCKS):
         if ln: T(x + (3*mm if ln.startswith('  ') else 0), y, ('• ' if not ln.startswith('  ') else '') + ln.strip(), 7.6)
         y -= 4.4*mm
 c.setFillColor(HexColor('#f4efe8')); c.rect(12*mm, 14*mm, W - 24*mm, 12*mm, fill=1, stroke=0)
-T(16*mm, 21.5*mm, 'Please send us a professional price quotation (unit and total prices), lead times and delivery cost,', 8.5, 'SB')
-T(16*mm, 17*mm, 'so that we can place the order as quickly as possible. Pages 2 and 3: banquette modules and corner detail.', 8.5, 'S')
+T(16*mm, 21.5*mm, 'Please send us the corrected offer with these quantities and dimensions, the lead time and the delivery cost,', 8.5, 'SB')
+T(16*mm, 17*mm, 'without German VAT (intra-community supply). Pages 2 and 3: banquette modules and corner detail (126.6°).', 8.5, 'S')
 c.showPage()
 
 # ---------------- page 1 ----------------
@@ -127,21 +127,22 @@ y -= 7*mm; T(cols[0], y, 'Total', 9, 'SB'); T(cols[1], y, fr(tot_len + 700) + ' 
 y -= 6*mm; T(cols[0], y, f'Connectors: {tot_conn} joints (one in the middle of A1, D1 and C1; two at the corner unit, C1 side and C2 side).', 7.5)
 y -= 12*mm
 T(12*mm, y, 'Specification (same for all banquettes)', 8.5, 'SB'); y -= 5.5*mm
-for s in ["Upholstery: aged anthracite leather, the same leather as the 25 chairs.",
+for s in ["Upholstery: aged anthracite leather, the same leather as the 26 chairs.",
           "Vertical channel tufting on the backrest and the seat; dark wood base, set back.",
           "Decorative brass nailheads along the top of the backrest.",
           "Seat height, backrest height and depth: please use your standard and tell us the values."]:
     T(14*mm, y, '• ' + s, 7.3); y -= 4.6*mm
 y -= 5*mm
-T(12*mm, y, 'These lengths replace those in our previous emails.', 8.5, 'SB', RED); y -= 5.5*mm
-for s in ["B1 is now 2,000 mm (one module). C1 is 2,760 mm and C2 is 1,465 mm,",
-          "because the corner unit takes 350 mm along each wall and C2 stops at the entrance screen.",
-          "A1 and D1 are unchanged."]:
+T(12*mm, y, 'Corrections to your offer 523005630526-1', 8.5, 'SB', RED); y -= 5.5*mm
+for s in ["A1 4,000 mm (2 × 2,000) and D1 3,200 mm (2 × 1,600): OK, as in your offer.",
+          "C2 must be EXACTLY 1,465 mm (one module): it stops against the entrance screen, 1,600 mm does not fit.",
+          "C1 2,760 mm (2 × 1,380). Corner unit 350 + 350 mm for a 126.6° angle, not 90° (page 3)."]:
     T(14*mm, y, s, 7.3); y -= 4.6*mm
 y -= 5*mm
-T(12*mm, y, 'Rest of the order (unchanged)', 8.5, 'SB'); y -= 5.5*mm
-for s in ["25 bentwood bistro armchairs, seat in the same anthracite leather, nailheads on top of the backrest.",
-          "19 square table tops 60 × 60 cm + 1 round top Ø 90 cm: glossy black glass, gold edge, tops only."]:
+T(12*mm, y, 'Rest of the order', 8.5, 'SB'); y -= 5.5*mm
+for s in ["26 bentwood bistro armchairs, seat in the same anthracite leather, nailheads on top of the backrest.",
+          "Tables: 12 square tops 60 × 60 cm (top only) + 7 complete square tables 60 × 60 cm + 1 complete round table Ø 90 cm.",
+          "All tops: plain glossy black glass (no marble effect), gold / brass rim all around."]:
     T(14*mm, y, '• ' + s, 7.3); y -= 4.6*mm
 c.showPage()
 
