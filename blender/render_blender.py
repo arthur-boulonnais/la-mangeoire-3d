@@ -6,7 +6,8 @@ Usage (sur Mac) :
 
 Options :
   --views bar,banquettes,fond   vues à rendre (défaut : bar,banquettes,fond,entree1)
-                                 dispo : bar, barman, entree1, entree2, fond, banquettes, facade, wc, wcCave
+                                 dispo : bar, barman, entree1, entree2, fond, banquettes, facade, wc, wcCave,
+                                 table (gros plan sur une table dressée)
   --samples 256                 échantillons Cycles (64 pour un test rapide)
   --width 2400 --height 1500    taille des images
   --exposure 0.6                exposition (+1 = 2x plus clair)
@@ -14,6 +15,9 @@ Options :
   --emit 1.0                    multiplicateur des LED, étagères et corniches lumineuses
   --nosave                      ne pas enregistrer le .blend
   --cpu                         forcer le CPU
+  --bougie 0.9                  puissance de chaque bougie (W)
+  --fstop 5.6                   ouverture de l'appareil (plus petit = plus de flou)
+  --simple                      rendu brut de la maquette, sans le passage « photo » de realisme.py
 
 Les images sortent dans blender/rendus/, le fichier Blender dans blender/la-mangeoire.blend.
 """
@@ -35,18 +39,23 @@ ap.add_argument("--lamp", type=float, default=80.0)
 ap.add_argument("--emit", type=float, default=1.0)
 ap.add_argument("--nosave", action="store_true")
 ap.add_argument("--cpu", action="store_true")
+ap.add_argument("--bougie", type=float, default=0.9)
+ap.add_argument("--fstop", type=float, default=5.6)
+ap.add_argument("--simple", action="store_true")
 args = ap.parse_args(argv)
 
 # Plan : x, hauteur, z (mètres, repère du plan). Même liste que la 3D web.
+# ev_photo : correction supplémentaire du mode photo (0.25 par défaut) ; point : distance de mise au point (m).
 # ev : exposition ajoutée à --exposure pour les vues plus sombres que la salle.
 CX, CZ = 10.2, 7.4
 VIEWS = {
     "entree1":    dict(pos=(13.35, 1.62, 7.9),  tgt=(7.6, 1.05, 7.75)),
-    "bar":        dict(pos=(9.7, 1.7, 8.3),     tgt=(5.2, 1.3, 8.4), ev=0.35),
+    "bar":        dict(pos=(9.7, 1.7, 8.3),     tgt=(5.2, 1.3, 8.4), ev=0.35, ev_photo=0.45),
     "barman":     dict(pos=(5.55, 1.65, 8.9),   tgt=(12.5, 1.0, 7.6)),
     "entree2":    dict(pos=(7.6, 1.6, 9.75),    tgt=(13.5, 1.1, 6.3)),
     "fond":       dict(pos=(16.2, 1.65, 5.35),  tgt=(9.0, 0.9, 8.3)),
     "banquettes": dict(pos=(12.6, 1.55, 7.75),  tgt=(7.0, 1.0, 7.6)),
+    "table":      dict(pos=(10.75, 1.28, 8.25), tgt=(9.65, 0.80, 9.25), fov=38, point=1.45, ev_photo=-0.35),
     "facade":     dict(pos=(22.6, 1.7, 16.2),   tgt=(13.6, 2.9, 8.6)),
     "wc":         dict(pos=(7.33, 1.5, 4.8),    tgt=(5.39, 1.35, 4.45), fov=72),
     "wcCave":     dict(pos=(5.75, 1.55, 4.75),  tgt=(7.39, 1.6, 4.0),   fov=72),
@@ -180,6 +189,13 @@ for ob in list(scene.objects):
     ring.visible_camera = False
     ring.visible_glossy = False
 
+# ---------------------------------------------------------------- passage « photo »
+if not args.simple:
+    sys.path.insert(0, HERE)
+    import realisme
+    bpy.context.view_layer.update()
+    realisme.appliquer(emit=args.emit, bougie=args.bougie)
+
 # ---------------------------------------------------------------- monde & rendu
 world = bpy.data.worlds.new("nuit")
 scene.world = world
@@ -232,7 +248,8 @@ for vt in ("AgX", "Filmic"):
         break
     except Exception:
         continue
-for look in ("AgX - Medium High Contrast", "Medium High Contrast"):
+for look in (("AgX - Medium High Contrast", "Medium High Contrast") if args.simple else
+             ("AgX - High Contrast", "High Contrast")):
     try:
         vs.look = look
         break
@@ -254,7 +271,11 @@ for vid, v in VIEWS.items():
     co.location = p
     co.rotation_mode = "QUATERNION"
     co.rotation_quaternion = (t - p).to_track_quat("-Z", "Y")
+    if not args.simple:
+        realisme.appareil(co, p, t, v.get("fov", 45), args.fstop, v.get("point"))
     cams[vid] = co
+if not args.simple:
+    realisme.objectif(scene)
 
 if not args.nosave:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "la-mangeoire.blend"))
@@ -266,8 +287,10 @@ for vid in [v.strip() for v in args.views.split(",") if v.strip()]:
         continue
     scene.camera = cams[vid]
     bg.inputs["Strength"].default_value = 2.0 if vid == "facade" else 0.6
-    vs.exposure = args.exposure + VIEWS[vid].get("ev", 0.0)
+    vs.exposure = args.exposure + VIEWS[vid].get("ev", 0.0) + (0 if args.simple else VIEWS[vid].get("ev_photo", 0.25))
     scene.render.filepath = os.path.join(OUT, vid + ".png")
     print("Rendu", vid, "...")
     bpy.ops.render.render(write_still=True)
+    if not args.simple:
+        realisme.grain(scene.render.filepath)
     print("OK", scene.render.filepath)
