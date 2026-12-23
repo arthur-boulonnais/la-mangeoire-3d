@@ -9,8 +9,8 @@ Options :
                                  dispo : bar, barman, entree1, entree2, fond, banquettes, facade, wc, wcCave
   --samples 256                 échantillons Cycles (64 pour un test rapide)
   --width 2400 --height 1500    taille des images
-  --exposure 0.0                exposition (+1 = 2x plus clair)
-  --lamp 40                     puissance des appliques / lampes (W par unité three.js)
+  --exposure 0.6                exposition (+1 = 2x plus clair)
+  --lamp 80                     puissance des appliques / lampes (W par unité three.js)
   --emit 1.0                    multiplicateur des LED, étagères et corniches lumineuses
   --nosave                      ne pas enregistrer le .blend
   --cpu                         forcer le CPU
@@ -30,18 +30,19 @@ ap.add_argument("--views", default="bar,banquettes,fond,entree1")
 ap.add_argument("--samples", type=int, default=256)
 ap.add_argument("--width", type=int, default=2400)
 ap.add_argument("--height", type=int, default=1500)
-ap.add_argument("--exposure", type=float, default=0.0)
-ap.add_argument("--lamp", type=float, default=40.0)
+ap.add_argument("--exposure", type=float, default=0.6)
+ap.add_argument("--lamp", type=float, default=80.0)
 ap.add_argument("--emit", type=float, default=1.0)
 ap.add_argument("--nosave", action="store_true")
 ap.add_argument("--cpu", action="store_true")
 args = ap.parse_args(argv)
 
 # Plan : x, hauteur, z (mètres, repère du plan). Même liste que la 3D web.
+# ev : exposition ajoutée à --exposure pour les vues plus sombres que la salle.
 CX, CZ = 10.2, 7.4
 VIEWS = {
     "entree1":    dict(pos=(13.35, 1.62, 7.9),  tgt=(7.6, 1.05, 7.75)),
-    "bar":        dict(pos=(9.7, 1.7, 8.3),     tgt=(5.2, 1.3, 8.4)),
+    "bar":        dict(pos=(9.7, 1.7, 8.3),     tgt=(5.2, 1.3, 8.4), ev=0.35),
     "barman":     dict(pos=(5.55, 1.65, 8.9),   tgt=(12.5, 1.0, 7.6)),
     "entree2":    dict(pos=(7.6, 1.6, 9.75),    tgt=(13.5, 1.1, 6.3)),
     "fond":       dict(pos=(16.2, 1.65, 5.35),  tgt=(9.0, 0.9, 8.3)),
@@ -265,6 +266,7 @@ for vid in [v.strip() for v in args.views.split(",") if v.strip()]:
         continue
     scene.camera = cams[vid]
     bg.inputs["Strength"].default_value = 2.0 if vid == "facade" else 0.6
+    vs.exposure = args.exposure + VIEWS[vid].get("ev", 0.0)
     scene.render.filepath = os.path.join(OUT, vid + ".png")
     print("Rendu", vid, "...")
     bpy.ops.render.render(write_still=True)

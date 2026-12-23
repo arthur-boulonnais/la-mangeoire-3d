@@ -23,7 +23,7 @@ Rendus définitifs :
 
 Vues disponibles : `bar`, `barman`, `entree1`, `entree2`, `fond` (coin piano), `banquettes` (allée centrale), `facade`, `wc`, `wcCave`.
 
-Réglages utiles : `--exposure 0.5` (plus clair), `--lamp 60` (appliques plus fortes), `--emit 1.5` (LED et étagères lumineuses plus fortes).
+Réglages utiles : `--exposure 1.0` (plus clair, 0.6 par défaut), `--lamp 120` (appliques plus fortes, 80 par défaut), `--emit 1.5` (LED et étagères lumineuses plus fortes).
 
 ## Consigne à coller dans la session Claude Code du Mac
 
