@@ -119,16 +119,16 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
   <section>
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
-      <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et podium à bouteilles rétroéclairé au centre ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
+      <li><b>Bar</b> d'après ta référence : panneaux en chêne comme l'arrière-bar, encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; sur le plateau, 3 bougeoirs en argent avec bougies allumées ; pas de lustre au-dessus.</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
-      <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond brun avec éclairage indirect en corniche.</li>
+      <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> simili cuir vieilli GGM « Vintage 101 Anthracite », sans clous : A1 4,00 m (une table de 4 et une de 6) · D1 3,20 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (14,125 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
-      <li><b>Chaises de bar</b> : 6 Dipo 80 cm. La chaise n° 1 gêne le passage vers la cuisine et les WC, à décaler ou supprimer.</li>
+      <li><b>Chaises de bar</b> : retirées de la maquette.</li>
       <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe le mur côté cuisine ; un retour de mur le ferme côté plonge.</li>
     </ul>
   </section>
@@ -296,7 +296,7 @@ const M={
  rattan:std({color:'#b4844a',roughness:.6}),woven:std({map:wovenTex,roughness:.7}),whiteMarble:std({map:whiteMarbleTex,roughness:.15,envMapIntensity:0.8}),
  glass:std({color:'#9fb6bb',transparent:true,opacity:.2,roughness:.05,metalness:.1,depthWrite:false}),
  frame:std({color:'#6e3d1d',roughness:.45,envMapIntensity:0.5}),
- ceiling:std({color:'#3a2216',roughness:.9,emissive:'#3a1a08',emissiveIntensity:.25,side:THREE.DoubleSide}),
+ ceiling:std({color:'#6a4428',metalness:.2,roughness:.32,emissive:'#3a1a08',emissiveIntensity:.25,envMapIntensity:0.7,side:THREE.DoubleSide}),
  cove:std({color:'#ffd9a0',emissive:'#ffb860',emissiveIntensity:2}),
  ledUp:std({color:'#ffd9a0',emissive:'#ffb15a',emissiveIntensity:2.5}),
  ledWash:new THREE.MeshBasicMaterial({map:(function(){const c=document.createElement('canvas');c.width=8;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,256,0,0);gr.addColorStop(0,'rgba(255,170,90,0.85)');gr.addColorStop(0.25,'rgba(255,150,70,0.35)');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;})(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),
@@ -308,7 +308,7 @@ const M={
  rosewood:std({map:rosewoodTex,roughness:.22,envMapIntensity:0.8}),
  keys:std({color:'#f4f1ea',roughness:.4}),
  flowers:std({color:'#f3eee6',roughness:.8}),
- bottle:[0x335e3b,0x7a2e1c,0xc9a03c,0x2c4f6b,0xe8e2d4].map(c=>std({color:c,roughness:.2,metalness:.1,transparent:true,opacity:.85,envMapIntensity:0.8}))
+ bottle:['#7a3a0c','#4a1e06','#9a6420','#1f3d1c','#c9d2cc','#2a4f7a','#5a1212'].map(c=>std({color:c,emissive:c,emissiveIntensity:.08,roughness:.05,metalness:.1,transparent:true,opacity:.78,envMapIntensity:1.6}))
 };
 // noms des matières (servent à l'export Blender)
 Object.entries(M).forEach(([k,m])=>{if(Array.isArray(m))m.forEach((x,i)=>x.name=k+i);else m.name=k;});
@@ -331,6 +331,19 @@ const ROOM=[[4.4,10.5],[4.4,5.3],[5.5,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[
 })();
 prism([[3.4,3.45],[5.3,3.3],[5.4,5.3],[4.55,5.32],[4.55,6.92],[3.7,6.92]],-0.012,0.012,M.kitchen,{cast:false});
 const ceil=prism(ROOM,HC,0.03,M.ceiling,{cast:false});CEIL.push(ceil);
+// plafond à caissons (réf. bar lambrissé) : soffite en bois de 62 cm qui suit les vrais murs de la salle (retour plonge, porte coulissante, entrée WC),
+// deux gorges moulurées en gradins, filet lumineux, filets laiton, champ laqué bronze. Contours décalés calculés à part (source/ceil_rings.json).
+(function(){
+  const R={"0":[[5.39,5.397],[5.39,6.632],[4.578,6.632],[4.578,10.156],[6.627,10.135],[6.627,10.55],[9.699,10.55],[9.694,10.096],[11.123,10.08],[11.485,9.741],[11.807,10.08],[11.441,10.425],[11.441,10.44],[14.96,10.44],[16.19,8.79],[16.48,7.93],[16.69,4.71],[14.55,4.52],[14.55,4.93],[14.515,4.93],[14.514,4.942],[14.065,4.932],[14.099,4.553],[12.45,4.604],[11.72,5.309],[7.391,5.37],[7.389,5.176],[6.665,5.186],[6.667,5.381],[6.335,5.385],[6.346,5.643],[5.582,5.654],[5.565,5.395]],"0.62":[[6.01,6.268],[6.01,7.252],[5.198,7.252],[5.198,9.53],[7.247,9.509],[7.247,9.93],[9.072,9.93],[9.067,9.483],[10.875,9.463],[11.511,8.868],[12.415,9.82],[14.649,9.82],[15.634,8.498],[15.867,7.809],[16.032,5.274],[15.17,5.197],[15.17,5.55],[15.085,5.55],[15.083,5.575],[13.388,5.537],[13.419,5.194],[12.708,5.216],[11.974,5.925],[6.982,5.997],[6.993,6.254]],"0.64":[[6.03,6.288],[6.03,7.272],[5.218,7.272],[5.218,9.509],[7.267,9.488],[7.267,9.91],[9.052,9.91],[9.047,9.463],[10.867,9.443],[11.511,8.839],[12.424,9.8],[14.639,9.8],[15.616,8.489],[15.847,7.805],[16.011,5.292],[15.19,5.219],[15.19,5.57],[15.103,5.57],[15.101,5.595],[13.366,5.557],[13.397,5.215],[12.717,5.236],[11.982,5.945],[7.003,6.017],[7.013,6.273]],"0.645":[[6.035,6.293],[6.035,7.277],[5.223,7.277],[5.223,9.504],[7.272,9.483],[7.272,9.905],[9.047,9.905],[9.042,9.458],[10.865,9.438],[11.512,8.832],[12.426,9.795],[14.636,9.795],[15.612,8.487],[15.842,7.804],[16.005,5.297],[15.195,5.225],[15.195,5.575],[15.108,5.575],[15.106,5.6],[13.361,5.561],[13.392,5.22],[12.719,5.241],[11.984,5.95],[7.008,6.022],[7.019,6.278]],"0.655":[[6.045,6.302],[6.045,7.287],[5.233,7.287],[5.233,9.494],[7.282,9.473],[7.282,9.895],[9.037,9.895],[9.032,9.448],[10.861,9.428],[11.512,8.818],[12.43,9.785],[14.631,9.785],[15.603,8.482],[15.832,7.802],[15.995,5.306],[15.205,5.236],[15.205,5.585],[15.117,5.585],[15.115,5.611],[13.35,5.571],[13.381,5.231],[12.723,5.251],[11.989,5.96],[7.018,6.032],[7.029,6.288]],"0.68":[[6.07,6.327],[6.07,7.312],[5.258,7.312],[5.258,9.469],[7.307,9.448],[7.307,9.87],[9.011,9.87],[9.007,9.424],[10.851,9.403],[11.513,8.783],[12.441,9.76],[14.619,9.76],[15.58,8.47],[15.807,7.797],[15.968,5.329],[15.23,5.263],[15.23,5.61],[15.14,5.61],[15.138,5.636],[13.323,5.596],[13.353,5.256],[12.733,5.276],[11.999,5.985],[7.044,6.057],[7.055,6.313]],"0.69":[[6.08,6.337],[6.08,7.322],[5.268,7.322],[5.268,9.459],[7.317,9.438],[7.317,9.86],[9.001,9.86],[8.996,9.414],[10.847,9.393],[11.513,8.769],[12.445,9.75],[14.614,9.75],[15.571,8.466],[15.797,7.795],[15.958,5.338],[15.24,5.274],[15.24,5.62],[15.149,5.62],[15.147,5.646],[13.312,5.605],[13.342,5.267],[12.738,5.285],[12.003,5.995],[7.055,6.066],[7.066,6.323]],"0.98":[[6.37,6.623],[6.37,7.612],[5.558,7.612],[5.558,9.166],[7.607,9.145],[7.607,9.57],[8.708,9.57],[8.703,9.127],[10.731,9.104],[11.525,8.361],[12.57,9.46],[14.468,9.46],[15.311,8.329],[15.51,7.738],[15.65,5.601],[15.53,5.591],[15.53,5.91],[15.416,5.91],[15.413,5.942],[12.995,5.888],[13.024,5.567],[12.859,5.572],[12.122,6.283],[7.357,6.353],[7.368,6.608]],"1.0":[[6.39,6.642],[6.39,7.632],[5.578,7.632],[5.578,9.146],[7.627,9.125],[7.627,9.55],[8.688,9.55],[8.683,9.107],[10.723,9.084],[11.526,8.332],[12.578,9.44],[14.458,9.44],[15.293,8.32],[15.491,7.734],[15.629,5.62],[15.55,5.613],[15.55,5.93],[15.434,5.93],[15.432,5.963],[12.973,5.908],[13.002,5.587],[12.867,5.592],[12.13,6.303],[7.378,6.373],[7.389,6.628]],"1.06":[[6.45,6.702],[6.45,7.692],[5.638,7.692],[5.638,9.085],[7.687,9.064],[7.687,9.49],[8.627,9.49],[8.622,9.048],[10.699,9.025],[11.529,8.248],[12.604,9.38],[14.428,9.38],[15.239,8.292],[15.431,7.723],[15.544,5.99],[15.489,5.99],[15.487,6.024],[12.908,5.966],[12.936,5.649],[12.892,5.651],[12.155,6.363],[7.441,6.432],[7.451,6.687]],"1.07":[[6.46,6.711],[6.46,7.702],[5.648,7.702],[5.648,9.075],[7.697,9.054],[7.697,9.48],[8.617,9.48],[8.612,9.038],[10.695,9.015],[11.529,8.234],[12.608,9.37],[14.423,9.37],[15.23,8.287],[15.421,7.721],[15.534,6.0],[15.499,6.0],[15.496,6.034],[12.897,5.976],[12.925,5.66],[12.896,5.661],[12.159,6.373],[7.451,6.442],[7.462,6.697]]};
+  const ring=(outer,inner,y0,h,mat)=>{const s=shapeOf(R[outer]),ho=new THREE.Path();R[inner].forEach(([x,z],i)=>{const sx=x-CX,sy=-(z-CZ);i?ho.lineTo(sx,sy):ho.moveTo(sx,sy);});s.holes.push(ho);
+    const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,y0,0);const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);CEIL.push(m);return m;};
+  ring('0','0.62',HC-0.12,0.12,M.oakDark);              // soffite 12 cm
+  ring('0.62','0.655',HC-0.08,0.08,M.oak);               // 1re gorge
+  ring('0.655','0.69',HC-0.04,0.04,M.oakDark);           // 2e gorge
+  ring('0.62','0.64',HC-0.086,0.006,M.cove);             // ruban LED qui fait le tour, sous la 1re moulure
+  ring('0.645','0.655',HC-0.086,0.006,M.brass);ring('0.68','0.69',HC-0.046,0.006,M.brass); // filets laiton en nez de moulure
+  ring('0.98','1.0',HC-0.005,0.005,M.brass);ring('1.06','1.07',HC-0.005,0.005,M.brass);      // cadre laiton du caisson
+})();
 
 /* ---------- Walls ---------- */
 SOLID.forEach(p=>prism(p,0,HC,M.wall));
@@ -474,7 +487,7 @@ function curvePts(t0,t1,off,steps){const r=[];for(let i=0;i<=steps;i++){const [p
 function tubeAlong(pts,y,rad,mat){mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],y))),Math.max(8,pts.length*2),rad,6,false),mat,0,0,0);}
 (function(){const sA=0.10,sB=OL-0.45;const k=Math.max(1,Math.round((sB-sA)/0.78));const step=(sB-sA)/k;
   for(let i=0;i<k;i++){const t0=(sA+i*step+0.06)/OL,t1=(sA+(i+1)*step-0.06)/OL;
-    const pts=curvePts(t0,t1,0.012,14);ribbon(pts,0.22,0.86,M.burl);
+    const pts=curvePts(t0,t1,0.012,14);ribbon(pts,0.22,0.86,M.oak);   // panneaux en chêne, comme l'arrière-bar
     const fr=curvePts(t0,t1,0.018,14);tubeAlong(fr,0.22,0.008,M.brass);tubeAlong(fr,0.86,0.008,M.brass);
     [t0,t1].forEach(t=>{const [p,n]=outN(t);const c=mesh(new THREE.CylinderGeometry(0.008,0.008,0.64,6),M.brass,0,0,0);c.position.copy(V(p[0]+n[0]*0.018,p[1]+n[1]*0.018,0.54));});}
   // brass line under the top and warm LED strip under the overhang
@@ -507,11 +520,24 @@ function dipo(x,z,n){const g=new THREE.Group();g.position.copy(V(x,z));g.rotatio
   mesh(DG.cush,M.boucle,0,0.7475,0,g);mesh(DG.cush,M.boucle,0,0.7975,0,g).scale.set(0.97,1,0.97);
   const rl=mesh(DG.rail,W,0,0.995,0,g);rl.rotation.x=Math.PI/2;rl.rotation.z=-0.06*Math.PI;
   mesh(DG.pad,M.boucle,0,0.99,-0.005,g);}
-STOOLS.forEach(([x,z,n])=>dipo(x,z,n));
-// on the bar: brass mushroom lamp, bouquet
+// chaises de bar retirées de la maquette
+// STOOLS.forEach(([x,z,n])=>dipo(x,z,n));
+// lampe champignon et bouquet (fonctions encore utilisées ailleurs)
 function mushroomLamp(x,z,y,s){const g=new THREE.Group();g.position.copy(V(x,z,y));g.scale.setScalar(s||1);scene.add(g);mesh(new THREE.CylinderGeometry(0.008,0.008,0.3,8),M.brass,0,0.15,0,g);mesh(new THREE.SphereGeometry(0.11,20,10,0,Math.PI*2,0,Math.PI/2),M.brass,0,0.3,0,g);mesh(new THREE.CylinderGeometry(0.06,0.07,0.02,20),M.brass,0,0.01,0,g);const b=mesh(new THREE.CircleGeometry(0.1,20),M.opal,0,0.299,0,g);b.rotation.x=Math.PI/2;return g;}
 function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y));scene.add(g);mesh(new THREE.CylinderGeometry(0.055,0.07,0.2,18),M.brass,0,0.1,0,g);const r=rng(Math.round(x*100));for(let i=0;i<(n||12);i++){mesh(new THREE.SphereGeometry(0.035+r()*0.02,10,8),mats[i%mats.length],(r()-.5)*0.24,0.27+r()*0.2,(r()-.5)*0.2,g);}for(let i=0;i<6;i++){const l=mesh(lbox(0.01,0.25,0.04),M.foliage,(r()-.5)*0.2,0.3+r()*0.1,(r()-.5)*0.16,g);l.rotation.z=(r()-.5)*1.2;}return g;}
-mushroomLamp(6.45,6.95,1.084,0.9);bouquet(6.25,9.75,1.084,[M.pinkFlower,M.whiteFlower,M.pinkFlower],14);
+// sur le bar : bougeoirs en argent ciselé (balustre, base à feuilles) avec bougies allumées, à la place de la lampe et du bouquet
+(function(){const silver=std({color:'#dcdce0',metalness:1,roughness:.16,envMapIntensity:1.3});silver.name='silver';
+  const prof=[[0.001,0],[0.075,0],[0.077,0.008],[0.072,0.014],[0.074,0.02],[0.066,0.026],[0.06,0.03],[0.052,0.05],[0.038,0.075],[0.024,0.088],[0.03,0.095],[0.036,0.1],[0.03,0.106],
+    [0.018,0.112],[0.017,0.122],[0.026,0.15],[0.03,0.18],[0.026,0.205],[0.016,0.222],[0.014,0.232],[0.022,0.238],[0.042,0.245],[0.044,0.25],[0.02,0.256],[0.015,0.265],[0.022,0.28],[0.027,0.3],[0.025,0.305],[0.012,0.305],[0.012,0.29],[0.001,0.29]];
+  const geo=new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),32);
+  const wax=new THREE.CylinderGeometry(0.0115,0.012,0.2,14),flame=new THREE.SphereGeometry(0.0095,10,8);
+  const r=rng(77);
+  [0.12,0.42,0.72].forEach((t,i)=>{const [p,n]=outN(t);const x=p[0]-n[0]*0.24,z=p[1]-n[1]*0.24;
+    const g=new THREE.Group();g.position.copy(V(x,z,1.084));g.scale.setScalar(i===1?1.1:1);scene.add(g);
+    mesh(geo,silver,0,0,0,g);mesh(wax,M.candle,0,0.29+0.1,0,g);
+    const f=mesh(flame,M.flame,0,0.29+0.2+0.016,0,g);f.scale.set(1,2.2,1);f.castShadow=false;
+    const l=new THREE.PointLight(0xffb45a,0.25,2.2,2);l.position.set(0,0.53,0);g.add(l);LIGHTS.push({l,night:0.25,day:0});});
+})();
 // back bar — plan et devis du menuisier (réf. 26-0880) : 3 498 mm, bas 900 + plan pierre du Zimbabwe 20 mm, haut 1 620 mm
 // papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; motif réduit de 20 % (une photo = 1,30 m de haut), répété en miroir
 const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.MirroredRepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
@@ -552,13 +578,67 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
   // miroir rond rétroéclairé tout autour, cadre en chêne, décollé du fond
   {const cvh=document.createElement('canvas');cvh.width=cvh.height=256;const c2=cvh.getContext('2d');const gr=c2.createRadialGradient(128,128,0,128,128,128);
    gr.addColorStop(0,'rgba(255,170,80,0)');gr.addColorStop(0.66,'rgba(255,170,80,0)');gr.addColorStop(0.74,'rgba(255,180,95,1)');gr.addColorStop(1,'rgba(255,150,60,0)');c2.fillStyle=gr;c2.fillRect(0,0,256,256);
-   const halo=mesh(new THREE.PlaneGeometry(1.36,1.36),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
-  mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.455,0.03,12,72),oak,cx,TOP+0.93,0.06,g);
-  mesh(new THREE.CylinderGeometry(0.44,0.44,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
-  mesh(lbox(1.50,0.12,0.15),oak,cx,TOP+0.06,0.095,g);const pl=mesh(lbox(1.48,0.005,0.14),M.backlit,cx,TOP+0.122,0.095,g);pl.castShadow=false;      // podium à bouteilles
-  for(let b=cx-0.70;b<cx+0.71;b+=0.068){mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,TOP+0.125,0.07+r()*0.05,g).scale.setScalar(0.92);}
+   const halo=mesh(new THREE.PlaneGeometry(1.21,1.21),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
+  mesh(new THREE.CircleGeometry(0.39,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.405,0.03,12,72),oak,cx,TOP+0.93,0.06,g);   // miroir Ø 78 cm (cadre Ø 87 cm)
+  mesh(new THREE.CylinderGeometry(0.39,0.39,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
+  // gradin à bouteilles : 3 marches rétroéclairées en escalier (la plus haute au fond), bouteilles variées avec étiquettes (marques fictives)
+  const BP=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]));
+  const BOT=[ // [profil, segments, hauteur étiquette bas/haut, rayon étiquette]
+    [BP([[0.001,0],[0.036,0],[0.037,0.2],[0.03,0.235],[0.013,0.252],[0.012,0.29],[0.001,0.29]]),18,[0.06,0.15],0.0375],   // whisky rond
+    [BP([[0.001,0],[0.032,0],[0.033,0.22],[0.026,0.25],[0.011,0.27],[0.01,0.315],[0.001,0.315]]),18,[0.07,0.16],0.0335],  // gin élancé
+    [BP([[0.001,0],[0.043,0],[0.044,0.15],[0.035,0.185],[0.013,0.2],[0.012,0.24],[0.001,0.24]]),20,[0.04,0.12],0.0445],   // liqueur trapue
+    [BP([[0.001,0],[0.047,0],[0.048,0.19],[0.03,0.225],[0.013,0.235],[0.012,0.275],[0.001,0.275]]),4,[0.05,0.14],0],       // whisky carré
+    [BP([[0.001,0],[0.035,0],[0.035,0.24],[0.03,0.26],[0.012,0.285],[0.011,0.33],[0.001,0.33]]),18,[0.08,0.17],0.0355]];  // tequila / vodka haute
+  const BGEO=BOT.map(([p,seg])=>{const g2=new THREE.LatheGeometry(p,seg);if(seg===4)g2.rotateY(Math.PI/4);return g2;});
+  const capGeo=new THREE.CylinderGeometry(0.0135,0.0135,0.035,12),capMats=[M.iron,M.brass,std({color:'#1a1a1a',roughness:.5}),std({color:'#6a1820',roughness:.4})];
+  const LBL=[['VIEUX MALT','12 ANS','#efe4cc','#2a1a10'],['GIN DE REIMS','LONDON DRY','#f4f1ea','#1d3b2a'],['RHUM AMBRÉ','HORS D\'ÂGE','#1c1612','#d6b46a'],['TEQUILA','AÑEJO','#e9dfc6','#7a1c1c'],
+    ['COGNAC','X.O','#0f0f0f','#caa44a'],['VERMOUTH','ROSSO','#7a1c1c','#f2e6c8'],['BOURBON','SMALL BATCH','#f1e8d2','#3a2210'],['AMARO','DI CASA','#203040','#e8d9b0'],['CALVADOS','PAYS D\'AUGE','#ece2c8','#4a2a12'],['VODKA','PURE','#ffffff','#1e3a6a']];
+  const LMAT=LBL.map(([a,b,bg,fg],i)=>{const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,256,160);
+    x.strokeStyle=fg;x.lineWidth=3;x.strokeRect(10,10,236,140);x.lineWidth=1;x.strokeRect(16,16,224,128);x.fillStyle=fg;x.textAlign='center';
+    x.font='bold 30px Georgia, serif';x.fillText(a,128,72,220);x.font='20px Georgia, serif';x.fillText(b,128,108,200);x.fillRect(88,120,80,2);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const m=std({map:t,roughness:.65});m.name='label'+i;return m;});
+  const LIQ=[[0,1,2,1,0],[3,4,4,3,5],[6,2,0,1,2]];   // teintes par marche (ambre dominant, verts et clairs, bleu, rouge)
+  [[0.27,0.36,0.04],[0.18,0.27,0.10],[0.095,0.18,0.16]].forEach(([z0,z1,h],k)=>{
+    mesh(lbox(1.48,h,z1-z0),oak,cx,TOP+h/2,(z0+z1)/2,g);                                                   // marche en chêne
+    const led=mesh(lbox(1.46,0.006,0.012),M.backlit,cx,TOP+h-0.006,z1-0.008,g);led.castShadow=false;     // filet LED en nez de marche
+    const zc=(z0+z1)/2;let b=cx-0.70+k*0.02;
+    while(b<cx+0.70){const kind=Math.floor(r()*5),[p,seg,[l0,l1],lr]=BOT[kind];const sc=0.9+r()*0.15;
+      const bt=new THREE.Group();bt.position.set(b,TOP+h,zc);bt.rotation.y=(r()-0.5)*0.3;bt.scale.setScalar(sc);g.add(bt);
+      const liq=M.bottle[LIQ[k][Math.floor(r()*5)]];const top=p[p.length-1].y;
+      mesh(BGEO[kind],liq,0,0,0,bt).castShadow=false;
+      mesh(capGeo,capMats[Math.floor(r()*4)],0,top+0.012,0,bt);
+      const lm=LMAT[Math.floor(r()*LMAT.length)];
+      if(seg===4){mesh(new THREE.PlaneGeometry(0.06,l1-l0),lm,0,(l0+l1)/2,0.0345,bt);}
+      else{mesh(new THREE.CylinderGeometry(lr,lr,l1-l0,16,1,true,-1.0,2.0),lm,0,(l0+l1)/2,0,bt);}
+      b+=(seg===4||kind===2?0.095:0.078)*sc;}});
   // machine à café sur le meuble café (sous la baie de droite)
-  const mx=L-0.55;mesh(lbox(0.62,0.4,0.42),M.steel,mx,TOP+0.2,0.32,g,0.02);mesh(lbox(0.64,0.03,0.44),M.brass,mx,TOP+0.415,0.32,g);
+  // Expobar G-10 2 groupes (≈ 54 × 53 × 52 cm) : carrosserie inox, flanc droit noir galbé, 2 groupes avec porte-filtres, lance vapeur, chauffe-tasses
+  {const mx=L-0.55,zc=0.33,m=new THREE.Group();m.position.set(mx,TOP,zc);g.add(m);
+   const inox=M.steel,blk=std({color:'#0e0e0e',roughness:.2,envMapIntensity:1}),grid=std({color:'#2a2a2a',metalness:.8,roughness:.5});blk.name='blackGloss';
+   [[-0.2,-0.2],[0.2,-0.2],[-0.2,0.2],[0.2,0.2]].forEach(([x,z])=>mesh(new THREE.CylinderGeometry(0.022,0.022,0.05,12),blk,x-0.02,0.025,z,m));
+   mesh(lbox(0.44,0.075,0.5),inox,-0.04,0.0875,0.01,m);mesh(lbox(0.42,0.006,0.3),grid,-0.04,0.128,0.1,m);          // bac d'égouttage + grille
+   mesh(lbox(0.44,0.3,0.2),inox,-0.04,0.275,-0.14,m);                                                              // fond inox
+   mesh(lbox(0.46,0.13,0.3),inox,-0.03,0.43,-0.02,m);mesh(lbox(0.46,0.025,0.302),blk,-0.03,0.48,-0.02,m);          // tête + bandeau noir
+   mesh(lbox(0.4,0.035,0.24),inox,-0.04,0.51,-0.06,m);                                                             // chauffe-tasses
+   // pas de tasses sur le chauffe-tasses : l'étagère du dessus (55 cm) ne laisse qu'environ 1 cm
+   const side=new THREE.Shape();side.moveTo(0,0);side.lineTo(0.5,0);side.lineTo(0.5,0.42);side.quadraticCurveTo(0.48,0.52,0.36,0.53);side.lineTo(0.06,0.53);side.quadraticCurveTo(0,0.52,0,0.44);side.lineTo(0,0);
+   const sg=new THREE.ExtrudeGeometry(side,{depth:0.09,bevelEnabled:true,bevelSize:0.008,bevelThickness:0.008,bevelSegments:2});sg.rotateY(-Math.PI/2);
+   mesh(sg,blk,0.28,0.0,-0.25,m);                                                                                   // flanc droit noir galbé
+   [-0.14,0.06].forEach(x=>{mesh(new THREE.CylinderGeometry(0.045,0.045,0.06,20),inox,x,0.335,0.04,m);              // groupe
+     mesh(new THREE.CylinderGeometry(0.042,0.036,0.035,20),inox,x,0.29,0.04,m);                                     // porte-filtre
+     const h=mesh(new THREE.CylinderGeometry(0.013,0.016,0.13,12),blk,x-0.03,0.285,0.13,m);h.rotation.x=Math.PI/2;h.rotation.z=0.35;
+     mesh(new THREE.CylinderGeometry(0.008,0.004,0.03,8),inox,x,0.26,0.04,m);});
+   for(let k=0;k<2;k++)for(let i=0;i<5;i++)mesh(new THREE.CylinderGeometry(0.009,0.009,0.006,12),inox,-0.2+k*0.2+i*0.025,0.42,0.13,m).rotation.x=Math.PI/2;
+   [-0.25,0.19].forEach(x=>{const k=mesh(new THREE.CylinderGeometry(0.02,0.022,0.05,16),blk,x,0.42,0.14,m);k.rotation.x=Math.PI/2;});
+   const wand=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.25,0.37,0.1],[-0.27,0.32,0.14],[-0.27,0.15,0.15]].map(p=>new THREE.Vector3(...p))),12,0.006,8);mesh(wand,inox,0,0,0,m);
+   mesh(new THREE.CylinderGeometry(0.006,0.006,0.1,8),inox,0.17,0.33,0.12,m);
+   const pc=document.createElement('canvas');pc.width=256;pc.height=64;const px=pc.getContext('2d');px.fillStyle='#b9a58a';px.fillRect(0,0,256,64);px.strokeStyle='#5a4630';px.lineWidth=4;px.strokeRect(4,4,248,56);
+   px.fillStyle='#3a2c1c';px.font='bold 38px Georgia, serif';px.textAlign='center';px.fillText('EXPOBAR',128,46);const pt=new THREE.CanvasTexture(pc);pt.encoding=THREE.sRGBEncoding;
+   mesh(new THREE.PlaneGeometry(0.11,0.028),std({map:pt,metalness:.6,roughness:.35}),-0.04,0.0875,0.262,m);}
+  // baie de gauche : étagère lumineuse supplémentaire sous les tumblers (verres tubes)
+  {const bx0=JW,cxL=bx0+BAY/2,y=TOP+0.27;const sh=mesh(lbox(BAY,0.022,DEP-0.04),M.backlit,cxL,y,(DEP-0.04)/2+0.02,g);sh.castShadow=false;mesh(lbox(BAY,0.03,0.02),oak,cxL,y,DEP-0.01,g);
+   const hb=new THREE.LatheGeometry([[0.001,0],[0.03,0],[0.03,0.008],[0.032,0.15]].map(p=>new THREE.Vector2(p[0],p[1])),20);
+   [0.16,0.36].forEach((z,row)=>{for(let b=bx0+0.07+(row?0.045:0);b<bx0+BAY-0.06;b+=0.09){const gl=mesh(hb,glassMat,b,y+0.011,z,g);gl.castShadow=false;}});}
 })();
 
 
@@ -803,8 +883,8 @@ label('Cuisine',4.0,4.4,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6
 label('Entrée 1',16.6,8.5,2.45,'zone');label('Entrée 2',7.55,10.45,2.45,'zone');label('Piano droit',13.25,4.9,1.6);label('Poteau',13.9,7.6,1.4);label('Sas · rideau',15.5,8.3,2.4);
 
 /* ---------- Stats ---------- */
-const seats=chairCount+banqTables, bar=STOOLS.length;
-document.getElementById('stats').innerHTML=`<span><b>${seats+bar}</b> places</span><span>${seats} en salle · ${bar} au bar</span><span>salle ≈ 12,1 × 5,3 m</span>`;
+const seats=chairCount+banqTables, bar=0;
+document.getElementById('stats').innerHTML=`<span><b>${seats+bar}</b> places</span><span>${seats} en salle · chaises de bar non représentées</span><span>salle ≈ 12,1 × 5,3 m</span>`;
 
 /* ---------- Evening / day ---------- */
 let mode='soir', cut=false;
