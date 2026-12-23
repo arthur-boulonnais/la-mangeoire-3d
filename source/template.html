@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux en chêne comme l'arrière-bar, encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; sur le plateau, 3 bougeoirs en argent avec bougies allumées ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés du revêtement mural Arte, collection Kanso, motif « Anicca », coloris 72521 Gold (velours à relief 3D, lé de 120 cm, motif de 31 cm).</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
@@ -540,10 +540,8 @@ function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y
 })();
 // back bar — plan et devis du menuisier (réf. 26-0880) : 3 498 mm, bas 900 + plan pierre du Zimbabwe 20 mm, haut 1 620 mm
 // papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; motif réduit de 20 % (une photo = 1,30 m de haut), répété en miroir
-// papier peint Arte « Kanso » Anicca 72521 Gold (velours relief 3D) : une tuile = un lé de 120 cm × une hauteur de motif de 31 cm
-const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.RepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
-const bbTexN=new THREE.TextureLoader().load('__BBWALLN__');bbTexN.wrapS=bbTexN.wrapT=THREE.RepeatWrapping;
-const bbWallMat=new THREE.MeshPhysicalMaterial({map:bbTex,normalMap:bbTexN,normalScale:new THREE.Vector2(0.9,0.9),color:0xffffff,roughness:0.75,sheen:1,sheenRoughness:0.35,sheenColor:new THREE.Color('#ffd27a'),envMapIntensity:0.6});bbWallMat.name='bbWallpaper';bbWallMat.userData.env=0.55;ALLM.push(bbWallMat);
+const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.MirroredRepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
+const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalness:0.3,roughness:0.4,envMapIntensity:0.6});bbWallMat.name='bbWallpaper';bbWallMat.userData.env=0.55;ALLM.push(bbWallMat);
 (function(){const Y_END=10.13,LBB=3.498,DEP=0.60,y0=Y_END-LBB;
   const {g,L}=wallFrame([4.578,y0],[4.578,Y_END],[1,0]);   // x local = 0 côté entrée 2 (gauche de l'élévation)
   const oak=M.oak, H0=0.90, TOP=H0+0.02, HU=1.62;
@@ -560,7 +558,7 @@ const bbWallMat=new THREE.MeshPhysicalMaterial({map:bbTex,normalMap:bbTexN,norma
   mesh(lbox(L,0.02,DEP+0.02),M.granite,L/2,H0+0.01,(DEP+0.02)/2,g);
   // --- haut : 4 joues chêne 80 mm (prof. 600, nez en chêne massif), 2 baies 829 à 3 tablettes LED, centre 1 520 avec miroir rond et podium rétroéclairé
   const JW=0.08,BAY=0.829,CEN=L-4*JW-2*BAY, xs=[0,JW+BAY,2*JW+BAY+CEN,3*JW+2*BAY+CEN];
-  {bbTex.repeat.set(L/1.20,HU/0.31);bbTexN.repeat.copy(bbTex.repeat);mesh(lbox(L,HU,0.02),bbWallMat,L/2,TOP+HU/2,0.01,g);}            // fonds habillés du papier peint doré
+  {const t=bbTex;t.repeat.set(L/(HU*0.8*0.51),1/0.8);t.offset.set(0,-0.25);mesh(lbox(L,HU,0.02),bbWallMat,L/2,TOP+HU/2,0.01,g);}            // fonds habillés du papier peint doré
   xs.forEach(xj=>{mesh(lbox(JW,HU-0.17,DEP),oak,xj+JW/2,TOP+(HU-0.17)/2,DEP/2,g);mesh(lbox(JW+0.01,HU-0.17,0.025),M.oakDark,xj+JW/2,TOP+(HU-0.17)/2,DEP+0.012,g);});
   mesh(lbox(L,0.17,DEP+0.03),oak,L/2,TOP+HU-0.085,(DEP+0.03)/2,g);mesh(lbox(L,0.02,0.02),M.brass,L/2,TOP+HU-0.17,DEP+0.02,g);   // bandeau haut
   // verrerie sur les étagères : tumblers (bas), verres à vin (milieu), coupes à cocktail (haut)

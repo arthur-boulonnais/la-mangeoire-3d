@@ -131,12 +131,6 @@ for mat in bpy.data.materials:
     elif n in ("boucle", "velvet", "curtain"):
         setin(b, ["Sheen Weight", "Sheen"], 1.0)
         setin(b, ["Sheen Roughness"], 0.4)
-    elif n == "bbWallpaper":  # Arte Kanso « Anicca » 72521 Gold : velours relief
-        setin(b, ["Metallic"], 0.0)
-        setin(b, ["Roughness"], 0.75)
-        setin(b, ["Sheen Weight", "Sheen"], 0.8)
-        setin(b, ["Sheen Roughness"], 0.35)
-        setin(b, ["Sheen Tint"], (1.0, 0.82, 0.48, 1))
     elif n == "carpet":
         setin(b, ["Roughness"], 1.0)
         setin(b, ["Sheen Weight", "Sheen"], 0.4)
