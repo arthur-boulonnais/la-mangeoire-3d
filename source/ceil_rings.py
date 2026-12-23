@@ -15,7 +15,7 @@ def ring(g):
     g=g.simplify(0.005)
     c=list(g.exterior.coords)[:-1]; return [[round(x,3),round(z,3)] for x,z in c]
 out['0']=ring(s)
-for d in [0.585,0.62,0.655,0.665,0.69,0.705,0.98,1.0,1.06,1.07]:
+for d in [0.62,0.64,0.645,0.655,0.68,0.69,0.98,1.0,1.06,1.07]:
     out[str(d)]=ring(s.buffer(-d,join_style=2,mitre_limit=10))
 print({k:len(v) for k,v in out.items()})
 print(out['0'])
