@@ -123,12 +123,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et podium à bouteilles rétroéclairé au centre ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
-      <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond brun avec éclairage indirect en corniche.</li>
+      <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, filet lumineux et filets laiton, éclairage indirect en corniche.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,08 m côté clients, soit 0,93 m depuis l'estrade. Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> simili cuir vieilli GGM « Vintage 101 Anthracite », sans clous : A1 4,00 m (une table de 4 et une de 6) · D1 3,20 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (14,125 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
-      <li><b>Chaises de bar</b> : 6 Dipo 80 cm. La chaise n° 1 gêne le passage vers la cuisine et les WC, à décaler ou supprimer.</li>
+      <li><b>Chaises de bar</b> : retirées de la maquette.</li>
       <li><b>Porte du fond supprimée</b> : l'arrière-bar occupe le mur côté cuisine ; un retour de mur le ferme côté plonge.</li>
     </ul>
   </section>
@@ -296,7 +296,7 @@ const M={
  rattan:std({color:'#b4844a',roughness:.6}),woven:std({map:wovenTex,roughness:.7}),whiteMarble:std({map:whiteMarbleTex,roughness:.15,envMapIntensity:0.8}),
  glass:std({color:'#9fb6bb',transparent:true,opacity:.2,roughness:.05,metalness:.1,depthWrite:false}),
  frame:std({color:'#6e3d1d',roughness:.45,envMapIntensity:0.5}),
- ceiling:std({color:'#3a2216',roughness:.9,emissive:'#3a1a08',emissiveIntensity:.25,side:THREE.DoubleSide}),
+ ceiling:std({color:'#6a4428',metalness:.2,roughness:.32,emissive:'#3a1a08',emissiveIntensity:.25,envMapIntensity:0.7,side:THREE.DoubleSide}),
  cove:std({color:'#ffd9a0',emissive:'#ffb860',emissiveIntensity:2}),
  ledUp:std({color:'#ffd9a0',emissive:'#ffb15a',emissiveIntensity:2.5}),
  ledWash:new THREE.MeshBasicMaterial({map:(function(){const c=document.createElement('canvas');c.width=8;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,256,0,0);gr.addColorStop(0,'rgba(255,170,90,0.85)');gr.addColorStop(0.25,'rgba(255,150,70,0.35)');gr.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=gr;g.fillRect(0,0,8,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;})(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}),
@@ -331,6 +331,22 @@ const ROOM=[[4.4,10.5],[4.4,5.3],[5.5,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[
 })();
 prism([[3.4,3.45],[5.3,3.3],[5.4,5.3],[4.55,5.32],[4.55,6.92],[3.7,6.92]],-0.012,0.012,M.kitchen,{cast:false});
 const ceil=prism(ROOM,HC,0.03,M.ceiling,{cast:false});CEIL.push(ceil);
+// plafond à caissons (réf. bar lambrissé) : soffite périphérique en bois, gorges moulurées en gradins, gorge lumineuse, filets laiton sur le champ laqué bronze
+(function(){
+  const S=[[4.4,10.5],[4.4,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[16.69,4.71],[16.48,7.93],[16.19,8.79],[14.96,10.44]];
+  let A=0;S.forEach((p,i)=>{const q=S[(i+1)%S.length];A+=p[0]*q[1]-q[0]*p[1];});const sg=Math.sign(A);
+  const inset=d=>{const n=S.length,E=S.map((p,i)=>{const q=S[(i+1)%n];const e=norm([q[0]-p[0],q[1]-p[1]]);return {p:[p[0]-e[1]*sg*d,p[1]+e[0]*sg*d],e};});
+    return E.map((b,i)=>{const a=E[(i+n-1)%n];const det=a.e[0]*b.e[1]-a.e[1]*b.e[0];const t=((b.p[0]-a.p[0])*b.e[1]-(b.p[1]-a.p[1])*b.e[0])/det;return [a.p[0]+a.e[0]*t,a.p[1]+a.e[1]*t];});};
+  const ring=(outer,inner,y0,h,mat)=>{const s=shapeOf(outer),ho=new THREE.Path();inner.forEach(([x,z],i)=>{const sx=x-CX,sy=-(z-CZ);i?ho.lineTo(sx,sy):ho.moveTo(sx,sy);});s.holes.push(ho);
+    const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,y0,0);const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);CEIL.push(m);return m;};
+  ring(ROOM,inset(0.62),HC-0.12,0.12,M.oakDark);                 // soffite 12 cm
+  ring(inset(0.62),inset(0.66),HC-0.08,0.08,M.oak);          // 1re gorge
+  ring(inset(0.66),inset(0.69),HC-0.04,0.04,M.oakDark);          // 2e gorge
+  ring(inset(0.585),inset(0.62),HC-0.128,0.008,M.cove);        // filet lumineux sous le soffite
+  ring(inset(0.69),inset(0.705),HC-0.046,0.006,M.brass);ring(inset(0.655),inset(0.665),HC-0.086,0.006,M.brass);       // filet laiton en pied de gorge
+  ring(inset(0.98),inset(1.0),HC-0.005,0.005,M.brass);      // cadre laiton du caisson
+  ring(inset(1.06),inset(1.07),HC-0.005,0.005,M.brass);
+})();
 
 /* ---------- Walls ---------- */
 SOLID.forEach(p=>prism(p,0,HC,M.wall));
@@ -507,7 +523,8 @@ function dipo(x,z,n){const g=new THREE.Group();g.position.copy(V(x,z));g.rotatio
   mesh(DG.cush,M.boucle,0,0.7475,0,g);mesh(DG.cush,M.boucle,0,0.7975,0,g).scale.set(0.97,1,0.97);
   const rl=mesh(DG.rail,W,0,0.995,0,g);rl.rotation.x=Math.PI/2;rl.rotation.z=-0.06*Math.PI;
   mesh(DG.pad,M.boucle,0,0.99,-0.005,g);}
-STOOLS.forEach(([x,z,n])=>dipo(x,z,n));
+// chaises de bar retirées de la maquette
+// STOOLS.forEach(([x,z,n])=>dipo(x,z,n));
 // on the bar: brass mushroom lamp, bouquet
 function mushroomLamp(x,z,y,s){const g=new THREE.Group();g.position.copy(V(x,z,y));g.scale.setScalar(s||1);scene.add(g);mesh(new THREE.CylinderGeometry(0.008,0.008,0.3,8),M.brass,0,0.15,0,g);mesh(new THREE.SphereGeometry(0.11,20,10,0,Math.PI*2,0,Math.PI/2),M.brass,0,0.3,0,g);mesh(new THREE.CylinderGeometry(0.06,0.07,0.02,20),M.brass,0,0.01,0,g);const b=mesh(new THREE.CircleGeometry(0.1,20),M.opal,0,0.299,0,g);b.rotation.x=Math.PI/2;return g;}
 function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y));scene.add(g);mesh(new THREE.CylinderGeometry(0.055,0.07,0.2,18),M.brass,0,0.1,0,g);const r=rng(Math.round(x*100));for(let i=0;i<(n||12);i++){mesh(new THREE.SphereGeometry(0.035+r()*0.02,10,8),mats[i%mats.length],(r()-.5)*0.24,0.27+r()*0.2,(r()-.5)*0.2,g);}for(let i=0;i<6;i++){const l=mesh(lbox(0.01,0.25,0.04),M.foliage,(r()-.5)*0.2,0.3+r()*0.1,(r()-.5)*0.16,g);l.rotation.z=(r()-.5)*1.2;}return g;}
@@ -803,8 +820,8 @@ label('Cuisine',4.0,4.4,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6
 label('Entrée 1',16.6,8.5,2.45,'zone');label('Entrée 2',7.55,10.45,2.45,'zone');label('Piano droit',13.25,4.9,1.6);label('Poteau',13.9,7.6,1.4);label('Sas · rideau',15.5,8.3,2.4);
 
 /* ---------- Stats ---------- */
-const seats=chairCount+banqTables, bar=STOOLS.length;
-document.getElementById('stats').innerHTML=`<span><b>${seats+bar}</b> places</span><span>${seats} en salle · ${bar} au bar</span><span>salle ≈ 12,1 × 5,3 m</span>`;
+const seats=chairCount+banqTables, bar=0;
+document.getElementById('stats').innerHTML=`<span><b>${seats+bar}</b> places</span><span>${seats} en salle · chaises de bar non représentées</span><span>salle ≈ 12,1 × 5,3 m</span>`;
 
 /* ---------- Evening / day ---------- */
 let mode='soir', cut=false;
