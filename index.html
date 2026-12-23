@@ -343,6 +343,7 @@ const M={
  flowers:std({color:'#f3eee6',roughness:.8}),
  bottle:[0x335e3b,0x7a2e1c,0xc9a03c,0x2c4f6b,0xe8e2d4].map(c=>std({color:c,roughness:.2,metalness:.1,transparent:true,opacity:.85,envMapIntensity:0.8}))
 };
+// noms des matières (servent à l'export Blender)
 Object.entries(M).forEach(([k,m])=>{if(Array.isArray(m))m.forEach((x,i)=>x.name=k+i);else m.name=k;});
 const NIGHT=[], DAY=[], CEIL=[], PENDANTS=[], LIGHTS=[];
 
@@ -572,7 +573,7 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
   const GLASS={wine:L2([[0.001,0],[0.034,0],[0.034,0.004],[0.005,0.012],[0.004,0.095],[0.022,0.11],[0.041,0.15],[0.040,0.19],[0.034,0.215]]),
     coupe:L2([[0.001,0],[0.036,0],[0.036,0.004],[0.005,0.012],[0.004,0.10],[0.02,0.11],[0.05,0.125],[0.058,0.14]]),
     tumbler:L2([[0.001,0],[0.038,0],[0.038,0.012],[0.041,0.095]])};
-  const glassMat=std({color:'#ffffff',transparent:true,opacity:.3,roughness:.03,metalness:.1,envMapIntensity:1.4,side:THREE.DoubleSide,depthWrite:false});
+  const glassMat=std({color:'#ffffff',transparent:true,opacity:.3,roughness:.03,metalness:.1,envMapIntensity:1.4,side:THREE.DoubleSide,depthWrite:false});glassMat.name='glassBar';
   const bottleGeo=new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.035,0.19],[0.028,0.23],[0.012,0.26],[0.011,0.32],[0.013,0.33],[0.001,0.33]].map(p=>new THREE.Vector2(p[0],p[1])),12);const r=rng(21);
   [JW,3*JW+BAY+CEN].forEach(bx0=>{const cx=bx0+BAY/2;
     [[0.55,'tumbler'],[0.93,'wine'],[1.21,'coupe']].forEach(([h,kind])=>{const y=TOP+h;
@@ -584,7 +585,7 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
   // miroir rond rétroéclairé tout autour, cadre en chêne, décollé du fond
   {const cvh=document.createElement('canvas');cvh.width=cvh.height=256;const c2=cvh.getContext('2d');const gr=c2.createRadialGradient(128,128,0,128,128,128);
    gr.addColorStop(0,'rgba(255,170,80,0)');gr.addColorStop(0.66,'rgba(255,170,80,0)');gr.addColorStop(0.74,'rgba(255,180,95,1)');gr.addColorStop(1,'rgba(255,150,60,0)');c2.fillStyle=gr;c2.fillRect(0,0,256,256);
-   const halo=mesh(new THREE.PlaneGeometry(1.36,1.36),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
+   const halo=mesh(new THREE.PlaneGeometry(1.36,1.36),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
   mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.455,0.03,12,72),oak,cx,TOP+0.93,0.06,g);
   mesh(new THREE.CylinderGeometry(0.44,0.44,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
   mesh(lbox(1.50,0.12,0.15),oak,cx,TOP+0.06,0.095,g);const pl=mesh(lbox(1.48,0.005,0.14),M.backlit,cx,TOP+0.122,0.095,g);pl.castShadow=false;      // podium à bouteilles
