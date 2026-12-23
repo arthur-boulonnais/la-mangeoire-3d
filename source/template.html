@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et podium à bouteilles rétroéclairé au centre ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, filet lumineux et filets laiton, éclairage indirect en corniche.</li>
@@ -308,7 +308,7 @@ const M={
  rosewood:std({map:rosewoodTex,roughness:.22,envMapIntensity:0.8}),
  keys:std({color:'#f4f1ea',roughness:.4}),
  flowers:std({color:'#f3eee6',roughness:.8}),
- bottle:[0x335e3b,0x7a2e1c,0xc9a03c,0x2c4f6b,0xe8e2d4].map(c=>std({color:c,roughness:.2,metalness:.1,transparent:true,opacity:.85,envMapIntensity:0.8}))
+ bottle:['#7a3a0c','#4a1e06','#9a6420','#1f3d1c','#c9d2cc','#2a4f7a','#5a1212'].map(c=>std({color:c,emissive:c,emissiveIntensity:.08,roughness:.05,metalness:.1,transparent:true,opacity:.78,envMapIntensity:1.6}))
 };
 // noms des matières (servent à l'export Blender)
 Object.entries(M).forEach(([k,m])=>{if(Array.isArray(m))m.forEach((x,i)=>x.name=k+i);else m.name=k;});
@@ -331,21 +331,18 @@ const ROOM=[[4.4,10.5],[4.4,5.3],[5.5,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[
 })();
 prism([[3.4,3.45],[5.3,3.3],[5.4,5.3],[4.55,5.32],[4.55,6.92],[3.7,6.92]],-0.012,0.012,M.kitchen,{cast:false});
 const ceil=prism(ROOM,HC,0.03,M.ceiling,{cast:false});CEIL.push(ceil);
-// plafond à caissons (réf. bar lambrissé) : soffite périphérique en bois, gorges moulurées en gradins, gorge lumineuse, filets laiton sur le champ laqué bronze
+// plafond à caissons (réf. bar lambrissé) : soffite en bois de 62 cm qui suit les vrais murs de la salle (retour plonge, porte coulissante, entrée WC),
+// deux gorges moulurées en gradins, filet lumineux, filets laiton, champ laqué bronze. Contours décalés calculés à part (source/ceil_rings.json).
 (function(){
-  const S=[[4.4,10.5],[4.4,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[16.69,4.71],[16.48,7.93],[16.19,8.79],[14.96,10.44]];
-  let A=0;S.forEach((p,i)=>{const q=S[(i+1)%S.length];A+=p[0]*q[1]-q[0]*p[1];});const sg=Math.sign(A);
-  const inset=d=>{const n=S.length,E=S.map((p,i)=>{const q=S[(i+1)%n];const e=norm([q[0]-p[0],q[1]-p[1]]);return {p:[p[0]-e[1]*sg*d,p[1]+e[0]*sg*d],e};});
-    return E.map((b,i)=>{const a=E[(i+n-1)%n];const det=a.e[0]*b.e[1]-a.e[1]*b.e[0];const t=((b.p[0]-a.p[0])*b.e[1]-(b.p[1]-a.p[1])*b.e[0])/det;return [a.p[0]+a.e[0]*t,a.p[1]+a.e[1]*t];});};
-  const ring=(outer,inner,y0,h,mat)=>{const s=shapeOf(outer),ho=new THREE.Path();inner.forEach(([x,z],i)=>{const sx=x-CX,sy=-(z-CZ);i?ho.lineTo(sx,sy):ho.moveTo(sx,sy);});s.holes.push(ho);
+  const R={"0":[[5.39,5.397],[5.39,6.632],[4.578,6.632],[4.578,10.156],[6.627,10.135],[6.627,10.55],[9.699,10.55],[9.694,10.096],[11.123,10.08],[11.485,9.741],[11.807,10.08],[11.441,10.425],[11.441,10.44],[14.96,10.44],[16.19,8.79],[16.48,7.93],[16.69,4.71],[14.55,4.52],[14.55,4.93],[14.515,4.93],[14.514,4.942],[14.065,4.932],[14.099,4.553],[12.45,4.604],[11.72,5.309],[7.391,5.37],[7.389,5.176],[6.665,5.186],[6.667,5.381],[6.335,5.385],[6.346,5.643],[5.582,5.654],[5.565,5.395]],"0.585":[[5.975,6.233],[5.975,7.217],[5.163,7.217],[5.163,9.565],[7.212,9.544],[7.212,9.965],[9.108,9.965],[9.103,9.518],[10.889,9.498],[11.509,8.917],[12.4,9.855],[14.666,9.855],[15.665,8.515],[15.901,7.816],[16.069,5.242],[15.135,5.159],[15.135,5.515],[15.053,5.515],[15.051,5.539],[13.426,5.503],[13.457,5.158],[12.694,5.182],[11.96,5.891],[6.945,5.963],[6.956,6.219]],"0.62":[[6.01,6.268],[6.01,7.252],[5.198,7.252],[5.198,9.53],[7.247,9.509],[7.247,9.93],[9.072,9.93],[9.067,9.483],[10.875,9.463],[11.511,8.868],[12.415,9.82],[14.649,9.82],[15.634,8.498],[15.867,7.809],[16.032,5.274],[15.17,5.197],[15.17,5.55],[15.085,5.55],[15.083,5.575],[13.388,5.537],[13.419,5.194],[12.708,5.216],[11.974,5.925],[6.982,5.997],[6.993,6.254]],"0.655":[[6.045,6.302],[6.045,7.287],[5.233,7.287],[5.233,9.494],[7.282,9.473],[7.282,9.895],[9.037,9.895],[9.032,9.448],[10.861,9.428],[11.512,8.818],[12.43,9.785],[14.631,9.785],[15.603,8.482],[15.832,7.802],[15.995,5.306],[15.205,5.236],[15.205,5.585],[15.117,5.585],[15.115,5.611],[13.35,5.571],[13.381,5.231],[12.723,5.251],[11.989,5.96],[7.018,6.032],[7.029,6.288]],"0.665":[[6.055,6.312],[6.055,7.297],[5.243,7.297],[5.243,9.484],[7.292,9.463],[7.292,9.885],[9.027,9.885],[9.022,9.438],[10.857,9.418],[11.512,8.804],[12.434,9.775],[14.626,9.775],[15.594,8.477],[15.822,7.8],[15.984,5.315],[15.215,5.247],[15.215,5.595],[15.126,5.595],[15.124,5.621],[13.339,5.581],[13.37,5.241],[12.727,5.261],[11.993,5.97],[7.029,6.042],[7.04,6.298]],"0.69":[[6.08,6.337],[6.08,7.322],[5.268,7.322],[5.268,9.459],[7.317,9.438],[7.317,9.86],[9.001,9.86],[8.996,9.414],[10.847,9.393],[11.513,8.769],[12.445,9.75],[14.614,9.75],[15.571,8.466],[15.797,7.795],[15.958,5.338],[15.24,5.274],[15.24,5.62],[15.149,5.62],[15.147,5.646],[13.312,5.605],[13.342,5.267],[12.738,5.285],[12.003,5.995],[7.055,6.066],[7.066,6.323]],"0.705":[[6.095,6.352],[6.095,7.337],[5.283,7.337],[5.283,9.444],[7.332,9.423],[7.332,9.845],[8.986,9.845],[8.981,9.399],[10.841,9.378],[11.514,8.748],[12.452,9.735],[14.606,9.735],[15.558,8.459],[15.782,7.792],[15.942,5.351],[15.255,5.29],[15.255,5.635],[15.163,5.635],[15.161,5.662],[13.295,5.62],[13.326,5.282],[12.744,5.3],[12.009,6.01],[7.07,6.081],[7.081,6.337]],"0.98":[[6.37,6.623],[6.37,7.612],[5.558,7.612],[5.558,9.166],[7.607,9.145],[7.607,9.57],[8.708,9.57],[8.703,9.127],[10.731,9.104],[11.525,8.361],[12.57,9.46],[14.468,9.46],[15.311,8.329],[15.51,7.738],[15.65,5.601],[15.53,5.591],[15.53,5.91],[15.416,5.91],[15.413,5.942],[12.995,5.888],[13.024,5.567],[12.859,5.572],[12.122,6.283],[7.357,6.353],[7.368,6.608]],"1.0":[[6.39,6.642],[6.39,7.632],[5.578,7.632],[5.578,9.146],[7.627,9.125],[7.627,9.55],[8.688,9.55],[8.683,9.107],[10.723,9.084],[11.526,8.332],[12.578,9.44],[14.458,9.44],[15.293,8.32],[15.491,7.734],[15.629,5.62],[15.55,5.613],[15.55,5.93],[15.434,5.93],[15.432,5.963],[12.973,5.908],[13.002,5.587],[12.867,5.592],[12.13,6.303],[7.378,6.373],[7.389,6.628]],"1.06":[[6.45,6.702],[6.45,7.692],[5.638,7.692],[5.638,9.085],[7.687,9.064],[7.687,9.49],[8.627,9.49],[8.622,9.048],[10.699,9.025],[11.529,8.248],[12.604,9.38],[14.428,9.38],[15.239,8.292],[15.431,7.723],[15.544,5.99],[15.489,5.99],[15.487,6.024],[12.908,5.966],[12.936,5.649],[12.892,5.651],[12.155,6.363],[7.441,6.432],[7.451,6.687]],"1.07":[[6.46,6.711],[6.46,7.702],[5.648,7.702],[5.648,9.075],[7.697,9.054],[7.697,9.48],[8.617,9.48],[8.612,9.038],[10.695,9.015],[11.529,8.234],[12.608,9.37],[14.423,9.37],[15.23,8.287],[15.421,7.721],[15.534,6.0],[15.499,6.0],[15.496,6.034],[12.897,5.976],[12.925,5.66],[12.896,5.661],[12.159,6.373],[7.451,6.442],[7.462,6.697]]};
+  const ring=(outer,inner,y0,h,mat)=>{const s=shapeOf(R[outer]),ho=new THREE.Path();R[inner].forEach(([x,z],i)=>{const sx=x-CX,sy=-(z-CZ);i?ho.lineTo(sx,sy):ho.moveTo(sx,sy);});s.holes.push(ho);
     const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,y0,0);const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);CEIL.push(m);return m;};
-  ring(ROOM,inset(0.62),HC-0.12,0.12,M.oakDark);                 // soffite 12 cm
-  ring(inset(0.62),inset(0.66),HC-0.08,0.08,M.oak);          // 1re gorge
-  ring(inset(0.66),inset(0.69),HC-0.04,0.04,M.oakDark);          // 2e gorge
-  ring(inset(0.585),inset(0.62),HC-0.128,0.008,M.cove);        // filet lumineux sous le soffite
-  ring(inset(0.69),inset(0.705),HC-0.046,0.006,M.brass);ring(inset(0.655),inset(0.665),HC-0.086,0.006,M.brass);       // filet laiton en pied de gorge
-  ring(inset(0.98),inset(1.0),HC-0.005,0.005,M.brass);      // cadre laiton du caisson
-  ring(inset(1.06),inset(1.07),HC-0.005,0.005,M.brass);
+  ring('0','0.62',HC-0.12,0.12,M.oakDark);              // soffite 12 cm
+  ring('0.62','0.655',HC-0.08,0.08,M.oak);               // 1re gorge
+  ring('0.655','0.69',HC-0.04,0.04,M.oakDark);           // 2e gorge
+  ring('0.585','0.62',HC-0.128,0.008,M.cove);            // filet lumineux sous le soffite
+  ring('0.69','0.705',HC-0.046,0.006,M.brass);ring('0.655','0.665',HC-0.086,0.006,M.brass); // filets laiton en pied de gorge
+  ring('0.98','1.0',HC-0.005,0.005,M.brass);ring('1.06','1.07',HC-0.005,0.005,M.brass);      // cadre laiton du caisson
 })();
 
 /* ---------- Walls ---------- */
@@ -572,8 +569,36 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
    const halo=mesh(new THREE.PlaneGeometry(1.36,1.36),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
   mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.455,0.03,12,72),oak,cx,TOP+0.93,0.06,g);
   mesh(new THREE.CylinderGeometry(0.44,0.44,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
-  mesh(lbox(1.50,0.12,0.15),oak,cx,TOP+0.06,0.095,g);const pl=mesh(lbox(1.48,0.005,0.14),M.backlit,cx,TOP+0.122,0.095,g);pl.castShadow=false;      // podium à bouteilles
-  for(let b=cx-0.70;b<cx+0.71;b+=0.068){mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,TOP+0.125,0.07+r()*0.05,g).scale.setScalar(0.92);}
+  // gradin à bouteilles : 3 marches rétroéclairées en escalier (la plus haute au fond), bouteilles variées avec étiquettes (marques fictives)
+  const BP=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]));
+  const BOT=[ // [profil, segments, hauteur étiquette bas/haut, rayon étiquette]
+    [BP([[0.001,0],[0.036,0],[0.037,0.2],[0.03,0.235],[0.013,0.252],[0.012,0.29],[0.001,0.29]]),18,[0.06,0.15],0.0375],   // whisky rond
+    [BP([[0.001,0],[0.032,0],[0.033,0.22],[0.026,0.25],[0.011,0.27],[0.01,0.315],[0.001,0.315]]),18,[0.07,0.16],0.0335],  // gin élancé
+    [BP([[0.001,0],[0.043,0],[0.044,0.15],[0.035,0.185],[0.013,0.2],[0.012,0.24],[0.001,0.24]]),20,[0.04,0.12],0.0445],   // liqueur trapue
+    [BP([[0.001,0],[0.047,0],[0.048,0.19],[0.03,0.225],[0.013,0.235],[0.012,0.275],[0.001,0.275]]),4,[0.05,0.14],0],       // whisky carré
+    [BP([[0.001,0],[0.035,0],[0.035,0.24],[0.03,0.26],[0.012,0.285],[0.011,0.33],[0.001,0.33]]),18,[0.08,0.17],0.0355]];  // tequila / vodka haute
+  const BGEO=BOT.map(([p,seg])=>{const g2=new THREE.LatheGeometry(p,seg);if(seg===4)g2.rotateY(Math.PI/4);return g2;});
+  const capGeo=new THREE.CylinderGeometry(0.0135,0.0135,0.035,12),capMats=[M.iron,M.brass,std({color:'#1a1a1a',roughness:.5}),std({color:'#6a1820',roughness:.4})];
+  const LBL=[['VIEUX MALT','12 ANS','#efe4cc','#2a1a10'],['GIN DE REIMS','LONDON DRY','#f4f1ea','#1d3b2a'],['RHUM AMBRÉ','HORS D\'ÂGE','#1c1612','#d6b46a'],['TEQUILA','AÑEJO','#e9dfc6','#7a1c1c'],
+    ['COGNAC','X.O','#0f0f0f','#caa44a'],['VERMOUTH','ROSSO','#7a1c1c','#f2e6c8'],['BOURBON','SMALL BATCH','#f1e8d2','#3a2210'],['AMARO','DI CASA','#203040','#e8d9b0'],['CALVADOS','PAYS D\'AUGE','#ece2c8','#4a2a12'],['VODKA','PURE','#ffffff','#1e3a6a']];
+  const LMAT=LBL.map(([a,b,bg,fg],i)=>{const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,256,160);
+    x.strokeStyle=fg;x.lineWidth=3;x.strokeRect(10,10,236,140);x.lineWidth=1;x.strokeRect(16,16,224,128);x.fillStyle=fg;x.textAlign='center';
+    x.font='bold 30px Georgia, serif';x.fillText(a,128,72,220);x.font='20px Georgia, serif';x.fillText(b,128,108,200);x.fillRect(88,120,80,2);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const m=std({map:t,roughness:.65});m.name='label'+i;return m;});
+  const LIQ=[[0,1,2,1,0],[3,4,4,3,5],[6,2,0,1,2]];   // teintes par marche (ambre dominant, verts et clairs, bleu, rouge)
+  [[0.27,0.36,0.04],[0.18,0.27,0.10],[0.095,0.18,0.16]].forEach(([z0,z1,h],k)=>{
+    mesh(lbox(1.48,h,z1-z0),oak,cx,TOP+h/2,(z0+z1)/2,g);                                                   // marche en chêne
+    const led=mesh(lbox(1.46,0.006,0.012),M.backlit,cx,TOP+h-0.006,z1-0.008,g);led.castShadow=false;     // filet LED en nez de marche
+    const zc=(z0+z1)/2;let b=cx-0.70+k*0.02;
+    while(b<cx+0.70){const kind=Math.floor(r()*5),[p,seg,[l0,l1],lr]=BOT[kind];const sc=0.9+r()*0.15;
+      const bt=new THREE.Group();bt.position.set(b,TOP+h,zc);bt.rotation.y=(r()-0.5)*0.3;bt.scale.setScalar(sc);g.add(bt);
+      const liq=M.bottle[LIQ[k][Math.floor(r()*5)]];const top=p[p.length-1].y;
+      mesh(BGEO[kind],liq,0,0,0,bt).castShadow=false;
+      mesh(capGeo,capMats[Math.floor(r()*4)],0,top+0.012,0,bt);
+      const lm=LMAT[Math.floor(r()*LMAT.length)];
+      if(seg===4){mesh(new THREE.PlaneGeometry(0.06,l1-l0),lm,0,(l0+l1)/2,0.0345,bt);}
+      else{mesh(new THREE.CylinderGeometry(lr,lr,l1-l0,16,1,true,-1.0,2.0),lm,0,(l0+l1)/2,0,bt);}
+      b+=(seg===4||kind===2?0.095:0.078)*sc;}});
   // machine à café sur le meuble café (sous la baie de droite)
   const mx=L-0.55;mesh(lbox(0.62,0.4,0.42),M.steel,mx,TOP+0.2,0.32,g,0.02);mesh(lbox(0.64,0.03,0.44),M.brass,mx,TOP+0.415,0.32,g);
 })();
