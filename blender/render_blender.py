@@ -114,6 +114,10 @@ for mat in bpy.data.materials:
         setin(b, ["Base Color"], (0.92, 0.9, 0.86, 1))
         setin(b, ["Metallic"], 1.0)
         setin(b, ["Roughness"], 0.02)
+    elif n == "silver":
+        setin(b, ["Base Color"], (0.86, 0.86, 0.88, 1))
+        setin(b, ["Metallic"], 1.0)
+        setin(b, ["Roughness"], 0.14)
     elif n == "brass":
         setin(b, ["Base Color"], (0.78, 0.55, 0.25, 1))
         setin(b, ["Metallic"], 1.0)
