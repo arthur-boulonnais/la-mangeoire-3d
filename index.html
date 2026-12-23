@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux en chêne comme l'arrière-bar, encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; sur le plateau, 3 bougeoirs en argent avec bougies allumées ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
@@ -645,7 +645,33 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
       else{mesh(new THREE.CylinderGeometry(lr,lr,l1-l0,16,1,true,-1.0,2.0),lm,0,(l0+l1)/2,0,bt);}
       b+=(seg===4||kind===2?0.095:0.078)*sc;}});
   // machine à café sur le meuble café (sous la baie de droite)
-  const mx=L-0.55;mesh(lbox(0.62,0.4,0.42),M.steel,mx,TOP+0.2,0.32,g,0.02);mesh(lbox(0.64,0.03,0.44),M.brass,mx,TOP+0.415,0.32,g);
+  // Expobar G-10 2 groupes (≈ 54 × 53 × 52 cm) : carrosserie inox, flanc droit noir galbé, 2 groupes avec porte-filtres, lance vapeur, chauffe-tasses
+  {const mx=L-0.55,zc=0.33,m=new THREE.Group();m.position.set(mx,TOP,zc);g.add(m);
+   const inox=M.steel,blk=std({color:'#0e0e0e',roughness:.2,envMapIntensity:1}),grid=std({color:'#2a2a2a',metalness:.8,roughness:.5});blk.name='blackGloss';
+   [[-0.2,-0.2],[0.2,-0.2],[-0.2,0.2],[0.2,0.2]].forEach(([x,z])=>mesh(new THREE.CylinderGeometry(0.022,0.022,0.05,12),blk,x-0.02,0.025,z,m));
+   mesh(lbox(0.44,0.075,0.5),inox,-0.04,0.0875,0.01,m);mesh(lbox(0.42,0.006,0.3),grid,-0.04,0.128,0.1,m);          // bac d'égouttage + grille
+   mesh(lbox(0.44,0.3,0.2),inox,-0.04,0.275,-0.14,m);                                                              // fond inox
+   mesh(lbox(0.46,0.13,0.3),inox,-0.03,0.43,-0.02,m);mesh(lbox(0.46,0.025,0.302),blk,-0.03,0.48,-0.02,m);          // tête + bandeau noir
+   mesh(lbox(0.4,0.035,0.24),inox,-0.04,0.51,-0.06,m);                                                             // chauffe-tasses
+   // pas de tasses sur le chauffe-tasses : l'étagère du dessus (55 cm) ne laisse qu'environ 1 cm
+   const side=new THREE.Shape();side.moveTo(0,0);side.lineTo(0.5,0);side.lineTo(0.5,0.42);side.quadraticCurveTo(0.48,0.52,0.36,0.53);side.lineTo(0.06,0.53);side.quadraticCurveTo(0,0.52,0,0.44);side.lineTo(0,0);
+   const sg=new THREE.ExtrudeGeometry(side,{depth:0.09,bevelEnabled:true,bevelSize:0.008,bevelThickness:0.008,bevelSegments:2});sg.rotateY(-Math.PI/2);
+   mesh(sg,blk,0.28,0.0,-0.25,m);                                                                                   // flanc droit noir galbé
+   [-0.14,0.06].forEach(x=>{mesh(new THREE.CylinderGeometry(0.045,0.045,0.06,20),inox,x,0.335,0.04,m);              // groupe
+     mesh(new THREE.CylinderGeometry(0.042,0.036,0.035,20),inox,x,0.29,0.04,m);                                     // porte-filtre
+     const h=mesh(new THREE.CylinderGeometry(0.013,0.016,0.13,12),blk,x-0.03,0.285,0.13,m);h.rotation.x=Math.PI/2;h.rotation.z=0.35;
+     mesh(new THREE.CylinderGeometry(0.008,0.004,0.03,8),inox,x,0.26,0.04,m);});
+   for(let k=0;k<2;k++)for(let i=0;i<5;i++)mesh(new THREE.CylinderGeometry(0.009,0.009,0.006,12),inox,-0.2+k*0.2+i*0.025,0.42,0.13,m).rotation.x=Math.PI/2;
+   [-0.25,0.19].forEach(x=>{const k=mesh(new THREE.CylinderGeometry(0.02,0.022,0.05,16),blk,x,0.42,0.14,m);k.rotation.x=Math.PI/2;});
+   const wand=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.25,0.37,0.1],[-0.27,0.32,0.14],[-0.27,0.15,0.15]].map(p=>new THREE.Vector3(...p))),12,0.006,8);mesh(wand,inox,0,0,0,m);
+   mesh(new THREE.CylinderGeometry(0.006,0.006,0.1,8),inox,0.17,0.33,0.12,m);
+   const pc=document.createElement('canvas');pc.width=256;pc.height=64;const px=pc.getContext('2d');px.fillStyle='#b9a58a';px.fillRect(0,0,256,64);px.strokeStyle='#5a4630';px.lineWidth=4;px.strokeRect(4,4,248,56);
+   px.fillStyle='#3a2c1c';px.font='bold 38px Georgia, serif';px.textAlign='center';px.fillText('EXPOBAR',128,46);const pt=new THREE.CanvasTexture(pc);pt.encoding=THREE.sRGBEncoding;
+   mesh(new THREE.PlaneGeometry(0.11,0.028),std({map:pt,metalness:.6,roughness:.35}),-0.04,0.0875,0.262,m);}
+  // baie de gauche : étagère lumineuse supplémentaire sous les tumblers (verres tubes)
+  {const bx0=JW,cxL=bx0+BAY/2,y=TOP+0.27;const sh=mesh(lbox(BAY,0.022,DEP-0.04),M.backlit,cxL,y,(DEP-0.04)/2+0.02,g);sh.castShadow=false;mesh(lbox(BAY,0.03,0.02),oak,cxL,y,DEP-0.01,g);
+   const hb=new THREE.LatheGeometry([[0.001,0],[0.03,0],[0.03,0.008],[0.032,0.15]].map(p=>new THREE.Vector2(p[0],p[1])),20);
+   [0.16,0.36].forEach((z,row)=>{for(let b=bx0+0.07+(row?0.045:0);b<bx0+BAY-0.06;b+=0.09){const gl=mesh(hb,glassMat,b,y+0.011,z,g);gl.castShadow=false;}});}
 })();
 
 
