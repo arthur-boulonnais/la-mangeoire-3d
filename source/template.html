@@ -119,7 +119,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
   <section>
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
-      <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; pas de lustre au-dessus.</li>
+      <li><b>Bar</b> d'après ta référence : panneaux en chêne comme l'arrière-bar, encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; sur le plateau, 3 bougeoirs en argent avec bougies allumées ; pas de lustre au-dessus.</li>
       <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
@@ -487,7 +487,7 @@ function curvePts(t0,t1,off,steps){const r=[];for(let i=0;i<=steps;i++){const [p
 function tubeAlong(pts,y,rad,mat){mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],y))),Math.max(8,pts.length*2),rad,6,false),mat,0,0,0);}
 (function(){const sA=0.10,sB=OL-0.45;const k=Math.max(1,Math.round((sB-sA)/0.78));const step=(sB-sA)/k;
   for(let i=0;i<k;i++){const t0=(sA+i*step+0.06)/OL,t1=(sA+(i+1)*step-0.06)/OL;
-    const pts=curvePts(t0,t1,0.012,14);ribbon(pts,0.22,0.86,M.burl);
+    const pts=curvePts(t0,t1,0.012,14);ribbon(pts,0.22,0.86,M.oak);   // panneaux en chêne, comme l'arrière-bar
     const fr=curvePts(t0,t1,0.018,14);tubeAlong(fr,0.22,0.008,M.brass);tubeAlong(fr,0.86,0.008,M.brass);
     [t0,t1].forEach(t=>{const [p,n]=outN(t);const c=mesh(new THREE.CylinderGeometry(0.008,0.008,0.64,6),M.brass,0,0,0);c.position.copy(V(p[0]+n[0]*0.018,p[1]+n[1]*0.018,0.54));});}
   // brass line under the top and warm LED strip under the overhang
