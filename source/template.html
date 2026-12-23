@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux ronce encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 tablettes LED, miroir rond et podium à bouteilles rétroéclairé au centre ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes), miroir rond rétroéclairé à cadre en chêne et podium à bouteilles rétroéclairé au centre ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond brun avec éclairage indirect en corniche.</li>
@@ -312,7 +312,18 @@ const NIGHT=[], DAY=[], CEIL=[], PENDANTS=[], LIGHTS=[];
 /* ---------- Floors, ceiling ---------- */
 const street=new THREE.Mesh(new THREE.PlaneGeometry(80,60),M.street);street.rotation.x=-Math.PI/2;street.position.y=-0.1;street.receiveShadow=true;scene.add(street);
 const ROOM=[[4.4,10.5],[4.4,5.3],[5.5,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[14.12,4.36],[14.12,4.93],[14.55,4.93],[14.55,4.52],[16.69,4.71],[16.48,7.93],[16.19,8.79],[14.96,10.44],[11.44,10.44],[11.44,10.55],[4.4,10.55]];
-prism(ROOM,-0.015,0.015,M.carpet,{cast:false});
+// moquette léopard avec « colonne vertébrale » : le motif est symétrique de part et d'autre d'une ligne qui part du ventre du bar et file vers l'entrée 1
+(function(){const SA=[7.44,7.78],SB=[16.45,8.10];const dx=SB[0]-SA[0],dy=SB[1]-SA[1],dl=Math.hypot(dx,dy),ux=dx/dl,uy=dy/dl;
+  const side=p=>(p[0]-SA[0])*(-uy)+(p[1]-SA[1])*ux;   // distance signée à la ligne
+  const clip=(poly,sg)=>{const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],sp=sg*side(p),sq=sg*side(q);if(sp>=0)out.push(p);if((sp>=0)!==(sq>=0)){const k=sp/(sp-sq);out.push([p[0]+k*(q[0]-p[0]),p[1]+k*(q[1]-p[1])]);}}return out;};
+  [1,-1].forEach(sg=>{const half=clip(ROOM,sg);if(half.length<3)return;const m=prism(half,-0.015,0.015,M.carpet,{cast:false});const P=m.geometry.attributes.position,U=m.geometry.attributes.uv;
+    for(let i=0;i<P.count;i++){const px=P.getX(i)+CX,py=P.getZ(i)+CZ;const s=(px-SA[0])*ux+(py-SA[1])*uy,t=(px-SA[0])*(-uy)+(py-SA[1])*ux;U.setXY(i,Math.abs(t),s);}U.needsUpdate=true;});
+  // trait sombre de l'échine, fondu sur les bords
+  const cv=document.createElement('canvas');cv.width=64;cv.height=4;const cx2=cv.getContext('2d');const gr=cx2.createLinearGradient(0,0,64,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(0.5,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(0,0,0,0)');cx2.fillStyle=gr;cx2.fillRect(0,0,64,4);
+  const am=new THREE.CanvasTexture(cv);const sm=new THREE.MeshStandardMaterial({color:0x2a1206,roughness:1,transparent:true,alphaMap:am,opacity:0.85,depthWrite:false,envMapIntensity:0.1});sm.userData.env=0.1;ALLM.push(sm);
+  const sg=new THREE.PlaneGeometry(0.07,dl);sg.rotateX(-Math.PI/2);const st=new THREE.Mesh(sg,sm);
+  st.position.copy(V((SA[0]+SB[0])/2,(SA[1]+SB[1])/2,0.0015));st.rotation.y=Math.atan2(dx,dy);st.receiveShadow=true;scene.add(st);
+})();
 prism([[3.4,3.45],[5.3,3.3],[5.4,5.3],[4.55,5.32],[4.55,6.92],[3.7,6.92]],-0.012,0.012,M.kitchen,{cast:false});
 const ceil=prism(ROOM,HC,0.03,M.ceiling,{cast:false});CEIL.push(ceil);
 
@@ -497,7 +508,7 @@ function mushroomLamp(x,z,y,s){const g=new THREE.Group();g.position.copy(V(x,z,y
 function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y));scene.add(g);mesh(new THREE.CylinderGeometry(0.055,0.07,0.2,18),M.brass,0,0.1,0,g);const r=rng(Math.round(x*100));for(let i=0;i<(n||12);i++){mesh(new THREE.SphereGeometry(0.035+r()*0.02,10,8),mats[i%mats.length],(r()-.5)*0.24,0.27+r()*0.2,(r()-.5)*0.2,g);}for(let i=0;i<6;i++){const l=mesh(lbox(0.01,0.25,0.04),M.foliage,(r()-.5)*0.2,0.3+r()*0.1,(r()-.5)*0.16,g);l.rotation.z=(r()-.5)*1.2;}return g;}
 mushroomLamp(6.45,6.95,1.084,0.9);bouquet(6.25,9.75,1.084,[M.pinkFlower,M.whiteFlower,M.pinkFlower],14);
 // back bar — plan et devis du menuisier (réf. 26-0880) : 3 498 mm, bas 900 + plan pierre du Zimbabwe 20 mm, haut 1 620 mm
-// papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; une photo couvre toute la hauteur (1,62 m), répétée en miroir sur la largeur
+// papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; motif réduit de 20 % (une photo = 1,30 m de haut), répété en miroir
 const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.MirroredRepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
 const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalness:0.3,roughness:0.4,envMapIntensity:0.6});bbWallMat.name='bbWallpaper';bbWallMat.userData.env=0.55;ALLM.push(bbWallMat);
 (function(){const Y_END=10.13,LBB=3.498,DEP=0.60,y0=Y_END-LBB;
@@ -516,15 +527,29 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
   mesh(lbox(L,0.02,DEP+0.02),M.granite,L/2,H0+0.01,(DEP+0.02)/2,g);
   // --- haut : 4 joues chêne 80 mm (prof. 600, nez en chêne massif), 2 baies 829 à 3 tablettes LED, centre 1 520 avec miroir rond et podium rétroéclairé
   const JW=0.08,BAY=0.829,CEN=L-4*JW-2*BAY, xs=[0,JW+BAY,2*JW+BAY+CEN,3*JW+2*BAY+CEN];
-  {const t=bbTex;t.repeat.set(L/(HU*0.51),1);mesh(lbox(L,HU,0.02),bbWallMat,L/2,TOP+HU/2,0.01,g);}            // fonds habillés du papier peint doré
+  {const t=bbTex;t.repeat.set(L/(HU*0.8*0.51),1/0.8);t.offset.set(0,-0.25);mesh(lbox(L,HU,0.02),bbWallMat,L/2,TOP+HU/2,0.01,g);}            // fonds habillés du papier peint doré
   xs.forEach(xj=>{mesh(lbox(JW,HU-0.17,DEP),oak,xj+JW/2,TOP+(HU-0.17)/2,DEP/2,g);mesh(lbox(JW+0.01,HU-0.17,0.025),M.oakDark,xj+JW/2,TOP+(HU-0.17)/2,DEP+0.012,g);});
   mesh(lbox(L,0.17,DEP+0.03),oak,L/2,TOP+HU-0.085,(DEP+0.03)/2,g);mesh(lbox(L,0.02,0.02),M.brass,L/2,TOP+HU-0.17,DEP+0.02,g);   // bandeau haut
+  // verrerie sur les étagères : tumblers (bas), verres à vin (milieu), coupes à cocktail (haut)
+  const L2=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),20);
+  const GLASS={wine:L2([[0.001,0],[0.034,0],[0.034,0.004],[0.005,0.012],[0.004,0.095],[0.022,0.11],[0.041,0.15],[0.040,0.19],[0.034,0.215]]),
+    coupe:L2([[0.001,0],[0.036,0],[0.036,0.004],[0.005,0.012],[0.004,0.10],[0.02,0.11],[0.05,0.125],[0.058,0.14]]),
+    tumbler:L2([[0.001,0],[0.038,0],[0.038,0.012],[0.041,0.095]])};
+  const glassMat=std({color:'#ffffff',transparent:true,opacity:.3,roughness:.03,metalness:.1,envMapIntensity:1.4,side:THREE.DoubleSide,depthWrite:false});
   const bottleGeo=new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.035,0.19],[0.028,0.23],[0.012,0.26],[0.011,0.32],[0.013,0.33],[0.001,0.33]].map(p=>new THREE.Vector2(p[0],p[1])),12);const r=rng(21);
   [JW,3*JW+BAY+CEN].forEach(bx0=>{const cx=bx0+BAY/2;
-    [0.55,0.93,1.21].forEach(h=>{const y=TOP+h;mesh(lbox(BAY,0.025,DEP-0.02),oak,cx,y,(DEP-0.02)/2+0.02,g);const led=mesh(lbox(BAY,0.01,0.012),M.cove,cx,y+0.02,0.03,g);led.castShadow=false;
-      for(let b=bx0+0.06;b<bx0+BAY-0.05;b+=0.085+r()*0.02){const bt=mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,y+0.0125,0.12+r()*0.1,g);bt.scale.setScalar(0.8+r()*0.15);}});});
+    [[0.55,'tumbler'],[0.93,'wine'],[1.21,'coupe']].forEach(([h,kind])=>{const y=TOP+h;
+      const sh=mesh(lbox(BAY,0.022,DEP-0.04),M.backlit,cx,y,(DEP-0.04)/2+0.02,g);sh.castShadow=false;      // étagère lumineuse (dalle LED opale)
+      mesh(lbox(BAY,0.03,0.02),oak,cx,y,DEP-0.01,g);                                                     // nez en chêne
+      const geo=GLASS[kind],step=kind==='tumbler'?0.095:0.11;
+      [0.16,0.36].forEach((z,row)=>{for(let b=bx0+0.07+(row?step/2:0);b<bx0+BAY-0.06;b+=step){const gl=mesh(geo,glassMat,b,y+0.011,z,g);gl.castShadow=false;}});});});
   const cx=2*JW+BAY+CEN/2;
-  mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.025,g).castShadow=false;mesh(new THREE.TorusGeometry(0.45,0.022,10,72),M.brass,cx,TOP+0.93,0.03,g);
+  // miroir rond rétroéclairé tout autour, cadre en chêne, décollé du fond
+  {const cvh=document.createElement('canvas');cvh.width=cvh.height=256;const c2=cvh.getContext('2d');const gr=c2.createRadialGradient(128,128,0,128,128,128);
+   gr.addColorStop(0,'rgba(255,170,80,0)');gr.addColorStop(0.66,'rgba(255,170,80,0)');gr.addColorStop(0.74,'rgba(255,180,95,1)');gr.addColorStop(1,'rgba(255,150,60,0)');c2.fillStyle=gr;c2.fillRect(0,0,256,256);
+   const halo=mesh(new THREE.PlaneGeometry(1.36,1.36),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
+  mesh(new THREE.CircleGeometry(0.44,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.455,0.03,12,72),oak,cx,TOP+0.93,0.06,g);
+  mesh(new THREE.CylinderGeometry(0.44,0.44,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
   mesh(lbox(1.50,0.12,0.15),oak,cx,TOP+0.06,0.095,g);const pl=mesh(lbox(1.48,0.005,0.14),M.backlit,cx,TOP+0.122,0.095,g);pl.castShadow=false;      // podium à bouteilles
   for(let b=cx-0.70;b<cx+0.71;b+=0.068){mesh(bottleGeo,M.bottle[Math.floor(r()*5)],b,TOP+0.125,0.07+r()*0.05,g).scale.setScalar(0.92);}
   // machine à café sur le meuble café (sous la baie de droite)
