@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> d'après ta référence : panneaux en chêne comme l'arrière-bar, encadrés laiton, plateau marbre rouge avec liseré lumineux, repose-pieds laiton sur potelets ; sur le plateau, 3 bougeoirs en argent avec bougies allumées ; pas de lustre au-dessus.</li>
-      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, miroir rond rétroéclairé à cadre en chêne et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
+      <li><b>Arrière-bar</b> (menuisier, devis 26-0880) : 3 498 mm ; bas 900 mm en chêne teinté verni (vide, 2 Gamko, meuble café avec tiroir à marc), plan en pierre du Zimbabwe 20 mm ; haut 1 620 mm, 4 joues chêne, 2 baies de 3 étagères lumineuses garnies de verres (tumblers, verres à vin, coupes) — baie de gauche avec une 4e étagère basse (verres tubes), baie de droite au-dessus de la machine à café Expobar G-10 2 groupes, tête de taureau naturalisée sur écusson ovale en chêne avec LED tout autour et, dessous, un gradin de 3 marches rétroéclairées garni de bouteilles étiquetées ; fonds habillés d'un papier peint doré champagne à fines rainures en diagonale (référence exacte à trouver).</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, velours capitonné, miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
@@ -608,12 +608,41 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
       const geo=GLASS[kind],step=kind==='tumbler'?0.095:0.11;
       [0.16,0.36].forEach((z,row)=>{for(let b=bx0+0.07+(row?step/2:0);b<bx0+BAY-0.06;b+=step){const gl=mesh(geo,glassMat,b,y+0.011,z,g);gl.castShadow=false;}});});});
   const cx=2*JW+BAY+CEN/2;
-  // miroir rond rétroéclairé tout autour, cadre en chêne, décollé du fond
+  // tête de taureau naturalisée sur écusson ovale en chêne, LED tout autour de l'écusson (même halo que l'ancien miroir)
   {const cvh=document.createElement('canvas');cvh.width=cvh.height=256;const c2=cvh.getContext('2d');const gr=c2.createRadialGradient(128,128,0,128,128,128);
    gr.addColorStop(0,'rgba(255,170,80,0)');gr.addColorStop(0.66,'rgba(255,170,80,0)');gr.addColorStop(0.74,'rgba(255,180,95,1)');gr.addColorStop(1,'rgba(255,150,60,0)');c2.fillStyle=gr;c2.fillRect(0,0,256,256);
-   const halo=mesh(new THREE.PlaneGeometry(1.21,1.21),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
-  mesh(new THREE.CircleGeometry(0.39,64),M.mirror,cx,TOP+0.93,0.06,g).castShadow=false;mesh(new THREE.TorusGeometry(0.405,0.03,12,72),oak,cx,TOP+0.93,0.06,g);   // miroir Ø 78 cm (cadre Ø 87 cm)
-  mesh(new THREE.CylinderGeometry(0.39,0.39,0.035,48,1,true),M.oakDark,cx,TOP+0.93,0.042,g).rotation.x=Math.PI/2;
+   const halo=mesh(new THREE.PlaneGeometry(0.81,1.0),Object.assign(new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvh),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}),{name:'mirrorHalo'}),cx,TOP+0.93,0.022,g);halo.castShadow=false;halo.receiveShadow=false;}
+  {const A=0.29,B=0.36,yc=TOP+0.93;
+   // écusson ovale en chêne, bords arrondis, décollé du fond
+   const sh=new THREE.Shape();sh.absellipse(0,0,A,B,0,Math.PI*2,false,0);
+   const pg=new THREE.ExtrudeGeometry(sh,{depth:0.03,bevelEnabled:true,bevelSize:0.012,bevelThickness:0.012,bevelSegments:4,curveSegments:48});
+   const plq=mesh(pg,oak,cx,yc,0.045,g);plq.name='plaqueTaureau';
+   // ruban LED caché derrière l'écusson (éclaire le papier peint tout autour, utile pour Blender)
+   const led=std({color:'#ffd9a0',emissive:'#ffb15a',emissiveIntensity:2.5});led.name='ledHalo';
+   const ep=[];for(let k=0;k<64;k++){const a=k/64*Math.PI*2;ep.push(new THREE.Vector3(Math.cos(a)*(A-0.03),Math.sin(a)*(B-0.03),0));}
+   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ep,true),96,0.006,6,true),led,cx,yc,0.035,g).castShadow=false;
+   // tête
+   const fur=std({color:'#4a2c1a',roughness:.85,normalMap:leatherN,normalScale:new THREE.Vector2(0.9,0.9),envMapIntensity:0.45});fur.name='fur';
+   const nose=std({color:'#17100c',roughness:.45,envMapIntensity:0.4});nose.name='bullNose';
+   const eye=std({color:'#050505',roughness:.05,envMapIntensity:1.2});eye.name='bullEye';
+   const horn=std({color:'#d8c9a8',roughness:.35,envMapIntensity:0.6});horn.name='horn';
+   const hd=new THREE.Group();hd.position.set(cx,yc,0.08);g.add(hd);
+   const S=(r,sx,sy,sz,x,y,z,m,rx)=>{const o=mesh(new THREE.SphereGeometry(r,32,20),m,x,y,z,hd);o.scale.set(sx,sy,sz);if(rx)o.rotation.x=rx;return o;};
+   const nk=mesh(new THREE.CylinderGeometry(0.17,0.205,0.2,32),fur,0,-0.05,0.09,hd);nk.rotation.x=Math.PI/2;nk.scale.set(1,1,1.15);  // encolure
+   S(0.17,1.0,1.02,1.0,0,0.02,0.2,fur);                       // crâne
+   S(0.13,0.86,1.3,1.0,0,-0.08,0.3,fur,0.5);                  // chanfrein
+   S(0.105,1.0,0.78,1.0,0,-0.2,0.38,fur);                     // mufle
+   S(0.072,1.1,0.72,0.6,0,-0.215,0.455,nose);                 // nez
+   [-1,1].forEach(sg=>{S(0.012,1,0.7,1,sg*0.032,-0.205,0.5,eye);           // naseaux
+     S(0.019,1,1,1,sg*0.112,0.0,0.3,eye);                                  // yeux
+     const ear=S(0.06,1.6,0.5,0.9,sg*0.205,0.075,0.16,fur);ear.rotation.z=sg*0.35;
+     // corne effilée
+     const cv=new THREE.CatmullRomCurve3([[0.12,0.1,0.18],[0.24,0.13,0.2],[0.36,0.2,0.24],[0.43,0.31,0.28],[0.44,0.42,0.31]].map(p=>new THREE.Vector3(sg*p[0],p[1],p[2])));
+     const tg=new THREE.TubeGeometry(cv,40,0.036,14,false);const P=tg.attributes.position;
+     for(let a=0;a<=40;a++){const c=cv.getPointAt(a/40),k=1-0.85*a/40;for(let b=0;b<=14;b++){const idx=a*15+b;P.setXYZ(idx,c.x+(P.getX(idx)-c.x)*k,c.y+(P.getY(idx)-c.y)*k,c.z+(P.getZ(idx)-c.z)*k);}}
+     tg.computeVertexNormals();mesh(tg,horn,0,0,0,hd);});
+   S(0.085,1.35,0.6,1.0,0,0.155,0.2,fur);                     // toupet entre les cornes
+  }
   // gradin à bouteilles : 3 marches rétroéclairées en escalier (la plus haute au fond), bouteilles variées avec étiquettes (marques fictives)
   const BP=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]));
   const BOT=[ // [profil, segments, hauteur étiquette bas/haut, rayon étiquette]

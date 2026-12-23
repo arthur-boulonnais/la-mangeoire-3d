@@ -85,7 +85,7 @@ def base_name(mat):
 
 EMIT = {  # nom de la matière : force d'émission (×args.emit)
     "backlit": 6.0, "opal": 5.0, "cove": 10.0, "ledUp": 12.0,
-    "awningText": 4.0, "flame": 20.0, "globe": 6.0, "crystal": 1.0,
+    "awningText": 4.0, "flame": 20.0, "globe": 6.0, "crystal": 1.0, "ledHalo": 30.0,
 }
 GLASS = {"glassBar": (1, 1, 1), "glassware": (0.95, 0.98, 0.98), "glass": (0.85, 0.92, 0.94)}
 
@@ -128,6 +128,12 @@ for mat in bpy.data.materials:
     elif n in ("leather",):
         setin(b, ["Roughness"], 0.55)
         setin(b, ["Coat Weight", "Clearcoat"], 0.15)
+    elif n == "fur":
+        setin(b, ["Sheen Weight", "Sheen"], 1.0)
+        setin(b, ["Sheen Roughness"], 0.5)
+        setin(b, ["Roughness"], 0.9)
+    elif n == "horn":
+        setin(b, ["Coat Weight", "Clearcoat"], 0.4)
     elif n in ("boucle", "velvet", "curtain"):
         setin(b, ["Sheen Weight", "Sheen"], 1.0)
         setin(b, ["Sheen Roughness"], 0.4)
