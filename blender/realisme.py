@@ -773,73 +773,27 @@ def rideaux():
     print(n, "rideaux replissés")
 
 
-def etiquette_img(i):
-    """Étiquette de bouteille stylisée (aucune marque)."""
-    r = np.random.RandomState(40 + i)
-    w, h = 220, 200
-    fond = [(.86, .82, .72), (.80, .74, .60), (.10, .09, .08), (.88, .86, .80), (.32, .06, .06)][i % 5]
-    encre = np.array((.80, .62, .28) if sum(fond) < 1 else (.10, .08, .07))
-    a = np.ones((h, w, 3)) * fond + r.normal(0, .012, (h, w, 1))
-    for m in (8, 12):
-        a[m:h - m, [m, w - m - 1]] = encre
-        a[[m, h - m - 1], m:w - m] = encre
-    yy, xx = np.mgrid[:h, :w]
-    d = np.hypot(yy - 140, xx - w / 2)
-    a[(d < 26) & (d > 22)] = encre
-    a[d < 13] = encre
-    for y, e, l in ((92, 13, .62), (70, 5, .48), (56, 4, .36), (32, 4, .55)):
-        x = int(w * (1 - l) / 2)
-        while x < w * (1 + l) / 2:
-            p = r.randint(3, 9) * (2 if e > 10 else 1)
-            a[y:y + e, x:x + p - 2] = encre
-            x += p
-    im = bpy.data.images.new("etiquette%d" % i, w, h)
-    im.pixels.foreach_set(np.dstack([a.clip(0, 1), np.ones((h, w))]).astype("f").ravel())
-    im.pack()
-    return im
-
-
 def bouteilles():
-    """Étiquettes, capsules et légères différences de taille."""
-    obs = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.material_slots and nom(o.material_slots[0].material).startswith("bottle")]
-    papiers = []
-    for i in range(5):
-        m = nouvelle("etiquette%d" % i, rough=0.7)
-        g = G(m)
-        t = g.n("ShaderNodeTexImage")
-        t.image = etiquette_img(i)
-        g.set(col=t.outputs[0], normal=g.relief((g.bruit(g.monde(), 700, 2), .15, .0003)))
-        papiers.append(m)
-    capsules = [nouvelle("capsule%d" % i, col=c, metal=.75, rough=.38) for i, c in enumerate([(.02, .02, .02), (.30, .02, .02), (.55, .38, .14), (.05, .08, .05)])]
-    for i, ob in enumerate(obs):
-        co = np.array([v.co for v in ob.data.vertices])
-        z0, z1 = co[:, 2].min(), co[:, 2].max()
-        H = z1 - z0
-        rad = np.hypot(co[:, 0], co[:, 1])
-        R = rad.max()
-        col = rad[co[:, 2] > z1 - H * .12].max()
-        # étiquette sur 210°, tournée vers la salle (+X monde) avec un léger aléa
-        inv = ob.matrix_world.to_3x3().inverted() @ Vector((1, 0, 0))
-        a0 = math.atan2(inv.y, inv.x) + rnd.gauss(0, .18)
-        b, h = z0 + H * rnd.uniform(.16, .20), H * rnd.uniform(.24, .33)
-        V, F, U = [], [], []
-        N = 28
-        for k in range(N + 1):
-            t = a0 + (k / N - .5) * math.radians(200)
-            for z in (b, b + h):
-                V.append(((R + .0007) * math.cos(t), (R + .0007) * math.sin(t), z))
-        for k in range(N):
-            F.append((2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1))
-            U.append([(k / N, 0), ((k + 1) / N, 0), ((k + 1) / N, 1), (k / N, 1)])
-        cap = tour([(col + .0006, z1 - H * .17), (col + .0010, z1 - H * .165), (col + .0010, z1 + .0008), (col * .85, z1 + .0018), (0, z1 + .0018)], 24, mi=1)
-        o = bpy.data.objects.new("habillage_bouteille", maillage("habillage", [(V, F, U, 0), cap], [papiers[rnd.randrange(5)], capsules[rnd.randrange(4)]]))
-        bpy.context.scene.collection.objects.link(o)
-        o.parent = ob
-        s, sz = rnd.uniform(.94, 1.06), rnd.uniform(.88, 1.04)
-        ob.scale = (ob.scale.x * s, ob.scale.y * s, ob.scale.z * sz)
-        # la bouteille reste posée sur l'étagère
-        ob.location.z += z0 * (1 - sz)
-    print(len(obs), "bouteilles habillées")
+    """Bouteilles du gradin : mêmes formes que sur le site, verre rond et lisse. Étiquettes et bouchons inchangés."""
+    neuf = {}
+    for ob in bpy.context.scene.objects:
+        if ob.type != "MESH" or not ob.material_slots or not nom(ob.material_slots[0].material).startswith("bottle"):
+            continue
+        me = ob.data
+        if me.name not in neuf:
+            co = np.array([v.co for v in me.vertices])
+            rz = sorted({(round(float(z), 4), round(float(math.hypot(x, y)), 4)) for x, y, z in co})
+            angles = {round(math.atan2(y, x), 2) for x, y, z in co if math.hypot(x, y) > .02}
+            if len(angles) <= 5:                        # bouteille carrée : gardée telle quelle, arêtes adoucies plus bas
+                neuf[me.name] = me
+            else:
+                zmax = rz[-1][0]
+                bas = [(a, z) for z, a in rz if z < zmax]
+                haut = sorted(((a, z) for z, a in rz if z == zmax), reverse=True)
+                v, f, u, mi = tour(soutien(bas + haut, .0015), 56)
+                neuf[me.name] = maillage("bouteille", [(v, f, u, mi)], [ob.material_slots[0].material])
+        ob.data = neuf[me.name]
+    print(len(neuf), "modèles de bouteilles")
 
 
 def bougies(watts):
@@ -866,6 +820,11 @@ def bougies(watts):
     me = maillage("flamme", [tour(lisse([(0, -.010), (.0035, -.008), (.0056, -.002), (.0050, .006), (.0026, .016), (.0008, .025), (0, .028)]), 20)], [m])
     noir = nouvelle("meche", col=(.01, .01, .01), rough=.9)
     meche = maillage("meche", [tube([(0, 0, -.017), (.0004, 0, -.010), (.0014, 0, -.004)], .0008, ref=(0, 1, 0), n=8)], [noir])
+    # la maquette a déjà une lampe d'appoint sur chaque bougeoir du bar : une seule source par bougie
+    pos = [o.matrix_world.translation.copy() for o in fl]
+    for l in [o for o in bpy.context.scene.objects if o.type == "LIGHT"]:
+        if any((l.matrix_world.translation - q).length < .15 for q in pos):
+            bpy.data.objects.remove(l, do_unlink=True)
     for o in fl:
         p = o.matrix_world.translation.copy()
         bpy.data.objects.remove(o, do_unlink=True)
@@ -892,7 +851,7 @@ def aretes():
     for ob in bpy.context.scene.objects:
         if ob.type != "MESH" or not ob.material_slots or len(ob.data.polygons) > 700 or ob.name.startswith("chaise"):
             continue
-        if nom(ob.material_slots[0].material) in exclus:
+        if nom(ob.material_slots[0].material) in exclus or nom(ob.material_slots[0].material).startswith("label"):
             continue
         d = sorted(ob.dimensions)
         larg = min(.0022, d[0] * .22)
@@ -963,8 +922,19 @@ def matieres(emit):
             velours(m, (.085, .004, .007))
         elif n == "carpet":
             moquette(m)
-        elif n in ("wall", "ceiling", "whitePaint", "facadePaint", "wcPanel"):
-            peinture(m, rough=.72 if n == "ceiling" else .50)
+        elif n == "ceiling":                            # champ central laqué bronze
+            c = tuple(entree(b, "Base Color").default_value)[:3]
+            p = g.monde()
+            g.set(col=g.mix(g.bruit(p, 1.8, 4), [x * .9 for x in c], [x * 1.1 for x in c]), metal=.25, coat=.25, coat_rough=.18,
+                  normal=g.relief((g.bruit(p, 1.6, 2), .05, .02)))
+            usure(g, .32, .08, 2)
+        elif n == "silver":
+            metal(m, (.80, .79, .77), .12, .08)
+        elif n == "blackGloss":
+            g.set(col=(.008, .008, .008), coat=.5, coat_rough=.04)
+            usure(g, .16, .06, 8)
+        elif n in ("wall", "whitePaint", "facadePaint", "wcPanel"):
+            peinture(m, rough=.50)
         elif n == "brass":
             metal(m, (.70, .51, .29), .20)
         elif n == "iron":
@@ -974,7 +944,9 @@ def matieres(emit):
             pierre(m)
         elif n in ("rosewood", "oak", "oakDark", "burl", "piano", "wcLacquer", "wcBlack"):
             g.set(coat=.45, coat_rough=.05, normal=g.relief((g.bruit(g.monde(), 5, 2), .012, .004)))
-            usure(g, .22 if n != "oak" else .34, .12)
+            usure(g, .22 if n not in ("oak", "oakDark") else .34, .12)
+            if n in ("oak", "oakDark") and g.lien("col"):   # chêne teinté brun, comme sur le site
+                g.set(col=g.mix(1.0, g.lien("col"), (.50, .56, .60), "MULTIPLY"))
         elif n == "boucle":
             p = g.monde()
             v = g.n("ShaderNodeTexVoronoi", {"Vector": g.vmath("ADD", p, g.vmath("MULTIPLY", g.n("ShaderNodeTexNoise", {"Vector": p, "Scale": 90.0}).outputs["Color"], (.012, .012, .012))),
@@ -1009,7 +981,7 @@ def matieres(emit):
         elif n == "backlit":
             g.set(col=(.9, .85, .75), emit_col=LED, emit=2.6 * emit)
         elif n == "cove":
-            g.set(emit_col=LED, emit=8.0 * emit)
+            g.set(emit_col=LED, emit=5.0 * emit)
         elif n == "ledUp":
             g.set(emit_col=LED, emit=10.0 * emit)
         elif n == "mirror":
@@ -1019,8 +991,8 @@ def matieres(emit):
         elif n == "glass":
             verre(m, (.92, .96, .95))
         elif n.startswith("bottle"):
-            verre(m, {"bottle0": (.10, .26, .09), "bottle1": (.42, .10, .03), "bottle2": (.80, .52, .14),
-                      "bottle3": (.16, .32, .42), "bottle4": (.95, .93, .86)}.get(n, (.2, .3, .15)), .01)
+            verre(m, {"bottle0": (.90, .55, .20), "bottle1": (.72, .38, .16), "bottle2": (.95, .74, .36), "bottle3": (.36, .62, .32),
+                      "bottle4": (.96, .98, .97), "bottle5": (.38, .62, .88), "bottle6": (.75, .20, .18)}.get(n, (.5, .3, .1)), .005)
 
 
 def verres_etageres():
@@ -1041,7 +1013,7 @@ def verres_etageres():
             lo, hi = b.min(0), b.max(0)
             R, H = (hi[0] - lo[0]) / 2, hi[2] - lo[2]
             cx, cy = (hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2
-            modele = gob if H < .12 else vin if H / R > 3.5 else coupe
+            modele = gob if H < .12 or (R < .036 and H < .17) else vin if H / R > 3.5 else coupe
             pts = [(r * R, lo[2] + z * H) for r, z in modele]
             pr = soutien(pts) if modele is gob else lisse(pts, 4)
             v, f, u, mi = tour(pr, 56)
@@ -1051,6 +1023,17 @@ def verres_etageres():
 
 
 def lumieres():
+    for ob in list(bpy.context.scene.objects):
+        if ob.type == "MESH" and ob.material_slots and nom(ob.material_slots[0].material) == "backlit" and min(ob.dimensions) < .008 and 1.3 < max(ob.dimensions) < 1.6:
+            l = bpy.data.lights.new("led_gradin", "AREA")
+            l.shape, l.size, l.size_y, l.energy, l.color = "RECTANGLE", 1.42, .012, 2.2, LED
+            o = bpy.data.objects.new("led_gradin", l)
+            bas = ob.matrix_world.translation
+            # derrière les bouteilles de la marche (le bar regarde vers +X), dirigée vers le haut et la salle
+            o.location = bas + Vector((-.075, 0, .012))
+            o.rotation_euler = Vector((.35, 0, 1)).to_track_quat("-Z", "Y").to_euler()
+            o.visible_camera = False
+            bpy.context.scene.collection.objects.link(o)
     for ob in bpy.context.scene.objects:
         if ob.type == "LIGHT" and ob.data.type == "POINT" and not ob.name.startswith("bougie"):
             ob.data.color = LAMPE
@@ -1070,8 +1053,8 @@ def appliquer(emit=1.0, bougie=0.9):
     fleurs()
     rideaux()
     verres_etageres()
-    aretes()
     bouteilles()
+    aretes()
     tabourets()
     lumieres()
     bougies(bougie)
