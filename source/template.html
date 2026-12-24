@@ -124,6 +124,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, panneaux en velours mural Arte, collection Kanso, motif « Anicca », coloris 72522 Passion (relief 3D, lé de 120 cm), miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
+      <li><b>Coin porte coulissante / WC</b> : habillage en chêne comme la façade du bar (plinthe, cadres moulurés) autour de la porte coulissante et sur le décroché de l'entrée WC ; velours mural Anicca 72522 Passion autour de la porte des WC, au-dessus de la boiserie basse ; porte des WC en noyer avec panneau en marqueterie « pointe de diamant », filet laiton, chambranle chêne et béquille laiton.</li>
       <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec le seul évier du bar (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,16 m côté clients, soit 1,01 m depuis l'estrade (plan de travail service à 0,89 m de l'estrade). Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
@@ -385,6 +386,26 @@ function decorWall(w){const {g,L}=wallFrame(w.a,w.b,w.n);
   for(let i=0;i<=N;i++)mesh(lbox(0.08,1.40,0.05),M.wood,Math.min(L-0.04,Math.max(0.04,i*bw)),1.65,0.025,g);
   mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);}
 DECOR.forEach(decorWall);
+// coin porte coulissante / entrée WC (vu de la salle derrière le retour du bar) :
+// habillage chêne comme la façade du bar autour de la porte coulissante et sur le décroché de l'entrée WC ; velours Anicca autour de la porte des WC
+function boiserie(a,b,n,y0,y1,frames){const {g,L}=wallFrame(a,b,n);mesh(lbox(L,y1-y0,0.012),M.oakPanel,L/2,(y0+y1)/2,0.006,g);
+  if(y0<0.1)mesh(lbox(L,0.14,0.022),M.oakDark,L/2,0.07,0.012,g);                                  // plinthe chêne
+  if(frames&&L>0.25){const m=0.07,fr=(ya,yb)=>{const w=L-2*m,h=yb-ya;[[w,0.03,L/2,ya],[w,0.03,L/2,yb],[0.03,h,m,(ya+yb)/2],[0.03,h,L-m,(ya+yb)/2]].forEach(([bw,bh,cx,cy])=>mesh(lbox(bw,bh,0.016),M.oak,cx,cy,0.02,g));};
+    fr(0.24,0.86);fr(1.0,Math.min(y1,2.53)-0.17);}                                                    // cadres moulurés comme le bar
+  return g;}
+function velvetWall(a,b,n,y0,y1,dado){const {g,L}=wallFrame(a,b,n);const h=y1-y0;const pg=new THREE.PlaneGeometry(L,h),uv=pg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L/1.2,uv.getY(i)*h/0.93);
+  const p=new THREE.Mesh(pg,M.velvet);p.position.set(L/2,(y0+y1)/2,0.008);p.receiveShadow=true;g.add(p);
+  if(dado){mesh(lbox(L,0.95,0.03),M.wood,L/2,0.475,0.015,g);mesh(lbox(L,0.02,0.04),M.brass,L/2,0.96,0.02,g);}return g;}
+// vert : autour de la porte coulissante (face côté salle x = 5,39) et décroché de l'entrée WC
+boiserie([5.395,5.40],[5.395,5.76],[1,0],0,2.53,true);
+boiserie([5.395,6.56],[5.395,6.632],[1,0],0,2.53,false);
+boiserie([5.395,5.76],[5.395,6.56],[1,0],2.10,2.53,false);
+boiserie([5.582,5.659],[6.346,5.648],[0,1],0,2.53,true);
+boiserie([6.351,5.39],[6.351,5.643],[1,0],0,2.53,true);
+// rouge : velours mural Arte Kanso « Anicca » 72522 Passion autour de la porte des WC
+velvetWall([6.351,5.39],[6.667,5.386],[0,1],0.97,2.53,true);
+velvetWall([6.667,5.382],[7.389,5.372],[0,1],2.17,2.53,false);
+velvetWall([7.389,5.372],[7.452,5.371],[0,1],0.97,2.53,true);
 
 // pleated velvet curtain between s0 and s1 along a façade
 function curtain(A,u,n,s0,s1,y0,y1,d,lam,amp){const w=s1-s0,segs=Math.max(10,Math.ceil(w/lam*10));const geo=new THREE.PlaneGeometry(1,1,segs,1);const p=geo.attributes.position;
@@ -412,7 +433,26 @@ FACADES.forEach(f=>{
 (function(){const a=[16.216,8.805],b=[16.48,7.925];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const u=[(b[0]-a[0])/L,(b[1]-a[1])/L];const ang=angOf(u[0],u[1]);const cx=(a[0]+b[0])/2,cz=(a[1]+b[1])/2;
   obox(cx,cz,L,0.02,2.25,0,ang,M.glass).castShadow=false;obox(cx,cz,L,0.16,HC-2.25,2.25,ang,M.wall);[a,b].forEach(p=>obox(p[0],p[1],0.06,0.07,2.25,0,ang,M.brass));})();
 // doors (closed): WC, service door, kitchen sliding door
-obox(7.03,5.30,0.72,0.04,2.1,0,angOf(1,-0.014),M.wood);
+// porte des WC : belle porte en noyer, panneau central en marqueterie « pointe de diamant » (4 quarts, fil en diagonale), filet laiton, chambranle chêne, béquille laiton
+(function(){const W=0.72,H=2.13,ang=angOf(1,-0.014);
+  let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const N=4096,T=new Float32Array(N);let v=0;for(let i=0;i<N;i++){v=v*0.6+(rnd()-0.5);T[i]=v;}
+  let mn=1e9,mx=-1e9;T.forEach(x=>{mn=Math.min(mn,x);mx=Math.max(mx,x);});for(let i=0;i<N;i++)T[i]=(T[i]-mn)/(mx-mn);
+  const gr=s=>{s=((s%N)+N)%N;const i=Math.floor(s),f=s-i;return T[i]*(1-f)+T[(i+1)%N]*f;};
+  const PW=0.52,PH=1.86,cw=512,ch=Math.round(cw*PH/PW),c=document.createElement('canvas');c.width=cw;c.height=ch;const x2=c.getContext('2d'),im=x2.createImageData(cw,ch),d=im.data;
+  const dk=[58,38,24],lt=[150,112,78];
+  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const dx=(i/cw-0.5)*PW,dy=(0.5-j/ch)*PH;const s=(Math.abs(dx)/(PW/2)+Math.abs(dy)/(PH/2))*260;const q=(dx>0)===(dy>0);
+    const t=Math.min(1,Math.max(0,gr(s+(q?0:900))*0.9+(gr(s*0.07+2000)-0.5)*0.4));const br=q?1.0:0.78;const k=(j*cw+i)*4;for(let ch2=0;ch2<3;ch2++)d[k+ch2]=Math.min(255,(dk[ch2]+(lt[ch2]-dk[ch2])*t)*br);d[k+3]=255;}
+  x2.putImageData(im,0,0);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;
+  const diamond=std({map:tx,roughness:.3,envMapIntensity:0.6});diamond.name='doorMarquetry';
+  const walnut=std({map:oakTex,color:'#6e4c33',roughness:.32,envMapIntensity:0.55});walnut.name='doorWalnut';
+  const g=new THREE.Group();g.position.copy(V(7.03,5.30));g.rotation.y=ang;scene.add(g);
+  mesh(lbox(W,H,0.045),walnut,0,H/2,0,g);                                                           // vantail noyer (montants et traverses à fil vertical)
+  mesh(new THREE.PlaneGeometry(PW,PH),diamond,0,H/2+0.01,0.0235,g);                                 // panneau marqueterie
+  [[PW+0.012,0.004,0,H/2+0.01+PH/2+0.004],[PW+0.012,0.004,0,H/2+0.01-PH/2-0.004],[0.004,PH+0.012,-PW/2-0.004,H/2+0.01],[0.004,PH+0.012,PW/2+0.004,H/2+0.01]].forEach(([w,h,x,y])=>mesh(lbox(w,h,0.004),M.brass,x,y,0.025,g));   // filet laiton
+  [[-W/2-0.035,1.1],[W/2+0.035,1.1]].forEach(([x,y])=>mesh(lbox(0.07,2.2,0.03),M.oak,x,y,0.095,g));mesh(lbox(W+0.14,0.07,0.03),M.oak,0,2.165,0.095,g);   // chambranle chêne
+  const hx=-W/2+0.07;mesh(lbox(0.04,0.1,0.01),M.brass,hx,1.02,0.028,g);const lv=mesh(lbox(0.13,0.016,0.016),M.brass,hx+0.055,1.04,0.045,g);mesh(new THREE.CylinderGeometry(0.009,0.009,0.03,10),M.brass,hx,1.04,0.035,g).rotation.x=Math.PI/2;   // béquille laiton
+})();
+
 /* ---------- WC : carré 2,00 × 2,00 m relevé sur place ; cabinet 1,29 × 1,04 m dans l'angle cuisine/fond ; lavabo côté cuisine dans les 96 cm ---------- */
 (function(){
   const X0=5.39,X1=7.39,Y0=3.18,Y1=5.18,T=0.10;           // intérieur de la pièce
