@@ -124,7 +124,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, panneaux en velours mural Arte, collection Kanso, motif « Anicca », coloris 72522 Passion (relief 3D, lé de 120 cm), miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
-      <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec l'évier 1 (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) puis l'évier 2 ajouté à droite (Ø 40 + eau froide) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
+      <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec le seul évier du bar (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,16 m côté clients, soit 1,01 m depuis l'estrade (plan de travail service à 0,89 m de l'estrade). Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
@@ -556,7 +556,7 @@ function tubeAlong(pts,y,rad,mat){mesh(new THREE.TubeGeometry(new THREE.CatmullR
   // évier inox Bradano Allaro 50 encastré (cuve 390, plage 550)
   const sink=(par,x,z,w,d)=>{mesh(lbox(w,0.006,d),inox,x,0.003,z,par);mesh(lbox(w-0.08,0.004,d-0.08),bowl,x,0.0065,z,par);mesh(new THREE.CylinderGeometry(0.022,0.022,0.003,16),dark,x,0.009,z,par);};
   const front=(g,w,y0,h,mat)=>mesh(lbox(w,h,0.02),mat||inox,0,y0+h/2,0.004,g);
-  // 1. retour côté entrée 2 : ferme l'allée devant la niche vide de l'arrière-bar ; évier 1 + crédence en pierre contre le mur
+  // 1. retour côté entrée 2 (au fond de l'allée) : ferme l'allée devant la niche vide de l'arrière-bar ; le seul évier du bar + crédence en pierre contre le mur
   {const x0=5.178,x1=5.99,z0=9.563,z1=10.135;prism([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],0,1.02,M.u999);prism([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],1.02,0.02,M.granite);
    const t=new THREE.Group();t.position.copy(V(5.53,9.84,1.04));scene.add(t);sink(t,0,0,0.45,0.55);mixer(t,0,0,0.24).rotation.y=Math.PI;
    const cr=mesh(lbox(x1-x0,0.32,0.02),M.granite,0,0,0);cr.position.copy(V((x0+x1)/2,z1-0.012,1.2));}
@@ -572,8 +572,6 @@ function tubeAlong(pts,y,rad,mat){mesh(new THREE.TubeGeometry(new THREE.CatmullR
   {const [p,n]=inN(2.42);const g=grp(p,n,0.004,0);front(g,0.75,0.24,0.64);mesh(lbox(0.75,0.09,0.11),inox,0,0.78,0.065,g);
    const bg=new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.035,0.2],[0.028,0.235],[0.012,0.255],[0.011,0.3],[0.001,0.3]].map(q=>new THREE.Vector2(q[0],q[1])),14);
    for(let i=0;i<8;i++)mesh(bg,M.bottle[[0,3,4,1,5,2,6,0][i]],-0.31+i*0.088,0.75,0.065,g).castShadow=false;}
-  // 6. évier 2 « à droite » dans la courbe (évacuation Ø40 + eau froide ajoutées sur le plan)
-  {const [p,n]=inN(2.78);const g=grp(p,n,-0.17,1.04);sink(g,0,0,0.42,0.3);mixer(g,0,0,-0.13);}
   // 7. caisse (L 330 × P 360 × H 100) sur le retour, côté porte coulissante
   {const g=new THREE.Group();g.position.copy(V(6.42,7.12,1.04));g.rotation.y=0;scene.add(g);mesh(lbox(0.33,0.1,0.36),M.u999,0,0.05,0,g);
    const sc=mesh(lbox(0.3,0.21,0.015),glassD,0,0.22,-0.08,g);sc.rotation.x=-0.25;mesh(lbox(0.05,0.12,0.04),M.u999,0,0.15,-0.1,g);}
