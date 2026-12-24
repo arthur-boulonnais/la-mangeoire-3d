@@ -239,25 +239,31 @@ def nappe_mat(mat):
           normal=g.relief((froisse, 0.30, 0.012), (croix, 0.45, 0.0014), (trame, 0.10, 0.0003)))
 
 
-def velours(mat, col, capiton=None):
-    """Velours : bords clairs, poil couché par endroits. capiton = (axe largeur) pour les losanges."""
+def velours(mat, col):
+    """Velours : bords clairs, poil couché par endroits."""
     g = G(mat)
     p = g.monde()
     poil = g.bruit(p, 5, 4, 0.6, 1.5)
     lw = g.n("ShaderNodeLayerWeight", {0: 0.35}).outputs["Facing"]
     base = g.mix(poil, [c * 0.62 for c in col], [min(1, c * 1.25) for c in col])
     base = g.mix(g.math("MULTIPLY", lw, 0.45), base, [min(1, c * 2.2 + 0.015) for c in col])
-    couches = [(g.bruit(p, 900, 2), 0.18, 0.0008)]
-    if capiton is not None:
-        s = g.n("ShaderNodeSeparateXYZ", {0: g.objet()})
-        x = g.math("MULTIPLY", s.outputs[capiton], math.pi / 0.105)
-        z = g.math("MULTIPLY", s.outputs[2], math.pi / 0.15)
-        a = g.math("ABSOLUTE", g.math("SINE", g.math("ADD", x, z)))
-        b = g.math("ABSOLUTE", g.math("SINE", g.math("SUBTRACT", x, z)))
-        h = g.math("POWER", g.math("MULTIPLY", a, b), 0.42)
-        couches.insert(0, (h, 0.9, 0.014))
-        base = g.mix(g.plage(h, 0.0, 0.35, 0.65, 0.0), base, [c * 0.25 for c in col])
-    g.set(col=base, rough=0.82, sheen=0.7, spec=0.2, normal=g.relief(*couches))
+    g.set(col=base, rough=0.82, sheen=0.7, spec=0.2, normal=g.relief((g.bruit(p, 900, 2), 0.18, 0.0008)))
+
+
+def velours_mural(mat):
+    """Panneaux muraux : garde l'image, le relief et l'échelle du site (Arte Kanso « Anicca »), ajoute le poil."""
+    g = G(mat)
+    photo, rel = g.lien("col"), g.lien("normal")
+    if photo is None:
+        return velours(mat, (.095, .007, .010))
+    p = g.monde()
+    ton = g.plage(g.bruit(p, 5, 4, 0.6, 1.5), 0.3, 0.7, 0.82, 1.10)
+    col = g.mix(1.0, photo, g.n("ShaderNodeCombineXYZ", {0: ton, 1: ton, 2: ton}).outputs[0], "MULTIPLY")
+    gris = g.n("ShaderNodeRGBToBW", {0: photo}).outputs[0]
+    h = g.plage(gris, 0.022, 0.050, 0.0, 1.0)          # nervures claires, rainures sombres
+    col = g.mix(g.plage(h, 0.0, 0.7, 0.70, 0.0), col, (0.018, 0.001, 0.003))
+    g.set(col=col, rough=0.80, sheen=0.35, spec=0.2,
+          normal=g.relief((h, 0.9, 0.006), (g.bruit(p, 900, 2), 0.18, 0.0008), base=rel))
 
 
 def moquette(mat):
@@ -906,7 +912,6 @@ def matieres(emit):
             "estrade": ((.012, .007, .005), (.036, .019, .012)), "plinth": ((.012, .009, .007), (.036, .025, .019))}
     par_axe(BOIS, lambda m, n, a: bois(m, *BOIS[n], axe=a, rough=.36))
     par_axe({"steel"}, lambda m, n, a: metal(m, (.60, .59, .57), .24, brosse=a))
-    par_axe({"velvet"}, lambda m, n, a: velours(m, (.095, .007, .010), capiton=a), horizontal=True)
     for m in list(M):
         n, b = nom(m), bsdf(m)
         if not b or ".axe" in m.name:
@@ -918,6 +923,8 @@ def matieres(emit):
             cuir(m)
         elif n == "cloth":
             nappe_mat(m)
+        elif n == "velvet":
+            velours_mural(m)
         elif n == "curtain":
             velours(m, (.085, .004, .007))
         elif n == "carpet":
