@@ -162,7 +162,7 @@ const DECOR=[
  {a:[11.72,5.309],b:[12.45,4.604],n:[0.695,0.719],wp:true},
  {a:[12.45,4.604],b:[14.099,4.553],n:[0.031,1],wp:true,keep:[1]},
  {a:[11.12,10.08],b:[9.70,10.096],n:[0,-1]},
- {a:[6.60,10.135],b:[4.62,10.157],n:[0,-1]}
+ {a:[6.60,10.135],b:[4.62,10.157],n:[0,-1],gold:true}   // mur du fond derrière le bar : papier peint doré de l'arrière-bar, applique centrée
 ];
 
 /* ---------- Renderer, scene, camera ---------- */
@@ -372,8 +372,10 @@ function wallpaperWall(g,L,keep){const y0=0.97,y1=2.31,h=y1-y0;const tx=wpTex.cl
   const N=Math.max(1,Math.round(L/0.95));for(let i=0;i<N;i++)if(!keep||keep.includes(i))sconce(g,(i+0.5)*L/N,1.82,0.04);}
 // panneau de velours : UV en mètres pour que le motif Anicca garde sa vraie taille (tuile 1,20 × 0,93 m) quelle que soit la largeur du panneau
 function velGeo(w,h){const gg=new THREE.BoxGeometry(w,h,0.03),uv=gg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/1.2,uv.getY(i)*h/0.93);return gg;}
+const GOLDWALLS=[];   // murs en papier peint doré, posés une fois la matière de l'arrière-bar créée
 function decorWall(w){const {g,L}=wallFrame(w.a,w.b,w.n);
   mesh(lbox(L,0.95,0.03),M.wood,L/2,0.475,0.015,g);mesh(lbox(L,0.02,0.04),M.brass,L/2,0.96,0.02,g);
+  if(w.gold){GOLDWALLS.push([g,L]);sconce(g,L/2,1.68,0.04);mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);return;}
   if(w.wp){wallpaperWall(g,L,w.keep);mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);return;}
   const N=Math.max(1,Math.round(L/0.95)),bw=L/N;
   for(let i=0;i<N;i++){const cx=(i+0.5)*bw;
@@ -592,6 +594,8 @@ function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y
 // papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; motif réduit de 20 % (une photo = 1,30 m de haut), répété en miroir
 const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.MirroredRepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
 const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalness:0.3,roughness:0.4,envMapIntensity:0.6});bbWallMat.name='bbWallpaper';bbWallMat.userData.env=0.55;ALLM.push(bbWallMat);
+GOLDWALLS.forEach(([g,L])=>{const y0=0.97,y1=2.31,h=y1-y0;const m=bbWallMat.clone();m.map=bbTex.clone();m.map.needsUpdate=true;m.map.repeat.set(L/(1.542*0.8*0.51),1);m.map.offset.set(0,0);m.userData.env=0.55;ALLM.push(m);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(L,h),m);p.position.set(L/2,(y0+y1)/2,0.032);p.receiveShadow=true;g.add(p);});
 (function(){const Y_END=10.13,LBB=3.47,DEP=0.60,DU=0.34,y0=Y_END-LBB;   // plan Kieffer 26-0880 (indice A, 17/12/2026)
   const {g,L}=wallFrame([4.578,y0],[4.578,Y_END],[1,0]);   // x local = 0 côté entrée 2 (gauche de l'élévation)
   const oak=M.oak, H0=1.00, TOP=1.04, HU=1.542;   // estrade 150 + plinthe 80 + caisson 770 + pierre 40 = 1 040 ; pilastres 1 422 + corniche 120 → 2 582
