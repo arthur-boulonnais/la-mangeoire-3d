@@ -373,17 +373,18 @@ function wallpaperWall(g,L,keep){const y0=0.97,y1=2.31,h=y1-y0;const tx=wpTex.cl
   const N=Math.max(1,Math.round(L/0.95));for(let i=0;i<N;i++)if(!keep||keep.includes(i))sconce(g,(i+0.5)*L/N,1.82,0.04);}
 // panneau de velours : UV en mètres pour que le motif Anicca garde sa vraie taille (tuile 1,20 × 0,93 m) quelle que soit la largeur du panneau
 function velGeo(w,h){const gg=new THREE.BoxGeometry(w,h,0.03),uv=gg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/1.2,uv.getY(i)*h/0.93);return gg;}
+const VEL_X0=6.351,VEL_Z=5.433;   // mur de la porte des WC : velours sur un seul plan, motif continu d'un morceau à l'autre
+const velUV=(pg,u0,w,y0,h)=>{const uv=pg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,(u0+uv.getX(i)*w)/1.2,(y0+uv.getY(i)*h)/0.93);};
 const GOLDWALLS=[];   // murs en papier peint doré, posés une fois la matière de l'arrière-bar créée
 function decorWall(w){const {g,L}=wallFrame(w.a,w.b,w.n);
   mesh(lbox(L,0.95,0.03),M.wood,L/2,0.475,0.015,g);mesh(lbox(L,0.02,0.04),M.brass,L/2,0.96,0.02,g);
   if(w.gold){GOLDWALLS.push([g,L]);sconce(g,L/2,1.68,0.06);
-    [0.04,L-0.04].forEach(x=>mesh(lbox(0.08,1.40,0.05),M.wood,x,1.65,0.025,g));mesh(lbox(L,0.07,0.05),M.wood,L/2,2.285,0.025,g);   // cadre bois comme les autres panneaux
-    const ix0=0.14,ix1=L-0.14,iy0=1.06,iy1=2.18;[[ix1-ix0,0.025,(ix0+ix1)/2,iy0],[ix1-ix0,0.025,(ix0+ix1)/2,iy1],[0.025,iy1-iy0,ix0,(iy0+iy1)/2],[0.025,iy1-iy0,ix1,(iy0+iy1)/2]].forEach(([bw2,bh,x,y])=>mesh(lbox(bw2,bh,0.012),M.brass,x,y,0.04,g));   // filet laiton intérieur
+    mesh(lbox(L-0.08,1.34,0.02),M.wood,L/2,1.62,0.01,g);[0.04,L-0.04].forEach(x=>mesh(lbox(0.08,1.40,0.05),M.wood,x,1.65,0.025,g));   // cadre bois comme les grands miroirs
     mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);return;}
   if(w.wp){wallpaperWall(g,L,w.keep);mesh(lbox(L,0.1,0.06),M.wood,L/2,2.36,0.03,g);cove(g,L);return;}
   const N=Math.max(1,Math.round(L/0.95)),bw=L/N;
   for(let i=0;i<N;i++){const cx=(i+0.5)*bw;
-    if(i%2===0&&w.full0&&i===0){const pw=bw-0.04,h=2.44-0.97,pg=new THREE.PlaneGeometry(pw,h),uv=pg.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*pw/1.2,uv.getY(k)*h/0.93);
+    if(i%2===0&&w.full0&&i===0){const pw=bw-0.04,h=2.44-0.97,pg=new THREE.PlaneGeometry(pw,h);velUV(pg,w.a[0]-6.351,pw,0.97,h);
       const vp=new THREE.Mesh(pg,M.velvet);vp.position.set(pw/2,(0.97+2.44)/2,0.064);vp.receiveShadow=true;g.add(vp);sconce(g,cx,1.68,0.075);}
     else if(i%2===0){mesh(velGeo(bw-0.1,1.30),M.velvet,cx,1.62,0.015,g);sconce(g,cx,1.68,0.04);}
     else{mesh(lbox(bw-0.08,1.34,0.02),M.wood,cx,1.62,0.01,g);mesh(lbox(bw-0.16,1.22,0.01),M.mirror,cx,1.62,0.025,g);
@@ -398,8 +399,8 @@ function boiserie(a,b,n,y0,y1,frames){const {g,L}=wallFrame(a,b,n);mesh(lbox(L,y
   if(frames&&L>0.25){const m=0.07,fr=(ya,yb)=>{const w=L-2*m,h=yb-ya;[[w,0.03,L/2,ya],[w,0.03,L/2,yb],[0.03,h,m,(ya+yb)/2],[0.03,h,L-m,(ya+yb)/2]].forEach(([bw,bh,cx,cy])=>mesh(lbox(bw,bh,0.016),M.oak,cx,cy,0.02,g));};
     fr(0.24,0.86);fr(1.0,Math.min(y1,2.53)-0.17);}                                                    // cadres moulurés comme le bar
   return g;}
-function velvetWall(a,b,n,y0,y1,dado){const {g,L}=wallFrame(a,b,n);const h=y1-y0;const pg=new THREE.PlaneGeometry(L,h),uv=pg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L/1.2,uv.getY(i)*h/0.93);
-  const p=new THREE.Mesh(pg,M.velvet);p.position.set(L/2,(y0+y1)/2,0.008);p.receiveShadow=true;g.add(p);
+function velvetWall(a,b,n,y0,y1,dado){const {g,L}=wallFrame(a,b,n);const h=y1-y0;const pg=new THREE.PlaneGeometry(L,h);velUV(pg,a[0]-VEL_X0,L,y0,h);
+  const p=new THREE.Mesh(pg,M.velvet);p.position.set(L/2,(y0+y1)/2,VEL_Z-a[1]);p.receiveShadow=true;g.add(p);
   if(dado){mesh(lbox(L,0.95,0.03),M.wood,L/2,0.475,0.015,g);mesh(lbox(L,0.02,0.04),M.brass,L/2,0.96,0.02,g);}return g;}
 // vert : autour de la porte coulissante (face côté salle x = 5,39) et décroché de l'entrée WC
 boiserie([5.395,5.40],[5.395,5.76],[1,0],0,2.53,true);
@@ -454,7 +455,7 @@ FACADES.forEach(f=>{
   mesh(lbox(W,H,0.045),walnut,0,H/2,0,g);                                                           // vantail noyer (montants et traverses à fil vertical)
   mesh(new THREE.PlaneGeometry(PW,PH),diamond,0,H/2+0.01,0.0235,g);                                 // panneau marqueterie
   [[PW+0.012,0.004,0,H/2+0.01+PH/2+0.004],[PW+0.012,0.004,0,H/2+0.01-PH/2-0.004],[0.004,PH+0.012,-PW/2-0.004,H/2+0.01],[0.004,PH+0.012,PW/2+0.004,H/2+0.01]].forEach(([w,h,x,y])=>mesh(lbox(w,h,0.004),M.brass,x,y,0.025,g));   // filet laiton
-  [[-W/2-0.035,1.1],[W/2+0.035,1.1]].forEach(([x,y])=>mesh(lbox(0.07,2.2,0.03),M.oak,x,y,0.095,g));mesh(lbox(W+0.14,0.07,0.03),M.oak,0,2.165,0.095,g);   // chambranle chêne
+  [[-W/2-0.035,1.1],[W/2+0.035,1.1]].forEach(([x,y])=>mesh(lbox(0.07,2.2,0.035),M.oak,x,y,0.15,g));mesh(lbox(W+0.14,0.07,0.035),M.oak,0,2.165,0.15,g);   // chambranle chêne
   const hx=-W/2+0.07;mesh(lbox(0.04,0.1,0.01),M.brass,hx,1.02,0.028,g);const lv=mesh(lbox(0.13,0.016,0.016),M.brass,hx+0.055,1.04,0.045,g);mesh(new THREE.CylinderGeometry(0.009,0.009,0.03,10),M.brass,hx,1.04,0.035,g).rotation.x=Math.PI/2;   // béquille laiton
 })();
 
@@ -639,8 +640,8 @@ function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y
 // papier peint de l'arrière-bar : doré champagne, fines rainures en diagonale (photo de référence) ; motif réduit de 20 % (une photo = 1,30 m de haut), répété en miroir
 const bbTex=new THREE.TextureLoader().load('__BBWALL__');bbTex.wrapS=bbTex.wrapT=THREE.MirroredRepeatWrapping;bbTex.encoding=THREE.sRGBEncoding;bbTex.anisotropy=8;
 const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalness:0.3,roughness:0.4,envMapIntensity:0.6});bbWallMat.name='bbWallpaper';bbWallMat.userData.env=0.55;ALLM.push(bbWallMat);
-GOLDWALLS.forEach(([g,L])=>{const y0=0.97,y1=2.31,h=y1-y0;const m=bbWallMat.clone();m.map=bbTex.clone();m.map.needsUpdate=true;m.map.repeat.set(L/(1.542*0.8*0.51),1);m.map.offset.set(0,0);m.userData.env=0.55;ALLM.push(m);
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(L,h),m);p.position.set(L/2,(y0+y1)/2,0.032);p.receiveShadow=true;g.add(p);});
+GOLDWALLS.forEach(([g,L])=>{const w=L-0.16,h=1.22;const m=bbWallMat.clone();m.map=bbTex.clone();m.map.needsUpdate=true;m.map.repeat.set(w/(1.542*0.8*0.51),1);m.map.offset.set(0,0);m.userData.env=0.55;ALLM.push(m);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(L/2,1.62,0.021);p.receiveShadow=true;g.add(p);});
 (function(){const Y_END=10.13,LBB=3.47,DEP=0.60,DU=0.34,y0=Y_END-LBB;   // plan Kieffer 26-0880 (indice A, 17/12/2026)
   const {g,L}=wallFrame([4.578,y0],[4.578,Y_END],[1,0]);   // x local = 0 côté entrée 2 (gauche de l'élévation)
   const oak=M.oak, H0=1.00, TOP=1.04, HU=1.542;   // estrade 150 + plinthe 80 + caisson 770 + pierre 40 = 1 040 ; pilastres 1 422 + corniche 120 → 2 582
