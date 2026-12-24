@@ -1031,7 +1031,7 @@ def verres_etageres():
 
 def lumieres():
     for ob in list(bpy.context.scene.objects):
-        if ob.type == "MESH" and ob.material_slots and nom(ob.material_slots[0].material) == "backlit" and min(ob.dimensions) < .008 and 1.3 < max(ob.dimensions) < 1.6:
+        if ob.type == "MESH" and ob.material_slots and nom(ob.material_slots[0].material) in ("backlit", "opal") and min(ob.dimensions) < .01 and 1.3 < max(ob.dimensions) < 1.6:   # verre dépoli des 2 étagères à bouteilles (plan Kieffer)
             l = bpy.data.lights.new("led_gradin", "AREA")
             l.shape, l.size, l.size_y, l.energy, l.color = "RECTANGLE", 1.42, .012, 2.2, LED
             o = bpy.data.objects.new("led_gradin", l)
