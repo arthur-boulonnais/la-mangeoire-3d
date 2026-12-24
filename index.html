@@ -120,7 +120,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
       <li><b>Bar</b> (plan Kieffer) : placage chêne teinté huilé, 4 panneaux à cadres moulurés chêne, 5 pilastres cannelés, plinthe chêne et tête de plinthe ; caisse et joues noir U999 ; piste en pierre (marbre rouge) de 20 mm à 1,16 m avec ruban LED 2700K dessous, plan de travail service à 1,04 m ; repose-pieds laiton Ø 40 ; sur la piste, 3 bougeoirs en argent avec bougies allumées.</li>
-      <li><b>Arrière-bar</b> (Kieffer Menuiserie, plan 26-0880 indice A) : 3,47 m de long, 2,58 m de haut depuis la salle. Bas sur l'estrade : meubles noirs Egger U999 ST7 de 60 cm de profondeur (niche vide 567, Gamko 3 portes vitrées, portes 602 et 448, meuble café 394 en porte toute hauteur), plan en pierre du Zimbabwe à 1,04 m. Haut : 34 cm de profondeur, pilastres cannelés en chêne de 1 422, corniche de 120 ; baie gauche à 3 étagères lumineuses (420 / 772 / 1 024 au-dessus du plan), baie droite à 2 étagères (650 / 1 024) au-dessus de la machine à café Expobar G-10 2 groupes ; centre de 1 466 tapissé du papier peint doré, 2 étagères à bouteilles rétroéclairées sous verre dépoli (2 × 116) et miroir rond Ø 90 cm à fin cadre laiton, rétroéclairé ; appliques supprimées.</li>
+      <li><b>Arrière-bar</b> (Kieffer Menuiserie, plan 26-0880 indice A) : 3,47 m de long, 2,58 m de haut depuis la salle. Bas sur l'estrade : meubles noirs Egger U999 ST7 de 60 cm de profondeur (niche vide 567, Gamko 3 portes vitrées, portes 602 et 448, meuble café 394 en porte toute hauteur), plan en pierre du Zimbabwe à 1,04 m. Haut : 34 cm de profondeur, pilastres cannelés en chêne de 1 422, corniche de 120 ; baie gauche à 3 étagères lumineuses (420 / 772 / 1 024 au-dessus du plan), baie droite à 2 étagères (650 / 1 024) au-dessus de la machine à café Expobar G-10 2 groupes ; centre de 1 466 tapissé du papier peint doré, gradin de 3 marches à bouteilles rétroéclairées sous verre dépoli (le plan en dessine 2) et miroir rond Ø 90 cm à fin cadre laiton, rétroéclairé ; appliques supprimées.</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, panneaux en velours mural Arte, collection Kanso, motif « Anicca », coloris 72522 Passion (relief 3D, lé de 120 cm), miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
@@ -634,7 +634,7 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
   // miroir rond Ø 90 cm fourni par le client : fin cadre laiton (photo), décollé du fond ; appliques de part et d'autre supprimées
   mesh(new THREE.CircleGeometry(0.443,72),M.mirror,cx,MY,0.05,g).castShadow=false;mesh(new THREE.TorusGeometry(0.446,0.006,8,96),M.brass,cx,MY,0.05,g);
   mesh(new THREE.CylinderGeometry(0.45,0.45,0.03,72,1,true),M.brass,cx,MY,0.036,g).rotation.x=Math.PI/2;
-  // gradin à bouteilles (plan) : 2 étagères de 116 rétroéclairées sous verre dépoli, en escalier (la plus haute au fond), bouteilles variées avec étiquettes (marques fictives)
+  // gradin à bouteilles : 3 marches rétroéclairées sous verre dépoli, en escalier (la plus haute au fond) — le plan Kieffer en prévoit 2, Arthur en veut 3, bouteilles variées avec étiquettes (marques fictives)
   const BP=pts=>pts.map(p=>new THREE.Vector2(p[0],p[1]));
   const BOT=[ // [profil, segments, hauteur étiquette bas/haut, rayon étiquette]
     [BP([[0.001,0],[0.036,0],[0.037,0.2],[0.03,0.235],[0.013,0.252],[0.012,0.29],[0.001,0.29]]),18,[0.06,0.15],0.0375],   // whisky rond
@@ -650,8 +650,8 @@ const bbWallMat=new THREE.MeshStandardMaterial({map:bbTex,color:0xffe0a6,metalne
     x.strokeStyle=fg;x.lineWidth=3;x.strokeRect(10,10,236,140);x.lineWidth=1;x.strokeRect(16,16,224,128);x.fillStyle=fg;x.textAlign='center';
     x.font='bold 30px Georgia, serif';x.fillText(a,128,72,220);x.font='20px Georgia, serif';x.fillText(b,128,108,200);x.fillRect(88,120,80,2);
     const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const m=std({map:t,roughness:.65});m.name='label'+i;return m;});
-  const LIQ=[[0,1,2,1,0],[3,4,6,5,2]];   // teintes par marche (ambre dominant, verts et clairs, bleu, rouge)
-  [[0.17,0.31,0.116],[0.03,0.17,0.232]].forEach(([z0,z1,h],k)=>{
+  const LIQ=[[0,1,2,1,0],[3,4,4,3,5],[6,2,0,1,2]];   // teintes par marche (ambre dominant, verts et clairs, bleu, rouge)
+  [[0.217,0.31,0.08],[0.124,0.217,0.16],[0.03,0.124,0.24]].forEach(([z0,z1,h],k)=>{
     mesh(lbox(1.42,h-0.008,z1-z0),oak,cx,TOP+(h-0.008)/2,(z0+z1)/2,g);                                     // marche en chêne
     const vg=mesh(lbox(1.42,0.008,z1-z0),M.opal,cx,TOP+h-0.004,(z0+z1)/2,g);vg.castShadow=false;            // verre dépoli rétroéclairé
     const zc=(z0+z1)/2;let b=cx-0.67+k*0.02;
