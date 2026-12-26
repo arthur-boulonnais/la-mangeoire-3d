@@ -336,6 +336,23 @@ const ROOM=[[4.4,10.5],[4.4,5.3],[5.5,5.3],[5.6,5.2],[11.65,5.12],[12.38,4.42],[
   st.position.copy(V((SA[0]+SB[0])/2,(SA[1]+SB[1])/2,0.0015));st.rotation.y=Math.atan2(dx,dy);st.receiveShadow=true;scene.add(st);
 })();
 prism([[3.4,3.45],[5.3,3.3],[5.4,5.3],[4.55,5.32],[4.55,6.92],[3.7,6.92]],-0.012,0.012,M.kitchen,{cast:false});
+
+// cuisine « propre » (d'après le croquis Plan 02, approximatif) : derrière l'arrière-bar, de la zone sale jusqu'à la façade sur rue ; porte de 60 cm vers la zone sale / plonge
+(function(){const K=[[0.40,7.05],[3.45,7.0],[3.571,6.998],[4.377,6.99],[4.377,10.16],[0.22,10.17]];
+  prism(K,-0.012,0.012,M.kitchen,{cast:false});CEIL.push(prism(K,HC,0.03,M.whitePaint,{cast:false}));
+  const wall=pts=>prism(pts,0,HC,M.whitePaint);
+  wall([[0.22,10.17],[0.40,7.05],[0.20,7.05],[0.02,10.17]]);                 // mur ouest
+  wall([[0.20,7.05],[3.45,7.0],[3.45,6.8],[0.20,6.85]]);                      // mur nord
+  wall([[0.02,10.17],[4.377,10.158],[4.377,10.56],[0.02,10.57]]);             // façade sur rue
+  const st=M.steel,blk=M.wcBlack,box=(x0,z0,x1,z1,y0,y1,m)=>prism([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],y0,y1-y0,m);
+  box(0.45,7.45,1.15,9.85,0,0.9,st);box(0.45,7.45,1.15,9.85,0.9,0.92,blk);                 // ligne de cuisson (fourneaux, plancha, friteuse)
+  for(let i=0;i<6;i++){const g=mesh(new THREE.CylinderGeometry(0.09,0.09,0.012,20),blk,0.62+(i%2)*0.34-CX,0.93,7.75+Math.floor(i/2)*0.4-CZ);}
+  box(0.42,7.35,1.4,9.95,2.0,2.45,st);                                                   // hotte d'extraction
+  box(1.0,7.08,2.45,7.82,0,2.0,st);mesh(lbox(0.012,1.6,0.02),M.u999,1.72-CX,1.1,7.83-CZ); // armoires froides 2 portes
+  box(1.45,9.45,3.7,10.15,0,0.9,st);box(1.45,9.45,3.7,10.15,0.9,0.94,st);                // plan de travail le long de la façade
+  box(1.9,8.25,3.3,8.95,0,0.9,st);                                                       // îlot central
+  box(3.95,8.0,4.37,8.45,0.6,0.9,st);mesh(new THREE.CylinderGeometry(0.008,0.008,0.25,8),st,4.3-CX,1.02,8.22-CZ);   // lave-mains
+})();
 const ceil=prism(ROOM,HC,0.03,M.ceiling,{cast:false});CEIL.push(ceil);
 // plafond à caissons (réf. bar lambrissé) : soffite en bois de 62 cm qui suit les vrais murs de la salle (retour plonge, porte coulissante, entrée WC),
 // deux gorges moulurées en gradins, filet lumineux, filets laiton, champ laqué bronze. Contours décalés calculés à part (source/ceil_rings.json).
@@ -925,7 +942,7 @@ const RC=[10.5,7.4];
 function outward(p,q){const L=Math.hypot(q[0]-p[0],q[1]-p[1]);const u=[(q[0]-p[0])/L,(q[1]-p[1])/L];let n=[u[1],-u[0]];const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(n[0]*(m[0]-RC[0])+n[1]*(m[1]-RC[1])<0)n=[-n[0],-n[1]];return {L,u,n,m};}
 const FP=[[4.17,10.62],[11.45,10.585],[14.985,10.51],[16.25,8.82],[16.545,7.93],[16.745,4.665],[14.55,4.475]];
 // sidewalk (cobbles) and street
-prism([[2,10.64],[11.46,10.605],[15.0,10.53],[16.27,8.83],[16.565,7.94],[16.77,4.66],[16.8,2.4],[21,2.4],[21,14.4],[2,14.4]],-0.1,0.095,M.sidewalk,{cast:false});
+prism([[0,10.64],[2,10.64],[11.46,10.605],[15.0,10.53],[16.27,8.83],[16.565,7.94],[16.77,4.66],[16.8,2.4],[21,2.4],[21,14.4],[0,14.4]],-0.1,0.095,M.sidewalk,{cast:false});
 // fascia and cornice over the whole shopfront
 for(let i=0;i<FP.length-1;i++){const p=FP[i],q=FP[i+1];const {L,u,n,m}=outward(p,q);const ang=angOf(u[0],u[1]);
   obox(m[0]+n[0]*0.07,m[1]+n[1]*0.07,L+0.12,0.14,0.86,2.62,ang,M.facadePaint);
@@ -979,7 +996,7 @@ const sun=new THREE.DirectionalLight(0xfff1dc,1.4);sun.position.set(9,12,9);sun.
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:8,bottom:-8,near:1,far:40});sun.shadow.bias=-0.0006;sun.shadow.normalBias=0.02;scene.add(sun);
 
 /* ---------- Zone labels ---------- */
-label('Cuisine',4.0,4.4,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6.9,7.95,1.4,'zone');label('Terrasse (indicative)',13.1,12.2,1.0,'zone');label('Arrière-bar',4.9,8.5,1.25);
+label('Zone sale · plonge',4.0,4.4,0.4,'zone');label('Cuisine',2.3,8.6,0.4,'zone');label('WC',6.4,4.7,2.4,'zone');label('Bar',6.9,7.95,1.4,'zone');label('Terrasse (indicative)',13.1,12.2,1.0,'zone');label('Arrière-bar',4.9,8.5,1.25);
 label('Entrée 1',16.6,8.5,2.45,'zone');label('Entrée 2',7.55,10.45,2.45,'zone');label('Piano droit',13.25,4.9,1.6);label('Poteau',13.9,7.6,1.4);label('Sas · rideau',15.5,8.3,2.4);
 
 /* ---------- Stats ---------- */
