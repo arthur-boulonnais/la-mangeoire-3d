@@ -597,19 +597,19 @@ FACADES.forEach(f=>{
    [-0.15,0.15].forEach(dz=>{mesh(new THREE.CylinderGeometry(0.028,0.028,0.02,20),M.brass,X0+0.022-10.2,1.02,ly+dz-7.4).rotation.z=Math.PI/2;
      [Math.PI/4,-Math.PI/4].forEach(a=>{const c=mesh(lbox(0.012,0.075,0.012),M.brass,X0+0.045-10.2,1.02,ly+dz-7.4);c.rotation.x=a;});});
    n2c=scene.children.length;
-   // miroir rectangulaire, cadre doré mouluré 62 × 86 cm avec ornements d'angle
+   // miroir rectangulaire, cadre doré mouluré 50 × 72 cm (cadre 5,5 cm) avec ornements d'angle ; appliques à ≈ 8 cm du cadre et du mur
    const gilt=std({color:'#c9a14e',metalness:1,roughness:.3,envMapIntensity:1});gilt.name='wcGiltFrame';
-   const {g:mg,L:mL}=wallFrame([X0,CY],[X0,Y1],[1,0]);const MW=0.62,MH=0.86,MY=1.60,fw=0.075,cx=mL/2;
+   const {g:mg,L:mL}=wallFrame([X0,CY],[X0,Y1],[1,0]);const MW=0.50,MH=0.72,MY=1.56,fw=0.055,cx=mL/2;
    mesh(new THREE.PlaneGeometry(MW-2*fw+0.01,MH-2*fw+0.01),M.mirror,cx,MY,0.03,mg).castShadow=false;
    [[MW,fw,0,(MH-fw)/2],[MW,fw,0,-(MH-fw)/2],[fw,MH-2*fw,-(MW-fw)/2,0],[fw,MH-2*fw,(MW-fw)/2,0]].forEach(([w,h,x,y])=>{
      mesh(lbox(w,h,0.03),gilt,cx+x,MY+y,0.03,mg);
      const hz=w>h;mesh(hz?lbox(w-2*fw+0.03,0.014,0.018):lbox(0.014,h+0.03,0.018),gilt,cx+x+(hz?0:(x<0?fw/2-0.01:-fw/2+0.01)),MY+y+(hz?(y<0?fw/2-0.01:-fw/2+0.01):0),0.05,mg);   // perles intérieures
      mesh(hz?lbox(w,0.018,0.012):lbox(0.018,h+2*fw,0.012),gilt,cx+x+(hz?0:(x<0?-fw/2+0.009:fw/2-0.009)),MY+y+(hz?(y<0?-fw/2+0.009:fw/2-0.009):0),0.05,mg);});   // jonc extérieur
    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const ox=cx+sx*(MW/2-fw/2),oy=MY+sy*(MH/2-fw/2);
-     [[0,0,0.03],[sx*-0.035,0,0.018],[0,sy*-0.035,0.018]].forEach(([dx,dy,r])=>{const o=mesh(new THREE.SphereGeometry(r,12,8),gilt,ox+dx,oy+dy,0.05,mg);o.scale.z=0.6;});});
+     [[0,0,0.022],[sx*-0.026,0,0.013],[0,sy*-0.026,0.013]].forEach(([dx,dy,r])=>{const o=mesh(new THREE.SphereGeometry(r,12,8),gilt,ox+dx,oy+dy,0.05,mg);o.scale.z=0.6;});});
    // 2 petites appliques : verre cannelé, bagues et platine laiton
    const flu=std({color:'#fff7ea',emissive:'#ffcf8a',emissiveIntensity:1.3,roughness:.2,flatShading:true,side:THREE.DoubleSide});flu.name='wcFlutedGlass';
-   [cx-MW/2-0.085,cx+MW/2+0.085].forEach(x=>{mesh(lbox(0.05,0.13,0.012),M.brass,x,1.80,0.008,mg);mesh(lbox(0.016,0.016,0.05),M.brass,x,1.80,0.035,mg);
+   [cx-MW/2-0.115,cx+MW/2+0.115].forEach(x=>{mesh(lbox(0.05,0.13,0.012),M.brass,x,1.80,0.008,mg);mesh(lbox(0.016,0.016,0.05),M.brass,x,1.80,0.035,mg);
      mesh(new THREE.CylinderGeometry(0.038,0.038,0.24,20,1,true),flu,x,1.80,0.065,mg).castShadow=false;
      [1.68,1.92].forEach(y=>mesh(new THREE.CylinderGeometry(0.042,0.042,0.022,20),M.brass,x,y,0.065,mg));});}
   const TILES2=scene.children.slice(n2,n2b),VAN2=scene.children.slice(n2b,n2c),DECO2=scene.children.slice(n2c);
