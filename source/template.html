@@ -119,7 +119,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
   <section>
     <h2>Hypothèses à valider</h2>
     <ul class="notes">
-      <li><b>Bar</b> (plan Kieffer) : placage chêne teinté huilé, 4 panneaux à cadres moulurés chêne, 5 pilastres cannelés, plinthe chêne et tête de plinthe ; caisse et joues noir U999 ; piste en pierre (marbre rouge) de 20 mm à 1,16 m avec ruban LED 2700K dessous, plan de travail service à 1,04 m ; repose-pieds laiton Ø 40 ; sur la piste, 3 bougeoirs en argent avec bougies allumées.</li>
+      <li><b>Bar</b> (plan Kieffer) : placage chêne teinté huilé, 4 panneaux à cadres moulurés chêne, 5 pilastres cannelés, plinthe chêne et tête de plinthe ; caisse et joues noir U999 ; piste en pierre (marbre rouge) de 20 mm à 1,16 m avec ruban LED 2700K dessous, plan de travail service à 1,04 m ; repose-pieds laiton Ø 40 ; sur la piste, 2 bougeoirs en argent avec bougies allumées, un à chaque extrémité.</li>
       <li><b>Arrière-bar</b> (Kieffer Menuiserie, plan 26-0880 indice A) : 3,47 m de long, 2,58 m de haut depuis la salle. Bas sur l'estrade : meubles noirs Egger U999 ST7 de 60 cm de profondeur (niche vide 567, Gamko 3 portes vitrées, portes 602 et 448, meuble café 394 en porte toute hauteur), plan en pierre du Zimbabwe à 1,04 m. Haut : 34 cm de profondeur, pilastres cannelés en chêne de 1 422, corniche de 120 ; baie gauche à 3 étagères lumineuses (420 / 772 / 1 024 au-dessus du plan), baie droite à 2 étagères (650 / 1 024) au-dessus de la machine à café Expobar G-10 2 groupes ; centre de 1 466 tapissé du papier peint doré, gradin de 3 marches à bouteilles rétroéclairées sous verre dépoli (le plan en dessine 2) et miroir rond Ø 90 cm à fin cadre laiton, rétroéclairé ; appliques supprimées.</li>
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, panneaux en velours mural Arte, collection Kanso, motif « Anicca », coloris 72522 Passion (relief 3D, lé de 120 cm), miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
@@ -127,7 +127,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Coin porte coulissante / WC</b> : habillage en chêne comme la façade du bar (plinthe, cadres moulurés) autour de la porte coulissante et sur le décroché de l'entrée WC ; velours mural Anicca 72522 Passion autour de la porte des WC, au-dessus de la boiserie basse ; porte des WC en noyer avec panneau en marqueterie « pointe de diamant », filet laiton, chambranle chêne et béquille laiton.</li>
       <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec le seul évier du bar (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,16 m côté clients, soit 1,01 m depuis l'estrade (plan de travail service à 0,89 m de l'estrade). Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
-      <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, deux appliques encadrant le piano ; poteau du sol au plafond à la place de la desserte.</li>
+      <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, une applique sur le mur en biais, 2 candélabres en argent rocaille à 7 bougies sur le piano ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> simili cuir vieilli GGM « Vintage 101 Anthracite », sans clous : A1 4,00 m (une table de 4 et une de 6) · D1 3,20 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (14,125 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
       <li><b>Chaises de bar</b> : retirées de la maquette.</li>
@@ -647,8 +647,8 @@ function bouquet(x,z,y,mats,n){const g=new THREE.Group();g.position.copy(V(x,z,y
   const geo=new THREE.LatheGeometry(prof.map(p=>new THREE.Vector2(p[0],p[1])),32);
   const wax=new THREE.CylinderGeometry(0.0115,0.012,0.2,14),flame=new THREE.SphereGeometry(0.0095,10,8);
   const r=rng(77);
-  [0.12,0.42,0.72].forEach((t,i)=>{const [p,n]=outN(t);const x=p[0]-n[0]*0.24,z=p[1]-n[1]*0.24;
-    const g=new THREE.Group();g.position.copy(V(x,z,1.16));g.scale.setScalar(i===1?1.1:1);scene.add(g);
+  [0.07,0.93].forEach((t,i)=>{const [p,n]=outN(t);const x=p[0]-n[0]*0.22,z=p[1]-n[1]*0.22;   // un bougeoir à chaque extrémité du bar
+    const g=new THREE.Group();g.position.copy(V(x,z,1.16));scene.add(g);
     mesh(geo,silver,0,0,0,g);mesh(wax,M.candle,0,0.29+0.1,0,g);
     const f=mesh(flame,M.flame,0,0.29+0.2+0.016,0,g);f.scale.set(1,2.2,1);f.castShadow=false;
     const l=new THREE.PointLight(0xffb45a,0.25,2.2,2);l.position.set(0,0.53,0);g.add(l);LIGHTS.push({l,night:0.25,day:0});});
@@ -900,10 +900,24 @@ TABLES.forEach(([tx,tz,kind])=>{const lim=kind==='rd'?0.82:0.6,off=kind==='rd'?0
   // pedals
   [-0.05,0.05].forEach(x=>mesh(lbox(0.03,0.012,0.08),M.brass,x,0.07,0.33,P));
   obox(13.24,5.62,0.6,0.35,0.06,0.44,ang,M.leather,0.015);[[-0.25,-0.13],[0.25,-0.13],[-0.25,0.13],[0.25,0.13]].forEach(([dx,dz])=>obox(13.24+dx,5.62+dz,0.04,0.04,0.44,0,ang,M.rosewood));
-  // brass mushroom lamp and white flowers on the piano, as in the references
-  const lamp=new THREE.Group();lamp.position.copy(V(12.75,4.92,1.31));scene.add(lamp);mesh(new THREE.CylinderGeometry(0.008,0.008,0.32,8),M.brass,0,0.16,0,lamp);mesh(new THREE.SphereGeometry(0.11,20,10,0,Math.PI*2,0,Math.PI/2),M.brass,0,0.32,0,lamp);mesh(new THREE.CylinderGeometry(0.06,0.07,0.02,20),M.brass,0,0.01,0,lamp);
-  const lb=new THREE.PointLight(0xffc27a,0.5,2,2);lb.position.set(0,0.25,0);lamp.add(lb);LIGHTS.push({l:lb,night:0.6,day:0});
-  const vase=new THREE.Group();vase.position.copy(V(13.75,4.9,1.31));scene.add(vase);mesh(new THREE.CylinderGeometry(0.05,0.07,0.18,16),M.brass,0,0.09,0,vase);const r=rng(9);for(let i=0;i<9;i++)mesh(new THREE.SphereGeometry(0.045,10,8),M.flowers,(r()-.5)*0.2,0.25+r()*0.1,(r()-.5)*0.14,vase);})();
+  // 2 candélabres en argent de style rocaille (réf. client) à 7 bougies allumées, aux deux bouts du piano (à la place de l'applique et de la lampe)
+  {const silver=std({color:'#dcdce0',metalness:1,roughness:.18,envMapIntensity:1.3});silver.name='silverCandelabra';
+   const LT=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),36);
+   const base=LT([[0.001,0],[0.105,0],[0.108,0.01],[0.1,0.018],[0.096,0.03],[0.08,0.05],[0.06,0.07],[0.04,0.09],[0.03,0.1],[0.034,0.11],[0.03,0.12]]);
+   const stem=LT([[0.03,0.12],[0.024,0.14],[0.03,0.17],[0.04,0.21],[0.042,0.25],[0.034,0.29],[0.024,0.31],[0.03,0.325],[0.036,0.34],[0.028,0.36],[0.02,0.37],[0.02,0.40],[0.03,0.42],[0.022,0.44],[0.016,0.47]]);
+   const cup=LT([[0.001,0],[0.012,0],[0.014,0.01],[0.05,0.014],[0.052,0.02],[0.02,0.024],[0.016,0.03],[0.024,0.05],[0.026,0.07],[0.02,0.075],[0.012,0.075],[0.012,0.06],[0.001,0.06]]);
+   const wax=new THREE.CylinderGeometry(0.0105,0.011,0.16,12),flm=new THREE.SphereGeometry(0.009,10,8);
+   const arms=[[0,0.2,0.36],[Math.PI/3,0.13,0.42],[2*Math.PI/3,0.2,0.36],[Math.PI,0.13,0.42],[4*Math.PI/3,0.2,0.36],[5*Math.PI/3,0.13,0.42]];
+   const candle=(g,x,y,z)=>{mesh(cup,silver,x,y,z,g);mesh(wax,M.candle,x,y+0.14,z,g);const f=mesh(flm,M.flame,x,y+0.234,z,g);f.scale.set(1,2.2,1);f.castShadow=false;};
+   [[12.75,4.92],[13.75,4.9]].forEach(([px,pz])=>{const g=new THREE.Group();g.position.copy(V(px,pz,1.31));g.scale.setScalar(0.85);scene.add(g);
+     mesh(base,silver,0,0,0,g);mesh(stem,silver,0,0,0,g);candle(g,0,0.47,0);
+     arms.forEach(([a,r,h])=>{const cx=Math.cos(a),cz=Math.sin(a);
+       const pts=[[0,0.33],[0.06,0.3],[r*0.6,0.27],[r*0.95,0.3],[r,h-0.03]].map(([d,y])=>new THREE.Vector3(d*cx,y,d*cz));
+       mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.007,8),silver,0,0,0,g);
+       const sc=mesh(new THREE.TorusGeometry(0.02,0.004,6,16,Math.PI*1.4),silver,r*0.55*cx,0.25,r*0.55*cz,g);sc.rotation.y=-a;
+       candle(g,r*cx,h-0.03,r*cz);});
+     const l=new THREE.PointLight(0xffb45a,0.35,2.4,2);l.position.set(0,0.6,0);g.add(l);LIGHTS.push({l,night:0.35,day:0});});}
+  const vase=new THREE.Group();vase.position.copy(V(13.25,4.91,1.31));scene.add(vase);mesh(new THREE.CylinderGeometry(0.05,0.07,0.18,16),M.brass,0,0.09,0,vase);const r=rng(9);for(let i=0;i<9;i++)mesh(new THREE.SphereGeometry(0.045,10,8),M.flowers,(r()-.5)*0.2,0.25+r()*0.1,(r()-.5)*0.14,vase);})();
 // entrance 1 airlock: angled screen + velvet curtain
 (function(){const a=[16.04,8.94],b=[15.24,8.37];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);obox((a[0]+b[0])/2,(a[1]+b[1])/2,L,0.05,2.1,0,angOf(b[0]-a[0],b[1]-a[1]),M.wood);
   const c0=[15.24,8.37],c1=[15.42,7.52];const L2=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]);const u=[(c1[0]-c0[0])/L2,(c1[1]-c0[1])/L2];curtain(c0,u,[u[1],-u[0]],0,L2,0,2.3,0,0.12,0.06);
