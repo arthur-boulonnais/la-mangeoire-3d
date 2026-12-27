@@ -107,6 +107,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <label class="row" for="optLabels">Repères et noms <input type="checkbox" id="optLabels" checked></label>
     <label class="row" for="optCut">Murs coupés à 1,25 m <input type="checkbox" id="optCut" checked></label>
     <label class="row" for="optOld">Contour de l'ancien bar <input type="checkbox" id="optOld"></label>
+    <label class="row" for="optWc">Toilettes <select id="optWc"><option value="2">Idée 2 : travertin rouge, vasque blanche</option><option value="1">Idée 1 : laque, vasque Duquessa</option></select></label>
   </section>
   <section>
     <h2>Couleurs</h2>
@@ -506,16 +507,17 @@ FACADES.forEach(f=>{
       [[0.2,0.82],[1.02,2.36]].forEach(([y0,y1])=>{[[cx,y0,w],[cx,y1,w]].forEach(([x,y,ww])=>mesh(lbox(ww,0.022,0.018),mat,x,y,0.021,g));
         [x0,x1].forEach(x=>mesh(lbox(0.022,y1-y0,0.018),mat,x,(y0+y1)/2,0.021,g));});}
     return g;}
-  skin([X0,CY],[X0,Y1],[1,0],M.wcLacquer,false);                       // mur du lavabo (miroir, appliques)
-  skin([X0,Y1],[6.667,Y1],[0,-1],M.wcLacquer,true);                      // mur côté salle
+  const SAS=[];   // habillages laqués du sas (idée 1) : remplacés par le carrelage travertin dans l'idée 2
+  SAS.push(skin([X0,CY],[X0,Y1],[1,0],M.wcLacquer,false));                       // mur du lavabo (miroir, appliques)
+  SAS.push(skin([X0,Y1],[6.667,Y1],[0,-1],M.wcLacquer,true));                      // mur côté salle
   skin([X1,Y1],[X1,Y1-1.10],[-1,0],M.wcLacquer,false); skin([X1,Y1-1.90],[X1,Y0],[-1,0],M.wcLacquer,false);  // mur de la cave : laque lisse
-  skin([CX,Y0],[X1,Y0],[0,1],M.wcLacquer,true);                          // fond, hors cabinet
-  skin([X0,CY],[CX,CY],[0,1],M.wcLacquer,true);                          // cloison du cabinet côté sas
-  skin([CX,Y0],[CX,CY-0.82],[1,0],M.wcLacquer,false);
+  SAS.push(skin([CX,Y0],[X1,Y0],[0,1],M.wcLacquer,true));                          // fond, hors cabinet
+  SAS.push(skin([X0,CY],[CX,CY],[0,1],M.wcLacquer,true));                          // cloison du cabinet côté sas
+  SAS.push(skin([CX,Y0],[CX,CY-0.82],[1,0],M.wcLacquer,false));
   skin([X0,Y0],[X0,CY-PT],[1,0],M.wcPanel,false);                        // cabinet : lambris + mur de cadres
   skin([X0,Y0],[CX-PT,Y0],[0,1],M.wcPanel,false); skin([X0,CY-PT],[CX-PT,CY-PT],[0,-1],M.wcPanel,false);
   // lavabo : vasque marbre Rouge Duquessa posée sur un meuble chêne, robinetterie murale laiton à croisillons, miroir rond cerclé laiton, 2 appliques
-  const ly=(CY+Y1)/2;
+  const ly=(CY+Y1)/2;const n1=scene.children.length;   // ---- idée 1 : laque sang-de-bœuf, meuble chêne, vasque Rouge Duquessa, miroir rond
   // meuble vasque en chêne teinté comme le bar (Kieffer) sur toute la niche (96 cm), 2 portes moulurées, boutons laiton ; dessus chêne à 80 cm
   {const oakV=std({map:oakTex,color:'#a8825c',roughness:.36,envMapIntensity:0.5});oakV.name='wcVanityOak';const D=0.46,Hc=0.77,W=0.955;
    obox(X0+D/2,ly,D,W,Hc-0.08,0.08,0,oakV);obox(X0+D/2-0.03,ly,D-0.06,W-0.02,0.08,0,0,M.plinth);obox(X0+D/2+0.01,ly,D+0.02,W,0.03,Hc,0,oakV);   // caisson, socle en retrait, dessus
@@ -534,6 +536,50 @@ FACADES.forEach(f=>{
   const {g:lg,L:lL}=wallFrame([X0,CY],[X0,Y1],[1,0]);
   mesh(new THREE.CircleGeometry(0.3,48),M.mirror,lL/2,1.55,0.03,lg).castShadow=false; mesh(new THREE.TorusGeometry(0.31,0.014,8,64),M.brass,lL/2,1.55,0.035,lg);
   {const a=wallFrame([X0,CY],[X0+0.6,CY],[0,1]);sconce(a.g,0.3,1.75,0.04);const b=wallFrame([X0,Y1],[X0+0.6,Y1],[0,-1]);sconce(b.g,0.3,1.75,0.04);}  // appliques face à face, de chaque côté du lavabo
+  const IDEA1=scene.children.slice(n1);
+  // ---- idée 2 : carrelage aspect travertin rouge (Travertini IT « Uno Rosso Vein Cut » 60 × 120 rectifié, posé debout) sur tous les murs du sas sauf le mur des cadres,
+  //      meuble noyer suspendu (plateau épais + tablette ouverte), vasque blanche classique à poser, robinetterie murale laiton, miroir à cadre doré mouluré, 2 petites appliques en verre cannelé
+  const n2=scene.children.length;
+  {const tT=new THREE.TextureLoader().load('__TRAVERTIN__');tT.encoding=THREE.sRGBEncoding;tT.wrapS=tT.wrapT=THREE.RepeatWrapping;tT.anisotropy=8;
+   const trav=std({map:tT,roughness:.5,envMapIntensity:0.35});trav.name='wcTravertin';
+   const tile=(a,b,n,y0,y1)=>{const {g,L}=wallFrame(a,b,n);const h=y1-y0,geo=new THREE.PlaneGeometry(L,h),uv=geo.attributes.uv;
+     for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L/0.6,(y0+uv.getY(i)*h)/1.2);mesh(geo,trav,L/2,y0+h/2,0.013,g).castShadow=false;};
+   tile([X0,CY],[X0,Y1],[1,0],0,HC);tile([X0,Y1],[6.667,Y1],[0,-1],0,HC);tile([CX,Y0],[X1,Y0],[0,1],0,HC);tile([X0,CY],[CX,CY],[0,1],0,HC);
+   tile([CX,Y0],[CX,CY-0.82],[1,0],0,HC);tile([CX,CY-0.82],[CX,CY-0.12],[1,0],2.05,HC);tile([CX,CY-0.12],[CX,CY],[1,0],0,HC);
+   // meuble noyer : plateau 96 × 48 × 7 cm (dessus à 76 cm), tablette basse ouverte, joues et fond, fixé dans les murs de la niche
+   const wal=std({map:oakTex,color:'#b07a50',roughness:.35,envMapIntensity:0.5});wal.name='wcVanityWalnut';const W=0.955;
+   obox(X0+0.24,ly,0.48,W,0.07,0.69,0,wal);obox(X0+0.23,ly,0.46,W,0.035,0.20,0,wal);obox(X0+0.012,ly,0.024,W,0.455,0.235,0,wal);
+   [-1,1].forEach(s=>obox(X0+0.23,ly+s*(W/2-0.01),0.46,0.02,0.455,0.235,0,wal));
+   // vasque blanche classique à poser Ø 38 cm, h. 13 cm
+   const cer=std({color:'#f7f4ef',roughness:.12,envMapIntensity:0.9,side:THREE.DoubleSide});cer.name='wcBasinWhite';
+   const pr=[[0,0],[0.15,0],[0.175,0.025],[0.19,0.13],[0.178,0.13],[0.16,0.05],[0.11,0.022],[0,0.018]].map(([r,y])=>new THREE.Vector2(r,y));
+   const bw=mesh(new THREE.LatheGeometry(pr,48),cer,X0+0.25-10.2,0.76,ly-7.4);
+   // siphon laiton apparent sous le plateau
+   const st=mesh(new THREE.CylinderGeometry(0.016,0.016,0.24,14),M.brass,X0+0.25-10.2,0.57,ly-7.4);const bt=mesh(new THREE.CylinderGeometry(0.03,0.03,0.11,16),M.brass,X0+0.25-10.2,0.42,ly-7.4);
+   const tp=mesh(new THREE.CylinderGeometry(0.014,0.014,0.24,12),M.brass,X0+0.13-10.2,0.42,ly-7.4);tp.rotation.z=Math.PI/2;
+   // robinetterie murale laiton à croisillons, bec 20 cm
+   const sp=mesh(new THREE.CylinderGeometry(0.011,0.011,0.21,12),M.brass,X0+0.105-10.2,1.02,ly-7.4);sp.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(0.03,0.03,0.015,20),M.brass,X0+0.02-10.2,1.02,ly-7.4).rotation.z=Math.PI/2;
+   mesh(new THREE.CylinderGeometry(0.011,0.011,0.05,12),M.brass,X0+0.205-10.2,0.995,ly-7.4);
+   [-0.15,0.15].forEach(dz=>{mesh(new THREE.CylinderGeometry(0.028,0.028,0.02,20),M.brass,X0+0.022-10.2,1.02,ly+dz-7.4).rotation.z=Math.PI/2;
+     [Math.PI/4,-Math.PI/4].forEach(a=>{const c=mesh(lbox(0.012,0.075,0.012),M.brass,X0+0.045-10.2,1.02,ly+dz-7.4);c.rotation.x=a;});});
+   // miroir rectangulaire, cadre doré mouluré 62 × 86 cm avec ornements d'angle
+   const gilt=std({color:'#c9a14e',metalness:1,roughness:.3,envMapIntensity:1});gilt.name='wcGiltFrame';
+   const {g:mg,L:mL}=wallFrame([X0,CY],[X0,Y1],[1,0]);const MW=0.62,MH=0.86,MY=1.50,fw=0.075,cx=mL/2;
+   mesh(new THREE.PlaneGeometry(MW-2*fw+0.01,MH-2*fw+0.01),M.mirror,cx,MY,0.03,mg).castShadow=false;
+   [[MW,fw,0,(MH-fw)/2],[MW,fw,0,-(MH-fw)/2],[fw,MH-2*fw,-(MW-fw)/2,0],[fw,MH-2*fw,(MW-fw)/2,0]].forEach(([w,h,x,y])=>{
+     mesh(lbox(w,h,0.03),gilt,cx+x,MY+y,0.03,mg);
+     const hz=w>h;mesh(hz?lbox(w-2*fw+0.03,0.014,0.018):lbox(0.014,h+0.03,0.018),gilt,cx+x+(hz?0:(x<0?fw/2-0.01:-fw/2+0.01)),MY+y+(hz?(y<0?fw/2-0.01:-fw/2+0.01):0),0.05,mg);   // perles intérieures
+     mesh(hz?lbox(w,0.018,0.012):lbox(0.018,h+2*fw,0.012),gilt,cx+x+(hz?0:(x<0?-fw/2+0.009:fw/2-0.009)),MY+y+(hz?(y<0?-fw/2+0.009:fw/2-0.009):0),0.05,mg);});   // jonc extérieur
+   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const ox=cx+sx*(MW/2-fw/2),oy=MY+sy*(MH/2-fw/2);
+     [[0,0,0.03],[sx*-0.035,0,0.018],[0,sy*-0.035,0.018]].forEach(([dx,dy,r])=>{const o=mesh(new THREE.SphereGeometry(r,12,8),gilt,ox+dx,oy+dy,0.05,mg);o.scale.z=0.6;});});
+   // 2 petites appliques : verre cannelé, bagues et platine laiton
+   const flu=std({color:'#fff7ea',emissive:'#ffcf8a',emissiveIntensity:1.3,roughness:.2,flatShading:true,side:THREE.DoubleSide});flu.name='wcFlutedGlass';
+   [cx-MW/2-0.085,cx+MW/2+0.085].forEach(x=>{mesh(lbox(0.05,0.13,0.012),M.brass,x,1.70,0.008,mg);mesh(lbox(0.016,0.016,0.05),M.brass,x,1.70,0.035,mg);
+     mesh(new THREE.CylinderGeometry(0.038,0.038,0.24,20,1,true),flu,x,1.70,0.065,mg).castShadow=false;
+     [1.58,1.82].forEach(y=>mesh(new THREE.CylinderGeometry(0.042,0.042,0.022,20),M.brass,x,y,0.065,mg));});}
+  const IDEA2=scene.children.slice(n2);
+  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);IDEA2.forEach(o=>o.visible=k===2);};window.__wcIdea(2);
+  {const sel=document.getElementById('optWc');if(sel)sel.onchange=e=>window.__wcIdea(+e.target.value);}
   // cabinet : WC suspendu noir face à la porte, mur de cadres dorés (photos noir et blanc), 2 appliques tulipe
   const wc=new THREE.Group();wc.position.copy(V(X0+0.02,(Y0+CY-PT)/2,0));wc.rotation.y=Math.PI/2;scene.add(wc);
   mesh(new THREE.RoundedBoxGeometry(0.4,0.42,0.12,2,0.02),M.wcBlack,0,0.62,0.06,wc);
