@@ -127,7 +127,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Coin porte coulissante / WC</b> : habillage en chêne comme la façade du bar (plinthe, cadres moulurés) autour de la porte coulissante et sur le décroché de l'entrée WC ; velours mural Anicca 72522 Passion autour de la porte des WC, au-dessus de la boiserie basse ; porte des WC en noyer avec panneau en marqueterie « pointe de diamant », filet laiton, chambranle chêne et béquille laiton.</li>
       <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec le seul évier du bar (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,16 m côté clients, soit 1,01 m depuis l'estrade (plan de travail service à 0,89 m de l'estrade). Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
-      <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, une applique sur le mur en biais, 2 candélabres en argent rocaille à 7 bougies sur le piano ; poteau du sol au plafond à la place de la desserte.</li>
+      <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, une applique sur le mur en biais, 2 candélabres en argent rocaille à 7 bougies sur le piano (sans vase) ; poteau du sol au plafond à la place de la desserte.</li>
       <li><b>Tables</b> 60 × 60 plateau verre noir brillant, bord doré, pied fonte bistrot (19 plateaux ; tables de 4 = 2 × 60 × 60, table de 6 = 3 × 60 × 60) ; 1 table ronde Ø 90 devant le piano.</li>
       <li><b>Banquettes</b> simili cuir vieilli GGM « Vintage 101 Anthracite », sans clous : A1 4,00 m (une table de 4 et une de 6) · D1 3,20 m · C1 2,76 m · B1 2,00 m · C2 1,465 m · angle 350 + 350 (14,125 m, modules de 2 m max). Banquette B2 supprimée, remplacée par une table de 4.</li>
       <li><b>Chaises de bar</b> : retirées de la maquette.</li>
@@ -943,7 +943,7 @@ TABLES.forEach(([tx,tz,kind])=>{const lim=kind==='rd'?0.82:0.6,off=kind==='rd'?0
    const wax=new THREE.CylinderGeometry(0.0105,0.011,0.16,12),flm=new THREE.SphereGeometry(0.009,10,8);
    const arms=[[0,0.2,0.36],[Math.PI/3,0.13,0.42],[2*Math.PI/3,0.2,0.36],[Math.PI,0.13,0.42],[4*Math.PI/3,0.2,0.36],[5*Math.PI/3,0.13,0.42]];
    const candle=(g,x,y,z)=>{mesh(cup,silver,x,y,z,g);mesh(wax,M.candle,x,y+0.14,z,g);const f=mesh(flm,M.flame,x,y+0.234,z,g);f.scale.set(1,2.2,1);f.castShadow=false;};
-   [[12.75,4.92],[13.75,4.9]].forEach(([px,pz])=>{const g=new THREE.Group();g.position.copy(V(px,pz,1.31));g.scale.setScalar(0.85);scene.add(g);
+   [[12.75,4.92],[13.75,4.9]].forEach(([px,pz])=>{const g=new THREE.Group();g.position.copy(V(px,pz,1.31));g.scale.setScalar(0.765);scene.add(g);
      mesh(base,silver,0,0,0,g);mesh(stem,silver,0,0,0,g);candle(g,0,0.47,0);
      arms.forEach(([a,r,h])=>{const cx=Math.cos(a),cz=Math.sin(a);
        const pts=[[0,0.33],[0.06,0.3],[r*0.6,0.27],[r*0.95,0.3],[r,h-0.03]].map(([d,y])=>new THREE.Vector3(d*cx,y,d*cz));
@@ -951,7 +951,7 @@ TABLES.forEach(([tx,tz,kind])=>{const lim=kind==='rd'?0.82:0.6,off=kind==='rd'?0
        const sc=mesh(new THREE.TorusGeometry(0.02,0.004,6,16,Math.PI*1.4),silver,r*0.55*cx,0.25,r*0.55*cz,g);sc.rotation.y=-a;
        candle(g,r*cx,h-0.03,r*cz);});
      const l=new THREE.PointLight(0xffb45a,0.35,2.4,2);l.position.set(0,0.6,0);g.add(l);LIGHTS.push({l,night:0.35,day:0});});}
-  const vase=new THREE.Group();vase.position.copy(V(13.25,4.91,1.31));scene.add(vase);mesh(new THREE.CylinderGeometry(0.05,0.07,0.18,16),M.brass,0,0.09,0,vase);const r=rng(9);for(let i=0;i<9;i++)mesh(new THREE.SphereGeometry(0.045,10,8),M.flowers,(r()-.5)*0.2,0.25+r()*0.1,(r()-.5)*0.14,vase);})();
+})();
 // entrance 1 airlock: angled screen + velvet curtain
 (function(){const a=[16.04,8.94],b=[15.24,8.37];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);obox((a[0]+b[0])/2,(a[1]+b[1])/2,L,0.05,2.1,0,angOf(b[0]-a[0],b[1]-a[1]),M.wood);
   const c0=[15.24,8.37],c1=[15.42,7.52];const L2=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]);const u=[(c1[0]-c0[0])/L2,(c1[1]-c0[1])/L2];curtain(c0,u,[u[1],-u[0]],0,L2,0,2.3,0,0.12,0.06);
