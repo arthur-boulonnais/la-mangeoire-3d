@@ -461,7 +461,7 @@ FACADES.forEach(f=>{
   // porte des WC : vantail chêne teinté comme le bar (Kieffer), panneau central en papier peint effet loupe de bois, encadré de laiton
   const oakDoor=std({map:oakTex,color:'#a8825c',roughness:.38,envMapIntensity:0.5});oakDoor.name='doorOak';
   const wpT=new THREE.TextureLoader().load('__DOORWP__');wpT.encoding=THREE.sRGBEncoding;wpT.anisotropy=8;wpT.wrapS=wpT.wrapT=THREE.RepeatWrapping;
-  const PW=0.50,PH=1.70,PY=1.10;wpT.repeat.set(PW/2.4,PH/(2.4*546/699));wpT.offset.set(0.38,0.05);   // même échelle que la photo du mur : une image du motif ≈ 2,40 m de large
+  const PW=0.50,PH=1.70,PY=1.10;wpT.repeat.set(1,PH/PW*0.85);
   const wpM=std({map:wpT,roughness:.45,envMapIntensity:0.45});wpM.name='doorWallpaper';
   const g=new THREE.Group();g.position.copy(V(7.03,5.30));g.rotation.y=ang;scene.add(g);
   mesh(lbox(W,H,0.045),oakDoor,0,H/2,0,g);                                                          // vantail chêne
