@@ -518,13 +518,11 @@ FACADES.forEach(f=>{
   // sol damier marbre (diagonale) et plafond
   box(X0,Y0,X1,Y1,-0.012,0,M.wcFloor).castShadow=false;
   CEIL.push(box(X0,Y0,X1,Y1,HC,HC+0.03,M.ceiling));
-  // plafond comme la salle : champ laqué bronze, retombée bois de 25 cm sur le pourtour, 2 gorges moulurées, ruban LED sous la 1re moulure, filets laiton
+  // plafond : même champ laqué bronze que la salle, avec une moulure simple qui fait le tour (pas de LED)
   {const R=(d)=>[[X0+d,Y0+d],[X1-d,Y0+d],[X1-d,Y1-d],[X0+d,Y1-d]];
    const ring=(a,b,y0,h,mat)=>{const s=shapeOf(R(a)),ho=new THREE.Path();R(b).forEach(([x,z],i)=>{const sx=x-10.2,sy=-(z-7.4);i?ho.lineTo(sx,sy):ho.moveTo(sx,sy);});s.holes.push(ho);
      const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,y0,0);const m=new THREE.Mesh(g,mat);m.receiveShadow=true;scene.add(m);CEIL.push(m);};
-   ring(0,0.25,HC-0.12,0.12,M.oakDark);ring(0.25,0.28,HC-0.08,0.08,M.oak);ring(0.28,0.31,HC-0.04,0.04,M.oakDark);
-   ring(0.25,0.265,HC-0.086,0.006,M.cove);ring(0.27,0.28,HC-0.086,0.006,M.brass);ring(0.30,0.31,HC-0.046,0.006,M.brass);
-   ring(0.45,0.46,HC-0.005,0.005,M.brass);}
+   ring(0,0.07,HC-0.06,0.06,M.oak);ring(0,0.035,HC-0.10,0.04,M.oak);}   // corniche moulurée simple (2 gradins) qui fait le tour
   // murs neufs : fond (nord), côté banquette (est) avec la porte de cave 80 cm à 1,10 m de l'angle salle, côté cuisine (ouest)
   box(X0-T,Y0-T,X1+T,Y0,0,HC,M.wall);
   box(X0-T,Y0,X0,Y1,0,HC,M.wall);
