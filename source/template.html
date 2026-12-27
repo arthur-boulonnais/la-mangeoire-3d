@@ -124,7 +124,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
       <li><b>Extérieur</b> : devanture bordeaux, stores « La Mangeoire », lanternes, oliviers. Terrasse indicative, à placer selon l'autorisation de voirie ; étages de l'immeuble simplifiés.</li>
       <li><b>Murs pleins</b> habillés comme tes références : boiserie basse, panneaux en velours mural Arte, collection Kanso, motif « Anicca », coloris 72522 Passion (relief 3D, lé de 120 cm), miroirs à croisillons, appliques. Les vitrines reçoivent les rideaux.</li>
       <li><b>Hauteur sous plafond</b> 2,65 m dans la salle (2,50 m sur l'estrade de 15 cm, d'après le menuisier), plafond à caissons : champ laqué bronze, soffite en bois de 62 cm sur le pourtour avec deux gorges moulurées, ruban LED sous la 1re moulure et filets laiton, éclairage indirect en corniche.</li>
-      <li><b>Coin porte coulissante / WC</b> : habillage en chêne comme la façade du bar (plinthe, cadres moulurés) autour de la porte coulissante et sur le décroché de l'entrée WC ; velours mural Anicca 72522 Passion autour de la porte des WC, au-dessus de la boiserie basse ; porte des WC en noyer avec panneau en marqueterie « pointe de diamant », filet laiton, chambranle chêne et béquille laiton.</li>
+      <li><b>Coin porte coulissante / WC</b> : habillage en chêne comme la façade du bar (plinthe, cadres moulurés) autour de la porte coulissante et sur le décroché de l'entrée WC ; velours mural Anicca 72522 Passion autour de la porte des WC, au-dessus de la boiserie basse ; porte des WC en chêne teinté comme le bar, panneau central en papier peint effet loupe de bois encadré de laiton, chambranle chêne et béquille laiton.</li>
       <li><b>Équipements du bar</b> (plans Kieffer) : côté entrée 2, un retour ferme l'allée devant la niche vide de l'arrière-bar, avec le seul évier du bar (Bradano Allaro 50, mitigeur Avisio) et une crédence en pierre contre le mur ; le long de l'allée, le lave-verres (480), une tireuse 3 becs sur le plan de travail et la machine à glaçons (420) ; dans la courbe, le speed rack (750) ; la caisse (330 × 360) sur le retour côté porte coulissante.</li>
       <li><b>Côté service</b> : estrade de 15 cm ; le bar fait 1,16 m côté clients, soit 1,01 m depuis l'estrade (plan de travail service à 0,89 m de l'estrade). Une seule porte coulissante (baie libre 800) au bout de l'arrière-bar, vers la plonge et la cuisine ; le panneau coulisse côté plonge. L'ancien couloir fait partie de la plonge.</li>
       <li><b>Coin piano</b> : papier peint tulipes sur les deux murs, une applique sur le mur en biais, 2 candélabres en argent rocaille à 7 bougies sur le piano (sans vase) ; poteau du sol au plafond à la place de la desserte.</li>
@@ -458,20 +458,15 @@ FACADES.forEach(f=>{
 // doors (closed): WC, service door, kitchen sliding door
 // porte des WC : belle porte en noyer, panneau central en marqueterie « pointe de diamant » (4 quarts, fil en diagonale), filet laiton, chambranle chêne, béquille laiton
 (function(){const W=0.72,H=2.13,ang=angOf(1,-0.014);
-  let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const N=4096,T=new Float32Array(N);let v=0;for(let i=0;i<N;i++){v=v*0.6+(rnd()-0.5);T[i]=v;}
-  let mn=1e9,mx=-1e9;T.forEach(x=>{mn=Math.min(mn,x);mx=Math.max(mx,x);});for(let i=0;i<N;i++)T[i]=(T[i]-mn)/(mx-mn);
-  const gr=s=>{s=((s%N)+N)%N;const i=Math.floor(s),f=s-i;return T[i]*(1-f)+T[(i+1)%N]*f;};
-  const PW=0.52,PH=1.86,cw=512,ch=Math.round(cw*PH/PW),c=document.createElement('canvas');c.width=cw;c.height=ch;const x2=c.getContext('2d'),im=x2.createImageData(cw,ch),d=im.data;
-  const dk=[58,38,24],lt=[150,112,78];
-  for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const dx=(i/cw-0.5)*PW,dy=(0.5-j/ch)*PH;const s=(Math.abs(dx)/(PW/2)+Math.abs(dy)/(PH/2))*260;const q=(dx>0)===(dy>0);
-    const t=Math.min(1,Math.max(0,gr(s+(q?0:900))*0.9+(gr(s*0.07+2000)-0.5)*0.4));const br=q?1.0:0.78;const k=(j*cw+i)*4;for(let ch2=0;ch2<3;ch2++)d[k+ch2]=Math.min(255,(dk[ch2]+(lt[ch2]-dk[ch2])*t)*br);d[k+3]=255;}
-  x2.putImageData(im,0,0);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;
-  const diamond=std({map:tx,roughness:.3,envMapIntensity:0.6});diamond.name='doorMarquetry';
-  const walnut=std({map:oakTex,color:'#6e4c33',roughness:.32,envMapIntensity:0.55});walnut.name='doorWalnut';
+  // porte des WC : vantail chêne teinté comme le bar (Kieffer), panneau central en papier peint effet loupe de bois, encadré de laiton
+  const oakDoor=std({map:oakTex,color:'#a8825c',roughness:.38,envMapIntensity:0.5});oakDoor.name='doorOak';
+  const wpT=new THREE.TextureLoader().load('__DOORWP__');wpT.encoding=THREE.sRGBEncoding;wpT.anisotropy=8;wpT.wrapS=wpT.wrapT=THREE.RepeatWrapping;
+  const PW=0.50,PH=1.70,PY=1.10;wpT.repeat.set(1,PH/PW*0.85);
+  const wpM=std({map:wpT,roughness:.45,envMapIntensity:0.45});wpM.name='doorWallpaper';
   const g=new THREE.Group();g.position.copy(V(7.03,5.30));g.rotation.y=ang;scene.add(g);
-  mesh(lbox(W,H,0.045),walnut,0,H/2,0,g);                                                           // vantail noyer (montants et traverses à fil vertical)
-  mesh(new THREE.PlaneGeometry(PW,PH),diamond,0,H/2+0.01,0.0235,g);                                 // panneau marqueterie
-  [[PW+0.012,0.004,0,H/2+0.01+PH/2+0.004],[PW+0.012,0.004,0,H/2+0.01-PH/2-0.004],[0.004,PH+0.012,-PW/2-0.004,H/2+0.01],[0.004,PH+0.012,PW/2+0.004,H/2+0.01]].forEach(([w,h,x,y])=>mesh(lbox(w,h,0.004),M.brass,x,y,0.025,g));   // filet laiton
+  mesh(lbox(W,H,0.045),oakDoor,0,H/2,0,g);                                                          // vantail chêne
+  mesh(new THREE.PlaneGeometry(PW,PH),wpM,0,PY,0.0232,g);                                           // panneau papier peint bois
+  const b=0.016;[[PW+2*b,b,0,PY+PH/2+b/2],[PW+2*b,b,0,PY-PH/2-b/2],[b,PH+2*b,-PW/2-b/2,PY],[b,PH+2*b,PW/2+b/2,PY]].forEach(([w,h,x,y])=>mesh(lbox(w,h,0.006),M.brass,x,y,0.026,g));   // cadre laiton 16 mm
   [[-W/2-0.035,1.1],[W/2+0.035,1.1]].forEach(([x,y])=>mesh(lbox(0.07,2.2,0.035),M.oak,x,y,0.15,g));mesh(lbox(W+0.14,0.07,0.035),M.oak,0,2.165,0.15,g);   // chambranle chêne
   const hx=-W/2+0.07;mesh(lbox(0.04,0.1,0.01),M.brass,hx,1.02,0.028,g);const lv=mesh(lbox(0.13,0.016,0.016),M.brass,hx+0.055,1.04,0.045,g);mesh(new THREE.CylinderGeometry(0.009,0.009,0.03,10),M.brass,hx,1.04,0.035,g).rotation.x=Math.PI/2;   // béquille laiton
 })();
