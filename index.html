@@ -107,7 +107,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <label class="row" for="optLabels">Repères et noms <input type="checkbox" id="optLabels" checked></label>
     <label class="row" for="optCut">Murs coupés à 1,25 m <input type="checkbox" id="optCut" checked></label>
     <label class="row" for="optOld">Contour de l'ancien bar <input type="checkbox" id="optOld"></label>
-    <label class="row" for="optWc">Toilettes <select id="optWc"><option value="5">Idée 5 : papier peint bois, meuble rouge 80 cm</option><option value="4">Idée 4 : papier peint bois, lavabo console laiton</option><option value="3">Idée 3 : papier peint bois</option><option value="2">Idée 2 : travertin rouge, vasque blanche</option><option value="1">Idée 1 : laque, vasque Duquessa</option></select></label>
+    <label class="row" for="optWc">Toilettes <select id="optWc"><option value="4">Idée 4 (retenue) : papier peint bois, lavabo console laiton</option><option value="5">Idée 5 : papier peint bois, meuble rouge 80 cm (Castorama Poalgi Tassili, 810 €)</option><option value="3">Idée 3 : papier peint bois</option><option value="2">Idée 2 : travertin rouge, vasque blanche</option><option value="1">Idée 1 : laque, vasque Duquessa</option></select></label>
   </section>
   <section>
     <h2>Couleurs</h2>
@@ -674,7 +674,7 @@ FACADES.forEach(f=>{
    const sp=mesh(new THREE.CylinderGeometry(0.01,0.012,0.15,14),gold,tx+0.075,T+0.235,tz);sp.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(0.012,0.012,0.02,14),gold,tx+0.148,T+0.228,tz);
    const lv=mesh(lbox(0.012,0.012,0.08),gold,tx-0.005,T+0.262,tz+0.03);lv.rotation.x=0.35;mesh(new THREE.SphereGeometry(0.019,16,12),gold,tx,T+0.252,tz);}
   const IDEA5=scene.children.slice(n5);
-  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k<3);TILES2.concat(VAN2).forEach(o=>o.visible=k===2);DECO2.forEach(o=>o.visible=k>=2);PAPER3.forEach(o=>o.visible=k>=3);VAN3.forEach(o=>o.visible=k===3);IDEA4.forEach(o=>o.visible=k===4);IDEA5.forEach(o=>o.visible=k===5);};window.__wcIdea(5);
+  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k<3);TILES2.concat(VAN2).forEach(o=>o.visible=k===2);DECO2.forEach(o=>o.visible=k>=2);PAPER3.forEach(o=>o.visible=k>=3);VAN3.forEach(o=>o.visible=k===3);IDEA4.forEach(o=>o.visible=k===4);IDEA5.forEach(o=>o.visible=k===5);};window.__wcIdea(4);   // idée retenue : 4
   {const sel=document.getElementById('optWc');if(sel)sel.onchange=e=>window.__wcIdea(+e.target.value);}
   // cabinet : WC suspendu noir face à la porte, mur de cadres dorés (photos noir et blanc), 2 appliques tulipe
   const wc=new THREE.Group();wc.position.copy(V(X0+0.02,(Y0+CY-PT)/2,0));wc.rotation.y=Math.PI/2;scene.add(wc);
