@@ -539,7 +539,7 @@ FACADES.forEach(f=>{
   const IDEA1=scene.children.slice(n1);
   // ---- idée 2 : carrelage aspect travertin rouge (Travertini IT « Uno Rosso Vein Cut » 60 × 120 rectifié, posé debout) sur tous les murs du sas sauf le mur des cadres,
   //      meuble noyer suspendu (plateau épais + tablette ouverte), vasque blanche classique à poser, robinetterie murale laiton, miroir à cadre doré mouluré, 2 petites appliques en verre cannelé
-  const n2=scene.children.length;let n2b;
+  const n2=scene.children.length;let n2b,n2c;
   {const tT=new THREE.TextureLoader().load('__TRAVERTIN__');tT.encoding=THREE.sRGBEncoding;tT.wrapS=tT.wrapT=THREE.RepeatWrapping;tT.anisotropy=8;
    const trav=std({map:tT,roughness:.5,envMapIntensity:0.35});trav.name='wcTravertin';
    const tile=(a,b,n,y0,y1)=>{const {g,L}=wallFrame(a,b,n);const h=y1-y0,geo=new THREE.PlaneGeometry(L,h),uv=geo.attributes.uv;
@@ -562,9 +562,10 @@ FACADES.forEach(f=>{
    mesh(new THREE.CylinderGeometry(0.011,0.011,0.05,12),M.brass,X0+0.205-10.2,0.995,ly-7.4);
    [-0.15,0.15].forEach(dz=>{mesh(new THREE.CylinderGeometry(0.028,0.028,0.02,20),M.brass,X0+0.022-10.2,1.02,ly+dz-7.4).rotation.z=Math.PI/2;
      [Math.PI/4,-Math.PI/4].forEach(a=>{const c=mesh(lbox(0.012,0.075,0.012),M.brass,X0+0.045-10.2,1.02,ly+dz-7.4);c.rotation.x=a;});});
+   n2c=scene.children.length;
    // miroir rectangulaire, cadre doré mouluré 62 × 86 cm avec ornements d'angle
    const gilt=std({color:'#c9a14e',metalness:1,roughness:.3,envMapIntensity:1});gilt.name='wcGiltFrame';
-   const {g:mg,L:mL}=wallFrame([X0,CY],[X0,Y1],[1,0]);const MW=0.62,MH=0.86,MY=1.50,fw=0.075,cx=mL/2;
+   const {g:mg,L:mL}=wallFrame([X0,CY],[X0,Y1],[1,0]);const MW=0.62,MH=0.86,MY=1.60,fw=0.075,cx=mL/2;
    mesh(new THREE.PlaneGeometry(MW-2*fw+0.01,MH-2*fw+0.01),M.mirror,cx,MY,0.03,mg).castShadow=false;
    [[MW,fw,0,(MH-fw)/2],[MW,fw,0,-(MH-fw)/2],[fw,MH-2*fw,-(MW-fw)/2,0],[fw,MH-2*fw,(MW-fw)/2,0]].forEach(([w,h,x,y])=>{
      mesh(lbox(w,h,0.03),gilt,cx+x,MY+y,0.03,mg);
@@ -574,10 +575,10 @@ FACADES.forEach(f=>{
      [[0,0,0.03],[sx*-0.035,0,0.018],[0,sy*-0.035,0.018]].forEach(([dx,dy,r])=>{const o=mesh(new THREE.SphereGeometry(r,12,8),gilt,ox+dx,oy+dy,0.05,mg);o.scale.z=0.6;});});
    // 2 petites appliques : verre cannelé, bagues et platine laiton
    const flu=std({color:'#fff7ea',emissive:'#ffcf8a',emissiveIntensity:1.3,roughness:.2,flatShading:true,side:THREE.DoubleSide});flu.name='wcFlutedGlass';
-   [cx-MW/2-0.085,cx+MW/2+0.085].forEach(x=>{mesh(lbox(0.05,0.13,0.012),M.brass,x,1.70,0.008,mg);mesh(lbox(0.016,0.016,0.05),M.brass,x,1.70,0.035,mg);
-     mesh(new THREE.CylinderGeometry(0.038,0.038,0.24,20,1,true),flu,x,1.70,0.065,mg).castShadow=false;
-     [1.58,1.82].forEach(y=>mesh(new THREE.CylinderGeometry(0.042,0.042,0.022,20),M.brass,x,y,0.065,mg));});}
-  const TILES2=scene.children.slice(n2,n2b),LAV2=scene.children.slice(n2b);
+   [cx-MW/2-0.085,cx+MW/2+0.085].forEach(x=>{mesh(lbox(0.05,0.13,0.012),M.brass,x,1.80,0.008,mg);mesh(lbox(0.016,0.016,0.05),M.brass,x,1.80,0.035,mg);
+     mesh(new THREE.CylinderGeometry(0.038,0.038,0.24,20,1,true),flu,x,1.80,0.065,mg).castShadow=false;
+     [1.68,1.92].forEach(y=>mesh(new THREE.CylinderGeometry(0.042,0.042,0.022,20),M.brass,x,y,0.065,mg));});}
+  const TILES2=scene.children.slice(n2,n2b),VAN2=scene.children.slice(n2b,n2c),DECO2=scene.children.slice(n2c);
   // ---- idée 3 : papier peint effet bois (noyer veiné, motif répétitif ≈ 3,0 × 1,6 m) sur tous les murs du sas ET le mur de la cave, porte de cave comprise (porte affleurante tapissée) ;
   //      cabinet inchangé (lambris) ; même ensemble lavabo que l'idée 2
   const n3=scene.children.length;
@@ -587,9 +588,21 @@ FACADES.forEach(f=>{
      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L/RW,(y0+uv.getY(i)*h)/RH);mesh(geo,pap,L/2,y0+h/2,0.014,g).castShadow=false;};
    paper([X0,CY],[X0,Y1],[1,0],0,HC);paper([X0,Y1],[6.667,Y1],[0,-1],0,HC);paper([CX,Y0],[X1,Y0],[0,1],0,HC);paper([X0,CY],[CX,CY],[0,1],0,HC);
    paper([CX,Y0],[CX,CY-0.82],[1,0],0,HC);paper([CX,CY-0.82],[CX,CY-0.12],[1,0],2.05,HC);paper([CX,CY-0.12],[CX,CY],[1,0],0,HC);
-   paper([X1,Y1],[X1,Y0],[-1,0],0,HC);}   // mur de la cave, porte comprise
+   paper([X1,Y1],[X1,Y0],[-1,0],0,HC);   // mur de la cave, porte comprise
+   // meuble vasque à poser au sol 71 × 46,5 × 90 cm : façades noyer cannelées (2 tiroirs, poignées noires), socle en retrait, plan vasque intégré noir mat, mitigeur noir à manette laiton ; centré dans la niche (≈ 12,5 cm de chaque côté)
+   const W=0.71,D=0.465,H=0.90,fx=X0+D;const wn=std({map:oakTex,color:'#9a6640',roughness:.4,envMapIntensity:0.5});wn.name='wcVanityFluted';
+   const cv=document.createElement('canvas');cv.width=64;cv.height=4;const cx2=cv.getContext('2d'),gr=cx2.createLinearGradient(0,0,64,0);gr.addColorStop(0,'#000');gr.addColorStop(0.5,'#fff');gr.addColorStop(1,'#000');cx2.fillStyle=gr;cx2.fillRect(0,0,64,4);
+   const fl=new THREE.CanvasTexture(cv);fl.wrapS=fl.wrapT=THREE.RepeatWrapping;fl.repeat.set(W/0.012,1);
+   const wf=std({map:oakTex,color:'#9a6640',roughness:.45,envMapIntensity:0.5,bumpMap:fl,bumpScale:0.004});wf.name='wcVanityFlutes';
+   const blk=std({color:'#1c1c1e',roughness:.5,envMapIntensity:0.4});blk.name='wcBlackMineral';
+   obox(X0+D/2-0.02,ly,D-0.04,W-0.04,0.10,0,0,wn);obox(X0+D/2,ly,D-0.02,W,0.78,0.10,0,wn);                       // socle en retrait, caisson
+   [[0.105,0.495],[0.505,0.875]].forEach(([y0,y1])=>{const f=mesh(new THREE.BoxGeometry(0.02,y1-y0,W-0.004),wf,fx-0.01-10.2,(y0+y1)/2,ly-7.4);
+     mesh(lbox(0.008,0.012,0.15),blk,fx+0.004-10.2,y1-0.03,ly-7.4);});                         // façades cannelées + poignées
+   obox(X0+D/2+0.005,ly,D+0.01,W+0.01,0.02,0.88,0,blk);obox(X0+D/2+0.04,ly,0.30,0.46,0.003,0.8995,0,std({color:'#0d0d0e',roughness:.6}));   // plan vasque noir, cuve
+   const tb=mesh(new THREE.CylinderGeometry(0.018,0.022,0.17,16),blk,X0+0.07-10.2,0.985,ly+0.0-7.4);const ts=mesh(lbox(0.10,0.022,0.03),blk,X0+0.12-10.2,1.06,ly-7.4);
+   mesh(lbox(0.012,0.008,0.07),M.brass,X0+0.07-10.2,1.08,ly-7.4).rotation.y=Math.PI/2;mesh(new THREE.CylinderGeometry(0.008,0.008,0.03,10),M.brass,X0+0.07-10.2,1.075,ly-7.4);}
   const IDEA3=scene.children.slice(n3);
-  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k!==3);TILES2.forEach(o=>o.visible=k===2);LAV2.forEach(o=>o.visible=k>=2);IDEA3.forEach(o=>o.visible=k===3);};window.__wcIdea(3);
+  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k!==3);TILES2.concat(VAN2).forEach(o=>o.visible=k===2);DECO2.forEach(o=>o.visible=k>=2);IDEA3.forEach(o=>o.visible=k===3);};window.__wcIdea(3);
   {const sel=document.getElementById('optWc');if(sel)sel.onchange=e=>window.__wcIdea(+e.target.value);}
   // cabinet : WC suspendu noir face à la porte, mur de cadres dorés (photos noir et blanc), 2 appliques tulipe
   const wc=new THREE.Group();wc.position.copy(V(X0+0.02,(Y0+CY-PT)/2,0));wc.rotation.y=Math.PI/2;scene.add(wc);
