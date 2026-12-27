@@ -548,10 +548,23 @@ FACADES.forEach(f=>{
   skin([CX,Y0],[CX,CY-0.82],[1,0],M.wcLacquer,false);
   skin([X0,Y0],[X0,CY-PT],[1,0],M.wcPanel,false);                        // cabinet : lambris + mur de cadres
   skin([X0,Y0],[CX-PT,Y0],[0,1],M.wcPanel,false); skin([X0,CY-PT],[CX-PT,CY-PT],[0,-1],M.wcPanel,false);
-  // lavabo : plan vasque monobloc marbre rouge, robinetterie murale laiton, miroir rond cerclé laiton, 2 appliques
+  // lavabo : vasque marbre Rouge Duquessa posée sur un meuble chêne, robinetterie murale laiton à croisillons, miroir rond cerclé laiton, 2 appliques
   const ly=(CY+Y1)/2;
-  obox(X0+0.25,ly,0.5,0.955,0.2,0.66,0,M.rosso); obox(X0+0.27,ly,0.35,0.6,0.004,0.859,0,M.wcBasin);  // plan vasque mur à mur : 96 cm x 50 cm, dessus à 86 cm
-  [[0,0.015],[-0.1,0.008],[0.1,0.008]].forEach(([dy,r])=>{const m=mesh(new THREE.CylinderGeometry(r,r,0.12,10),M.brass,0,0,0);m.rotation.z=Math.PI/2;m.position.copy(V(X0+0.06,ly+dy,1.0));});
+  // meuble vasque en chêne teinté comme le bar (Kieffer) sur toute la niche (96 cm), 2 portes moulurées, boutons laiton ; dessus chêne à 80 cm
+  {const oakV=std({map:oakTex,color:'#a8825c',roughness:.36,envMapIntensity:0.5});oakV.name='wcVanityOak';const D=0.46,Hc=0.77,W=0.955;
+   obox(X0+D/2,ly,D,W,Hc-0.08,0.08,0,oakV);obox(X0+D/2-0.03,ly,D-0.06,W-0.02,0.08,0,0,M.plinth);obox(X0+D/2+0.01,ly,D+0.02,W,0.03,Hc,0,oakV);   // caisson, socle en retrait, dessus
+   mesh(lbox(0.004,Hc-0.12,0.004),M.plinth,X0+D+0.001-10.2,0.08+(Hc-0.12)/2+0.02,ly-7.4);                                                       // joint entre les 2 portes
+   [-1,1].forEach(sd=>{const zc=ly+sd*W/4;[[0,0.2],[0,Hc-0.1]].forEach(([dz,y])=>mesh(lbox(0.012,0.02,W/2-0.12),oakV,X0+D+0.006-10.2,y,zc-7.4));
+     [-1,1].forEach(e=>mesh(lbox(0.012,Hc-0.3,0.02),oakV,X0+D+0.006-10.2,(0.2+Hc-0.1)/2,zc+e*(W/4-0.06)-7.4));
+     const k=mesh(new THREE.SphereGeometry(0.014,12,10),M.brass,X0+D+0.02-10.2,Hc-0.2,ly+sd*0.05-7.4);});
+   // vasque Rouge Duquessa 37 × 25 × 8,5 cm posée, centrée
+   const duq=std({color:'#f0b4a4',roughness:.5,envMapIntensity:0.4,map:rossoBarTex});duq.name='wcBasinDuquessa';
+   obox(X0+0.20,ly,0.25,0.37,0.085,Hc+0.03,0,duq);obox(X0+0.20,ly,0.19,0.31,0.004,Hc+0.03+0.082,0,M.wcBasin);
+   // robinetterie murale laiton 3 trous à croisillons : bec au centre, 2 croisillons de part et d'autre
+   const sp=mesh(new THREE.CylinderGeometry(0.011,0.011,0.17,12),M.brass,X0+0.085-10.2,1.02,ly-7.4);sp.rotation.z=Math.PI/2;mesh(new THREE.CylinderGeometry(0.03,0.03,0.015,20),M.brass,X0+0.008-10.2,1.02,ly-7.4).rotation.z=Math.PI/2;
+   mesh(new THREE.CylinderGeometry(0.011,0.011,0.05,12),M.brass,X0+0.165-10.2,0.995,ly-7.4);
+   [-0.15,0.15].forEach(dz=>{mesh(new THREE.CylinderGeometry(0.028,0.028,0.02,20),M.brass,X0+0.01-10.2,1.02,ly+dz-7.4).rotation.z=Math.PI/2;
+     [Math.PI/4,-Math.PI/4].forEach(a=>{const c=mesh(lbox(0.012,0.075,0.012),M.brass,X0+0.035-10.2,1.02,ly+dz-7.4);c.rotation.x=a;});});}
   const {g:lg,L:lL}=wallFrame([X0,CY],[X0,Y1],[1,0]);
   mesh(new THREE.CircleGeometry(0.3,48),M.mirror,lL/2,1.55,0.03,lg).castShadow=false; mesh(new THREE.TorusGeometry(0.31,0.014,8,64),M.brass,lL/2,1.55,0.035,lg);
   {const a=wallFrame([X0,CY],[X0+0.6,CY],[0,1]);sconce(a.g,0.3,1.75,0.04);const b=wallFrame([X0,Y1],[X0+0.6,Y1],[0,-1]);sconce(b.g,0.3,1.75,0.04);}  // appliques face à face, de chaque côté du lavabo
