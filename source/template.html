@@ -107,7 +107,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidde
     <label class="row" for="optLabels">Repères et noms <input type="checkbox" id="optLabels" checked></label>
     <label class="row" for="optCut">Murs coupés à 1,25 m <input type="checkbox" id="optCut" checked></label>
     <label class="row" for="optOld">Contour de l'ancien bar <input type="checkbox" id="optOld"></label>
-    <label class="row" for="optWc">Toilettes <select id="optWc"><option value="3">Idée 3 : papier peint bois</option><option value="2">Idée 2 : travertin rouge, vasque blanche</option><option value="1">Idée 1 : laque, vasque Duquessa</option></select></label>
+    <label class="row" for="optWc">Toilettes <select id="optWc"><option value="4">Idée 4 : papier peint bois, lavabo console laiton</option><option value="3">Idée 3 : papier peint bois</option><option value="2">Idée 2 : travertin rouge, vasque blanche</option><option value="1">Idée 1 : laque, vasque Duquessa</option></select></label>
   </section>
   <section>
     <h2>Couleurs</h2>
@@ -581,7 +581,7 @@ FACADES.forEach(f=>{
   const TILES2=scene.children.slice(n2,n2b),VAN2=scene.children.slice(n2b,n2c),DECO2=scene.children.slice(n2c);
   // ---- idée 3 : papier peint effet bois (noyer veiné, motif répétitif ≈ 3,0 × 1,6 m) sur tous les murs du sas ET le mur de la cave, porte de cave comprise (porte affleurante tapissée) ;
   //      cabinet inchangé (lambris) ; même ensemble lavabo que l'idée 2
-  const n3=scene.children.length;
+  const n3=scene.children.length;let n3b;
   {const pT=new THREE.TextureLoader().load('__WOODWP__');pT.encoding=THREE.sRGBEncoding;pT.wrapS=pT.wrapT=THREE.RepeatWrapping;pT.anisotropy=8;
    const pap=std({map:pT,roughness:.6,envMapIntensity:0.3});pap.name='wcWoodWallpaper';const RW=2.99,RH=1.62;
    const paper=(a,b,n,y0,y1)=>{const {g,L}=wallFrame(a,b,n);const h=y1-y0,geo=new THREE.PlaneGeometry(L,h),uv=geo.attributes.uv;
@@ -589,6 +589,7 @@ FACADES.forEach(f=>{
    paper([X0,CY],[X0,Y1],[1,0],0,HC);paper([X0,Y1],[6.667,Y1],[0,-1],0,HC);paper([CX,Y0],[X1,Y0],[0,1],0,HC);paper([X0,CY],[CX,CY],[0,1],0,HC);
    paper([CX,Y0],[CX,CY-0.82],[1,0],0,HC);paper([CX,CY-0.82],[CX,CY-0.12],[1,0],2.05,HC);paper([CX,CY-0.12],[CX,CY],[1,0],0,HC);
    paper([X1,Y1],[X1,Y0],[-1,0],0,HC);   // mur de la cave, porte comprise
+   n3b=scene.children.length;
    // meuble vasque à poser au sol 71 × 46,5 × 90 cm : façades noyer cannelées (2 tiroirs, poignées noires), socle en retrait, plan vasque intégré noir mat, mitigeur noir à manette laiton ; centré dans la niche (≈ 12,5 cm de chaque côté)
    const W=0.71,D=0.465,H=0.90,fx=X0+D;const wn=std({map:oakTex,color:'#9a6640',roughness:.4,envMapIntensity:0.5});wn.name='wcVanityFluted';
    const cv=document.createElement('canvas');cv.width=64;cv.height=4;const cx2=cv.getContext('2d'),gr=cx2.createLinearGradient(0,0,64,0);gr.addColorStop(0,'#000');gr.addColorStop(0.5,'#fff');gr.addColorStop(1,'#000');cx2.fillStyle=gr;cx2.fillRect(0,0,64,4);
@@ -601,8 +602,30 @@ FACADES.forEach(f=>{
    obox(X0+D/2+0.005,ly,D+0.01,W+0.01,0.02,0.88,0,blk);obox(X0+D/2+0.04,ly,0.30,0.46,0.003,0.8995,0,std({color:'#0d0d0e',roughness:.6}));   // plan vasque noir, cuve
    const tb=mesh(new THREE.CylinderGeometry(0.018,0.022,0.17,16),blk,X0+0.07-10.2,0.985,ly+0.0-7.4);const ts=mesh(lbox(0.10,0.022,0.03),blk,X0+0.12-10.2,1.06,ly-7.4);
    mesh(lbox(0.012,0.008,0.07),M.brass,X0+0.07-10.2,1.08,ly-7.4).rotation.y=Math.PI/2;mesh(new THREE.CylinderGeometry(0.008,0.008,0.03,10),M.brass,X0+0.07-10.2,1.075,ly-7.4);}
-  const IDEA3=scene.children.slice(n3);
-  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k!==3);TILES2.concat(VAN2).forEach(o=>o.visible=k===2);DECO2.forEach(o=>o.visible=k>=2);IDEA3.forEach(o=>o.visible=k===3);};window.__wcIdea(3);
+  const PAPER3=scene.children.slice(n3,n3b),VAN3=scene.children.slice(n3b);
+  // ---- idée 4 : murs de l'idée 3 + lavabo classique 56 cm en céramique blanche (dosseret, 3 trous) sur console laiton à pieds tournés et porte-serviette, robinetterie 3 trous laiton à croisillons, siphon laiton
+  const n4=scene.children.length;
+  {const W=0.56,D=0.45,T=0.855,fx=X0+D;const cer=std({color:'#f7f4ef',roughness:.12,envMapIntensity:0.9});cer.name='wcBasinClassic';
+   const ch=0.05,z0=ly-W/2,z1=ly+W/2;
+   prism([[X0,z0],[fx-ch,z0],[fx,z0+ch],[fx,z1-ch],[fx-ch,z1],[X0,z1]],T-0.07,0.07,cer);                                  // plage à pans coupés
+   prism([[X0,z0],[X0+0.11,z0],[X0+0.11,z1],[X0,z1]],T,0.035,cer);                                                         // dosseret / plage robinetterie
+   const bowl=mesh(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,Math.PI/2,Math.PI/2),cer,X0+0.25-10.2,T-0.07,ly-7.4);bowl.scale.set(0.19,0.13,0.24);   // cuve
+   const cv=mesh(new THREE.CircleGeometry(1,40),std({color:'#f0ede8',roughness:.15}),X0+0.27-10.2,T+0.001,ly-7.4);cv.rotation.x=-Math.PI/2;cv.scale.set(0.15,0.21,1);
+   // robinetterie 3 trous laiton : bec col de cygne court au centre, 2 croisillons
+   mesh(new THREE.CylinderGeometry(0.016,0.02,0.09,16),M.brass,X0+0.06-10.2,T+0.08,ly-7.4);const sp=mesh(new THREE.CylinderGeometry(0.009,0.009,0.08,12),M.brass,X0+0.095-10.2,T+0.115,ly-7.4);sp.rotation.z=Math.PI/2.6;
+   [-0.13,0.13].forEach(dz=>{mesh(new THREE.CylinderGeometry(0.014,0.017,0.06,14),M.brass,X0+0.06-10.2,T+0.065,ly+dz-7.4);
+     [0,Math.PI/2].forEach(a=>{const c=mesh(lbox(0.06,0.008,0.008),M.brass,X0+0.06-10.2,T+0.1,ly+dz-7.4);c.rotation.y=a+Math.PI/4;});mesh(new THREE.SphereGeometry(0.009,10,8),cer,X0+0.06-10.2,T+0.108,ly+dz-7.4);});
+   // console laiton : 2 pieds avant tournés, traverses latérales sous la plage, bras de fixation murale, porte-serviette avant
+   const rod=(x0,y0,z0,x1,y1,z1,r)=>{const a=new THREE.Vector3(x0-10.2,y0,z0-7.4),b=new THREE.Vector3(x1-10.2,y1,z1-7.4),L=a.distanceTo(b);
+     const m=mesh(new THREE.CylinderGeometry(r,r,L,14),M.brass,(a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());return m;};
+   const lx=fx-0.05;[z0+0.035,z1-0.035].forEach(z=>{rod(lx,0.03,z,lx,T-0.07,z,0.016);mesh(new THREE.CylinderGeometry(0.02,0.02,0.05,14),M.brass,lx-10.2,T-0.11,z-7.4);
+     mesh(new THREE.CylinderGeometry(0.02,0.006,0.05,14),M.brass,lx-10.2,0.025,z-7.4);mesh(new THREE.CylinderGeometry(0.02,0.02,0.04,14),M.brass,lx-10.2,0.53,z-7.4);
+     rod(X0,T-0.08,z,lx,T-0.08,z,0.011);rod(X0,0.70,z,lx,0.70,z,0.011);mesh(new THREE.CylinderGeometry(0.03,0.03,0.012,16),M.brass,X0+0.006-10.2,0.70,z-7.4).rotation.z=Math.PI/2;});
+   rod(lx,0.53,z0+0.035,lx,0.53,z1-0.035,0.012);                                                                             // porte-serviette
+   mesh(new THREE.CylinderGeometry(0.014,0.014,0.12,12),M.brass,X0+0.25-10.2,T-0.25,ly-7.4);mesh(new THREE.CylinderGeometry(0.028,0.028,0.09,16),M.brass,X0+0.25-10.2,T-0.35,ly-7.4);
+   rod(X0,T-0.33,ly,X0+0.25,T-0.33,ly,0.013);}
+  const IDEA4=scene.children.slice(n4);
+  window.__wcIdea=k=>{IDEA1.concat(SAS).forEach(o=>o.visible=k===1);CAVE.concat([caveDoor]).forEach(o=>o.visible=k<3);TILES2.concat(VAN2).forEach(o=>o.visible=k===2);DECO2.forEach(o=>o.visible=k>=2);PAPER3.forEach(o=>o.visible=k>=3);VAN3.forEach(o=>o.visible=k===3);IDEA4.forEach(o=>o.visible=k===4);};window.__wcIdea(4);
   {const sel=document.getElementById('optWc');if(sel)sel.onchange=e=>window.__wcIdea(+e.target.value);}
   // cabinet : WC suspendu noir face à la porte, mur de cadres dorés (photos noir et blanc), 2 appliques tulipe
   const wc=new THREE.Group();wc.position.copy(V(X0+0.02,(Y0+CY-PT)/2,0));wc.rotation.y=Math.PI/2;scene.add(wc);
